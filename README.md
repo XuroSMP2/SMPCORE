@@ -85,3 +85,4 @@ Danach: `/setspawn`, Crate-Block anschauen und `/crate set common`, Keys geben m
 - **/xmas** – Infos, `/xmas snow` schaltet den Schneefall um dich an/aus. **/gift <Spieler>** – verschenkt den Gegenstand in der Hand.
 - Heiligabend 18 Uhr: **Bescherung** (Weihnachts-Keys + Gems für alle Online-Spieler). Die `weihnachten`-Crate legt das Plugin selbst an.
 - Testen als Admin: `/advent admin date 2026-12-05` (zurück: `/advent admin date off`), `/advent admin reset <Spieler>`.
+- **Battle Pass XMAS EDITION:** läuft automatisch von 27.11. bis 06.01. (`battlepass.yml` → `xmas:`). Zusätzliche Weihnachts-Quests, +25 % Quest-XP, Extra-Belohnungen (Weihnachts-Keys, Geschenk, Plätzchen, Weihnachtsstern). Neu im Pass: Bonus-XP für alle Tages-/Wochen-Quests, `/bp claim` (alles abholen) und Quest-Typ PLACE.

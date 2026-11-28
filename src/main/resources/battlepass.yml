@@ -8,9 +8,11 @@ premium-cost-gems: 500
 premium-xp-bonus: 20      # % mehr Quest-XP mit Premium
 daily-quests: 3           # so viele zufällige Tages-Quests (für alle gleich, wechseln täglich)
 weekly-quests: 3
+daily-bonus-xp: 300       # Extra-XP, wenn alle Tages-Quests erledigt sind (0 = aus)
+weekly-bonus-xp: 1200     # dasselbe für alle Wochen-Quests
 
 # Belohnungs-Regeln: every = alle N Level, at = genau dieses Level.
-# Möglich: money, stars, gems, key (+ amount), command (+ label, %player%)
+# Möglich: money, stars, gems, key (+ amount), item (+ item-amount, model, name), command (+ label, %player%)
 rewards:
   free:
     - {every: 1, money: 2500}
@@ -25,7 +27,7 @@ rewards:
     - {at: 15, command: "tool give %player% hammer 1", label: "Hammer (3x3)"}
     - {at: 30, command: "tool give %player% crystal_pickaxe 1", label: "Crystal-Spitzhacke", gems: 200}
 
-# Quest-Typen: BREAK (materials), KILL_MOB, KILL_PLAYER, FISH, PLAYTIME (Minuten), SELL ($ verkauft)
+# Quest-Typen: BREAK (materials), PLACE (materials), KILL_MOB, KILL_PLAYER, FISH, PLAYTIME (Minuten), SELL ($ verkauft)
 quests:
   daily:
     - {id: stone, name: "Steinmetz", type: BREAK, materials: [STONE, COBBLESTONE, DEEPSLATE, COBBLED_DEEPSLATE], amount: 400, xp: 200}
@@ -42,3 +44,39 @@ quests:
     - {id: sell_w, name: "Großhändler", type: SELL, amount: 1000000, xp: 1000}
     - {id: playtime_w, name: "Stammspieler", type: PLAYTIME, amount: 600, xp: 800}
     - {id: fish_w, name: "Meisterangler", type: FISH, amount: 100, xp: 800}
+
+# ===== BATTLE PASS XMAS EDITION =====
+# Läuft automatisch in der Weihnachtssaison (27.11. bis 06.01.): neuer Name, Weihnachts-Quests (kommen zu den normalen dazu),
+# mehr Quest-XP für alle und zusätzliche Belohnungen (zu den normalen). Danach ist wieder der normale Pass aktiv.
+# Der Fortschritt bleibt erhalten. Abschalten: enabled: false
+xmas:
+  enabled: true
+  season: "❄ XMAS EDITION"
+  xp-bonus: 25              # % mehr Quest-XP für alle, solange die Edition läuft
+  daily-quests: 4
+  weekly-quests: 4
+  quests:
+    daily:
+      - {id: x_snow, name: "Schneemann bauen", type: BREAK, materials: [SNOW_BLOCK, SNOW, POWDER_SNOW, ICE, PACKED_ICE, BLUE_ICE], amount: 200, xp: 250}
+      - {id: x_grinch, name: "Grinch-Jäger", type: KILL_MOB, amount: 40, xp: 250}
+      - {id: x_gifts, name: "Geschenke verstecken", type: PLACE, materials: [CHEST, BARREL, ENDER_CHEST, SHULKER_BOX], amount: 5, xp: 200}
+      - {id: x_lights, name: "Lichterkette", type: PLACE, materials: [LANTERN, SOUL_LANTERN, TORCH, CANDLE, GLOWSTONE, SEA_LANTERN, REDSTONE_LAMP], amount: 64, xp: 200}
+      - {id: x_ice, name: "Eisfischen", type: FISH, amount: 15, xp: 250}
+    weekly:
+      - {id: x_tree, name: "Tannenbaum-Förster", type: BREAK, materials: [SPRUCE_LOG, SPRUCE_LEAVES], amount: 600, xp: 900}
+      - {id: x_santa, name: "Santas Helfer", type: PLAYTIME, amount: 300, xp: 900}
+      - {id: x_wish, name: "Wunschzettel erfüllen", type: SELL, amount: 500000, xp: 900}
+      - {id: x_reindeer, name: "Rentier-Jagd", type: KILL_MOB, amount: 200, xp: 900}
+  rewards:
+    free:
+      - {every: 5, key: weihnachten}
+      - {at: 10, item: COOKIE, item-amount: 16, model: 22, name: "<gold>Weihnachtsplätzchen"}
+      - {at: 20, item: STICK, item-amount: 3, model: 21, name: "<red>Zuckerstange"}
+      - {at: 30, item: NETHER_STAR, model: 23, name: "<yellow>Weihnachtsstern"}
+    premium:
+      - {every: 4, key: weihnachten}
+      - {at: 8, item: CHEST, model: 20, name: "<red>Weihnachts-Geschenk"}
+      - {at: 12, gems: 50}
+      - {at: 18, stars: 40}
+      - {at: 24, key: weihnachten, amount: 3, label: "Heiligabend-Bonus"}
+      - {at: 30, key: weihnachten, amount: 5, gems: 150, item: TOTEM_OF_UNDYING}

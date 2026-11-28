@@ -35,6 +35,7 @@ public final class BattlePassCommand implements TabExecutor {
         if (!(s instanceof Player p)) { Msg.error(s, "Nur für Spieler."); return true; }
         if (!plugin.battlePass().enabled()) { Msg.error(p, "Der Battle Pass ist derzeit deaktiviert."); return true; }
         if (a.length > 0 && a[0].equalsIgnoreCase("quests")) new BattlePassMenus.Quests(p).open();
+        else if (a.length > 0 && (a[0].equalsIgnoreCase("claim") || a[0].equalsIgnoreCase("alles"))) plugin.battlePass().claimAll(p);
         else if (a.length > 0 && a[0].equalsIgnoreCase("premium")) plugin.battlePass().buyPremium(p);
         else new BattlePassMenus.Main(p).open();
         return true;
@@ -42,7 +43,7 @@ public final class BattlePassCommand implements TabExecutor {
 
     @Override
     public List<String> onTabComplete(CommandSender s, Command c, String label, String[] a) {
-        if (a.length == 1) return Players.complete(a[0], s.hasPermission("smpcore.admin") ? List.of("quests", "premium", "give", "revoke") : List.of("quests", "premium"));
+        if (a.length == 1) return Players.complete(a[0], s.hasPermission("smpcore.admin") ? List.of("quests", "claim", "premium", "give", "revoke") : List.of("quests", "claim", "premium"));
         if (a.length == 2 && (a[0].equalsIgnoreCase("give") || a[0].equalsIgnoreCase("revoke"))) return Players.names(a[1]);
         return List.of();
     }

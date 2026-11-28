@@ -5,6 +5,7 @@ import org.bukkit.entity.Monster;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.player.PlayerFishEvent;
 
@@ -25,5 +26,10 @@ public final class BattlePassListener implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onFish(PlayerFishEvent e) {
         if (e.getState() == PlayerFishEvent.State.CAUGHT_FISH) plugin.battlePass().addProgress(e.getPlayer(), "FISH", null, 1);
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onPlace(BlockPlaceEvent e) {
+        plugin.battlePass().addProgress(e.getPlayer(), "PLACE", e.getBlockPlaced().getType(), 1);
     }
 }

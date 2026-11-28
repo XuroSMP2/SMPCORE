@@ -1,5 +1,6 @@
 package de.smpcore.gui;
 
+import de.smpcore.SMPCore;
 import de.smpcore.battlepass.BattlePassManager;
 import de.smpcore.util.Items;
 import de.smpcore.util.Msg;
@@ -21,7 +22,7 @@ public final class BattlePassMenus {
 
     /** Level-Übersicht: Tap auf ein Level holt die Belohnungen ab. */
     public static final class Main extends PagedMenu {
-        public Main(Player v) { super(v, "<gold><bold>Battle Pass"); }
+        public Main(Player v) { super(v, SMPCore.get().battlePass().xmasEdition() ? "<red><bold>❄ Battle Pass <green><bold>XMAS EDITION" : "<gold><bold>Battle Pass"); }
 
         @Override
         protected List<Entry> entries() {
@@ -37,6 +38,7 @@ public final class BattlePassMenus {
                 boolean freeAvail = reached && !f.isEmpty() && !d.freeClaimed.contains(lvl);
                 boolean premAvail = reached && prem && !p.isEmpty() && !d.premClaimed.contains(lvl);
                 Material m = freeAvail || premAvail ? Material.CHEST : reached ? Material.LIME_DYE : Material.GRAY_DYE;
+                if (bp.xmasEdition() && !(freeAvail || premAvail)) m = reached ? Material.LIME_DYE : Material.RED_DYE;
                 List<String> lore = new ArrayList<>();
                 lore.add("<gray>Gratis-Pass:");
                 for (String s : f.describe()) lore.add("  " + s);
@@ -68,6 +70,10 @@ public final class BattlePassMenus {
                         e -> go(new ConfirmMenu(viewer, "<gold>Premium-Pass kaufen?", Items.make(Material.NETHER_STAR, "<gold>Premium-Pass", "<light_purple>" + bp.premiumCost() + " Gems"),
                                 () -> bp.buyPremium(viewer), () -> new Main(viewer))));
             }
+            int open = bp.claimable(viewer);
+            set(48, open > 0 ? Items.make(Material.CHEST, Math.min(64, open), "<green><bold>Alles abholen", List.of("<gray>Level mit Belohnung: <white>" + open, "", "<yellow>Klicken"))
+                    : Items.make(Material.GRAY_DYE, "<dark_gray>Nichts abzuholen"), e -> { bp.claimAll(viewer); refresh(); });
+            if (bp.xmasEdition()) set(50, Items.make(Material.SNOWBALL, "<red>❄ <green>XMAS EDITION <red>❄", "<gray>Bis zum 6. Januar:", "<white>• Weihnachts-Quests", "<white>• Extra-Belohnungen (Weihnachts-Keys, Geschenke)", "<white>• <gold>mehr Quest-XP"));
             set(51, Items.make(Material.BARRIER, "<red>Schließen"), e -> closeLater());
         }
     }
@@ -82,6 +88,7 @@ public final class BattlePassMenus {
                 case "KILL_PLAYER" -> Material.SKELETON_SKULL;
                 case "FISH" -> Material.FISHING_ROD;
                 case "PLAYTIME" -> Material.CLOCK;
+                case "PLACE" -> Material.BRICKS;
                 case "SELL" -> Material.GOLD_INGOT;
                 default -> Material.PAPER;
             };
@@ -101,7 +108,7 @@ public final class BattlePassMenus {
             BattlePassManager.PData d = bp.pd(viewer);
             long hoursToReset = 24 - java.time.LocalTime.now().getHour();
             long daysToReset = 7 - (LocalDate.now().toEpochDay() % 7);
-            set(4, Items.make(Material.BOOK, "<gold>Quests", "<gray>Täglich neu in ~" + hoursToReset + " Std.", "<gray>Wöchentlich neu in ~" + daysToReset + " Tagen"));
+            set(4, Items.make(bp.xmasEdition() ? Material.SNOWBALL : Material.BOOK, bp.xmasEdition() ? "<red>❄ <green>XMAS-Quests" : "<gold>Quests", "<gray>Täglich neu in ~" + hoursToReset + " Std.", "<gray>Wöchentlich neu in ~" + daysToReset + " Tagen", "", "<gray>Alle Quests des Tages erledigt: <gold>Bonus-XP"));
             set(9, Items.make(Material.SUNFLOWER, "<yellow>Täglich"));
             set(18, Items.make(Material.NETHER_STAR, "<light_purple>Wöchentlich"));
             int s = 10;

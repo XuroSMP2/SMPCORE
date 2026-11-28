@@ -119,6 +119,8 @@ public final class XmasManager implements Listener {
                 if (left > 0 && left <= 31) Msg.send(p, "<red>Frohe Weihnachtszeit! <gray>Noch <white>" + left + (left == 1 ? " Tag" : " Tage") + " <gray>bis Heiligabend. " + "<dark_gray>(/xmas)");
                 else if (left == 0) Msg.send(p, "<red>Heiligabend! <gray>Um <white>18 Uhr <gray>gibt es die Bescherung für alle, die online sind.");
                 else Msg.send(p, "<red>Frohe Weihnachten! <gray>Schön, dass du da bist.");
+                if (plugin.battlePass() != null && plugin.battlePass().enabled() && plugin.battlePass().xmasEdition())
+                    Msg.send(p, "<red>❄ <green>Battle Pass XMAS EDITION <gray>ist live: Weihnachts-Quests und Extra-Belohnungen mit <white>/bp");
             } finally { Msg.reset(); }
             plugin.advent().joinGreeting(p);
         }, 100L);
