@@ -190,7 +190,8 @@ def build():
                        "entries": [{"threshold": t, "model": {"type": "minecraft:model", "model": f"smp:item/{m}"}} for t, m in entries]}}
         files[key] = json.dumps(d).encode()
     # Truhe: nur die einzelne Kiste wird zum Geschenk (Doppelkisten und Endertruhe bleiben normal)
-    files['assets/minecraft/textures/entity/chest/normal.png'] = chest_texture().png()
+    import xmas_chest
+    files['assets/minecraft/textures/entity/chest/normal.png'] = xmas_chest.chest_texture_hd().png()
 
     zpath = os.path.join(OUT, 'XuroSMP-Weihnachten.zip')
     with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
@@ -203,13 +204,14 @@ def build():
     open(os.path.join(OUT, 'SHA1-Weihnachten.txt'), 'w').write(sha + '\n')
     print('Weihnachts-Pack erstellt:', zpath, '| SHA-1:', sha, '|', len(files), 'Dateien')
 
-    sheet = Img(640, 240)
+    import xmas_chest
+    sheet = Img(640, 260)
     for y in range(sheet.h):
         for x in range(sheet.w):
             sheet.px[y][x] = (40, 22, 60, 255)
     for i, n in enumerate(['xmas_present', 'candy_cane', 'xmas_cookie', 'xmas_star']):
         sheet.blit(XTEX[n].scaled(1), 8 + i * 110, 8)
-    sheet.blit(chest_texture(), 480, 8)
+    sheet.blit(xmas_chest.chest_texture_hd(), 480, 8)
     open(os.path.join(OUT, 'preview-weihnachten.png'), 'wb').write(sheet.png())
     return sha
 
