@@ -25,6 +25,7 @@ public final class PlayerData {
     public long signDay;    // Tag (epoch day) der letzten /sign-Nutzung
     public int signCount;   // Signaturen heute
     public String rank; // null = Standard-Rang
+    public long rankUntil; // 0 = dauerhaft, sonst Ablaufzeit (epoch ms)
     public final Map<String, Long> kitUsed = new HashMap<>();
     public Location lastLocation; // für /back (nicht gespeichert)
     public final Map<String, Integer> keys = new HashMap<>();

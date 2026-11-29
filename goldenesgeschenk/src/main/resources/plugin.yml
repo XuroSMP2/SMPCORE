@@ -1,0 +1,24 @@
+name: GoldenesGeschenk
+version: '${project.version}'
+main: de.xurosmp.goldenesgeschenk.GoldenesGeschenk
+api-version: '1.21'
+description: Goldenes Geschenk - zufaellige Drops beim Erzabbau (Geld, Spawner, Specials) mit Seltenheiten, Events und Statistiken
+authors: [XuroSMP]
+softdepend: [Vault, SMPCore]
+
+commands:
+  goldenesgeschenk:
+    description: Goldenes Geschenk verwalten
+    usage: /goldenesgeschenk <start|stop|reload|info|give|stats>
+    aliases: [gg, geschenk]
+
+permissions:
+  goldenesgeschenk.admin:
+    description: Admin-Befehle (start, stop, reload, give, stats anderer)
+    default: op
+  goldenesgeschenk.stats:
+    description: Eigene Statistik ansehen
+    default: true
+  goldenesgeschenk.info:
+    description: Event-Info ansehen
+    default: true

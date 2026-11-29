@@ -3,7 +3,7 @@
 # type: KEY (value = Crate-ID) | MONEY (value = Betrag) | ITEM (value = Material) | COMMAND (value = Befehl, %player%)
 items:
   - {icon: NETHER_STAR, name: "<gold>Battle-Pass Premium", cost: 500, type: COMMAND, value: "bp give %player%", amount: 1, lore: ["<gray>Premium-Pass dieser Season"]}
-  - {icon: NAME_TAG, name: "<green>PREMIUM-Rang", cost: 300, type: COMMAND, value: "rank set %player% premium", amount: 1, lore: ["<gray>Prefix, Homes, Kit, AFK-Bonus"]}
+  - {icon: NAME_TAG, name: "<green>PREMIUM-Rang", cost: 300, type: COMMAND, value: "rank set %player% premium", amount: 1, lore: ["<gray>30 Tage: Prefix, Homes, Kit, AFK-Bonus"]}
   - {icon: NAME_TAG, name: "<gold>ELITE-Rang", cost: 600, type: COMMAND, value: "rank set %player% elite", amount: 1, lore: ["<gray>Alles von PREMIUM und mehr"]}
   - {icon: NAME_TAG, name: "<#ff5555>MVP-Rang", cost: 1000, type: COMMAND, value: "rank set %player% mvp", amount: 1, lore: ["<gray>Alles von ELITE und mehr"]}
   - {icon: NAME_TAG, name: "<#c040ff>ULTRA-Rang", cost: 1600, type: COMMAND, value: "rank set %player% ultra", amount: 1, lore: ["<gray>Alles von MVP und mehr"]}

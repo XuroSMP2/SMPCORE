@@ -28,7 +28,10 @@ public final class RankManager {
     private final Map<UUID, PermissionAttachment> attachments = new HashMap<>();
     private String defaultRank = "spieler";
 
-    public RankManager(SMPCore plugin) { this.plugin = plugin; }
+    public RankManager(SMPCore plugin) {
+        this.plugin = plugin;
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> { for (Player q : Bukkit.getOnlinePlayers()) rankOf(q.getUniqueId()); }, 1200L, 1200L);
+    }
 
     public void load() {
         ranks.clear();
@@ -72,15 +75,29 @@ public final class RankManager {
 
     public Rank rankOf(UUID id) {
         PlayerData d = plugin.data().get(id);
+        if (d != null && d.rankUntil > 0 && System.currentTimeMillis() >= d.rankUntil) expire(d);
         Rank r = d == null || d.rank == null ? null : ranks.get(d.rank.toLowerCase(Locale.ROOT));
         return r != null ? r : ranks.get(defaultRank);
     }
 
-    public void setRank(UUID id, String rankId) {
+    /** Laufzeit in Tagen für einen Rang laut config.yml (rank-duration-days.<rang>), 0 = dauerhaft. */
+    public int defaultDays(String rankId) {
+        return plugin.getConfig().getInt("rank-duration-days." + rankId.toLowerCase(Locale.ROOT), 0);
+    }
+
+    /** Setzt den Rang; zeitlich begrenzte Ränge (z.B. PREMIUM = 30 Tage) laufen automatisch ab. */
+    public void setRank(UUID id, String rankId) { setRank(id, rankId, defaultDays(rankId)); }
+
+    /** days > 0: Rang läuft nach so vielen Tagen ab (verlängert sich, wenn derselbe Rang noch aktiv ist). days <= 0: dauerhaft. */
+    public void setRank(UUID id, String rankId, int days) {
         PlayerData d = plugin.data().get(id);
         if (d == null) return;
         String key = rankId.toLowerCase(Locale.ROOT);
+        long now = System.currentTimeMillis();
+        if (days > 0 && key.equals(d.rank) && d.rankUntil > now) d.rankUntil += days * 86_400_000L;
+        else d.rankUntil = days > 0 ? now + days * 86_400_000L : 0;
         d.rank = key.equals(defaultRank) ? null : key;
+        if (d.rank == null) d.rankUntil = 0;
         Player p = Bukkit.getPlayer(id);
         if (p != null) {
             apply(p);
@@ -88,6 +105,27 @@ public final class RankManager {
             Msg.use("rank");
             try { Msg.send(p, "Dein Rang ist jetzt: " + rankOf(id).display); } finally { Msg.use(prev); }
         }
+    }
+
+    /** Abgelaufener Rang -> zurück auf den Standardrang. */
+    private void expire(PlayerData d) {
+        String old = d.rank;
+        d.rank = null;
+        d.rankUntil = 0;
+        Player p = Bukkit.getPlayer(d.uuid);
+        if (p != null) {
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                apply(p);
+                Msg.send(p, "<yellow>Dein Rang <white>" + Msg.esc(old == null ? "" : old.toUpperCase(Locale.ROOT)) + "<yellow> ist abgelaufen. Du kannst ihn im Gem-Shop verlängern.");
+            });
+        }
+    }
+
+    /** Verbleibende Tage des zeitlich begrenzten Rangs (0 = dauerhaft/keiner). */
+    public long daysLeft(UUID id) {
+        PlayerData d = plugin.data().get(id);
+        if (d == null || d.rankUntil <= 0) return 0;
+        return Math.max(1, (d.rankUntil - System.currentTimeMillis() + 86_399_999L) / 86_400_000L);
     }
 
     public void apply(Player p) {

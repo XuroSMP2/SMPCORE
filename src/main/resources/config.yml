@@ -156,6 +156,11 @@ afk:
   crystals: 1              # Stars pro Intervall (Rang-Bonus siehe ranks.yml: afk-bonus)
 
 # Clans
+# Zeitlich begrenzte Ränge: Tage pro Rang (0/fehlt = dauerhaft). PREMIUM gilt normal 30 Tage, Kauf im Gem-Shop verlängert um 30 Tage.
+# Admins können per /rank set <Spieler> <Rang> [Tage|perm] davon abweichen.
+rank-duration-days:
+  premium: 30
+
 clans:
   create-cost: 50000
   max-members: 10

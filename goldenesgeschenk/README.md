@@ -1,0 +1,37 @@
+# GoldenesGeschenk
+
+Paper-Plugin (1.21.4+, Java 21): zufällige Belohnungen beim Abbau **natürlicher Erze**.
+
+- Drops: Geld, Spawner, Items/Specials, eigene Konsolenbefehle (alles in `config.yml`)
+- Seltenheiten: Common, Rare, Epic, Legendary, Mythic – Gewichte frei einstellbar
+- Effekte: Partikel, Sounds, Titel, Chat, Broadcast, Helix-/Mythic-Animation
+- Events: zeitlich begrenzt, Bossbar-Countdown, Ansagen, Auto-Events, Event-Statistik
+- Statistiken: SQLite oder MySQL
+- Schutz: platzierte/verschobene Erze zählen nicht, Spawner sind signiert (HMAC) und einmalig (Duplikat-/Fälschungsschutz)
+
+> Alle Wahrscheinlichkeiten und Beträge in der Config sind **eigene Platzhalter-Werte**, keine Originalwerte von HugoSMP.
+
+## Installation
+1. `GoldenesGeschenk.jar` in `plugins/` legen (Download: Releases → *GoldenesGeschenk (Latest Build)*).
+2. Server starten, `plugins/GoldenesGeschenk/config.yml` und `messages.yml` anpassen.
+3. `/goldenesgeschenk reload`
+4. Event starten: `/goldenesgeschenk start 60`
+
+### Geld
+`economy.mode: AUTO` nutzt Vault, falls eine Economy vorhanden ist, sonst den Konsolenbefehl `economy.command`.
+Der Standard (`eco give %player% %amount%`) passt zu **SMPCore**.
+
+## Befehle
+| Befehl | Beschreibung | Permission |
+|---|---|---|
+| `/goldenesgeschenk start [Minuten]` | Event starten | goldenesgeschenk.admin |
+| `/goldenesgeschenk stop` | Event beenden | goldenesgeschenk.admin |
+| `/goldenesgeschenk reload` | Config neu laden | goldenesgeschenk.admin |
+| `/goldenesgeschenk info` | Status, Chance, Seltenheiten | goldenesgeschenk.info (alle) |
+| `/goldenesgeschenk give <Spieler> <Belohnung>` | Belohnung vergeben | goldenesgeschenk.admin |
+| `/goldenesgeschenk stats [Spieler]` | Statistik (fremde: Admin) | goldenesgeschenk.stats (alle) |
+
+Aliase: `/gg`, `/geschenk`.
+
+## Eigene Belohnungen
+Neuen Eintrag unter `rewards:` anlegen (`type: MONEY | SPAWNER | ITEM | COMMAND`), `rarity` und `weight` setzen, `/goldenesgeschenk reload`.

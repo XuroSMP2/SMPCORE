@@ -48,6 +48,7 @@ public final class DataManager {
                 d.dailyStreak = c.getInt("dailyStreak");
                 d.scoreboardOff = c.getBoolean("scoreboardOff");
                 d.rank = c.getString("rank");
+                d.rankUntil = c.getLong("rankUntil");
                 d.lastSeen = c.getLong("lastSeen");
                 d.signDay = c.getLong("signDay");
                 d.signCount = c.getInt("signCount");
@@ -98,6 +99,7 @@ public final class DataManager {
             y.set(b + "dailyStreak", d.dailyStreak);
             y.set(b + "scoreboardOff", d.scoreboardOff);
             if (d.rank != null) y.set(b + "rank", d.rank);
+            if (d.rankUntil > 0) y.set(b + "rankUntil", d.rankUntil);
             y.set(b + "lastSeen", d.lastSeen);
             y.set(b + "signDay", d.signDay);
             y.set(b + "signCount", d.signCount);

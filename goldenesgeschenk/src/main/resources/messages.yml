@@ -1,0 +1,47 @@
+# Alle Nachrichten (MiniMessage). Platzhalter in {geschweiften Klammern}.
+prefix: "<gold><bold>Goldenes Geschenk <dark_gray>» <gray>"
+
+no-permission: "<red>Dafuer hast du keine Rechte."
+unknown-command: "<red>Unbekannter Befehl. Nutzung: <white>/goldenesgeschenk <start|stop|reload|info|give|stats>"
+player-not-found: "<red>Spieler nicht gefunden: <white>{player}"
+reward-not-found: "<red>Belohnung nicht gefunden: <white>{reward}"
+number-invalid: "<red>Ungueltige Zahl: <white>{value}"
+reloaded: "<green>Konfiguration neu geladen. <gray>({rewards} Belohnungen)"
+reload-warnings: "<yellow>Beim Laden gab es {count} Warnung(en), siehe Konsole."
+
+event-start: "<gold><bold>Das Goldene Geschenk ist aktiv! <yellow>Baue Erze ab und finde Geld, Spawner und Seltenheiten. <gray>Dauer: <white>{duration}"
+event-end: "<gold><bold>Das Goldene Geschenk ist vorbei! <gray>Gefunden wurden <white>{finds} <gray>Belohnungen."
+event-end-top: "<gray>{place}. <white>{player} <gray>- <gold>{count} <gray>Funde"
+event-remaining: "<yellow>Das Goldene Geschenk endet in <white>{time}<yellow>!"
+event-already: "<red>Das Event laeuft bereits. Mit /goldenesgeschenk stop beenden."
+event-not-running: "<red>Es laeuft gerade kein Event."
+event-stopped: "<yellow>Das Event wurde beendet."
+event-started: "<green>Event gestartet fuer {duration}."
+bossbar: "<gold><bold>Goldenes Geschenk <gray>- noch <white>{time}"
+
+info-header: "<gold><bold>Goldenes Geschenk"
+info-status-active: "<gray>Status: <green>AKTIV <gray>(noch <white>{time}<gray>)"
+info-status-inactive: "<gray>Status: <red>kein Event <gray>(Drops nur im Event: <white>{required}<gray>)"
+info-chance: "<gray>Grundchance pro Erz: <white>{chance}% <gray>(x{mult} im Event)"
+info-rarity: "<gray>- {rarity} <gray>{percent}% <dark_gray>({count} Belohnungen)"
+info-next-auto: "<gray>Naechstes Auto-Event in: <white>{time}"
+
+found: "<gray>Du hast <gold>{reward} <gray>gefunden! {rarity}"
+found-money: "<gray>Du hast <gold>{reward} <gray>gefunden: <green>{amount}$ <gray>{rarity}"
+found-spawner: "<gray>Du hast einen <gold>{reward} <gray>gefunden! {rarity}"
+inventory-full: "<yellow>Dein Inventar war voll - die Belohnung liegt vor deinen Fuessen."
+broadcast: "<gold><bold>GESCHENK <dark_gray>» <white>{player} <gray>hat <gold>{reward}{amount} <gray>gefunden! {rarity}"
+title-sub: "{reward}"
+title-sub-money: "{reward} <gray>- <green>{amount}$"
+
+given: "<green>{player} hat {reward} erhalten."
+given-target: "<gray>Du hast <gold>{reward} <gray>vom Team erhalten."
+
+stats-header: "<gold><bold>Statistik von {player}"
+stats-line: "<gray>- {rarity}<gray>: <white>{count}"
+stats-total: "<gray>Gesamt: <white>{count} <gray>Funde, <green>{money}$ <gray>Geld, <white>{spawners} <gray>Spawner"
+stats-none: "<gray>Noch keine Funde."
+stats-disabled: "<red>Statistiken sind nicht verfuegbar (Datenbankfehler, siehe Konsole)."
+
+spawner-fake: "<red>Dieser Spawner ist ungueltig oder gefaelscht und wurde entfernt."
+spawner-used: "<red>Dieser Spawner wurde bereits platziert (Duplikat) und wurde entfernt."

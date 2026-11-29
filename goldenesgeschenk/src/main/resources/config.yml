@@ -1,0 +1,241 @@
+# ======================================================================
+#  GoldenesGeschenk - Konfiguration
+#  ALLE Wahrscheinlichkeiten und Betraege hier sind eigene Platzhalter-Werte
+#  (KEINE Originalwerte von HugoSMP). Stell sie nach Geschmack ein.
+# ======================================================================
+
+# ---------------------------------------------------------------- Event
+event:
+  # true  = Drops gibt es NUR waehrend eines laufenden Events (/goldenesgeschenk start)
+  # false = Drops sind immer aktiv, das Event gibt nur den Bonus (chance-multiplier)
+  require-event: true
+  default-duration-minutes: 60
+  chance-multiplier: 1.0          # waehrend des Events (z.B. 2.0 = doppelte Chance)
+  bossbar: true                   # Countdown oben im Bildschirm
+  announce-at-seconds: [600, 300, 60, 10]   # Ansagen vor Eventende
+  # Automatische Events (optional)
+  auto:
+    enabled: false
+    interval-minutes: 360         # Abstand zwischen zwei Events
+    duration-minutes: 60
+
+# ---------------------------------------------------------------- Drops
+drops:
+  base-chance: 0.015              # Grundchance pro abgebautem Erz (0.015 = 1,5 %)
+  # Welten, in denen Drops moeglich sind. Leer = alle Welten.
+  worlds: []
+  require-pickaxe: true
+  allow-silk-touch: false         # Mit Behutsamkeit abgebaute Erze zaehlen
+  allow-creative: false
+  cooldown-ms: 0                  # Mindestabstand zwischen zwei Drops eines Spielers (0 = aus)
+  # Erz -> Multiplikator auf base-chance (seltene Erze = hoehere Chance)
+  ores:
+    COAL_ORE: 0.5
+    DEEPSLATE_COAL_ORE: 0.5
+    COPPER_ORE: 0.6
+    DEEPSLATE_COPPER_ORE: 0.6
+    IRON_ORE: 0.8
+    DEEPSLATE_IRON_ORE: 0.8
+    GOLD_ORE: 1.0
+    DEEPSLATE_GOLD_ORE: 1.0
+    NETHER_GOLD_ORE: 0.8
+    NETHER_QUARTZ_ORE: 0.6
+    REDSTONE_ORE: 0.8
+    DEEPSLATE_REDSTONE_ORE: 0.8
+    LAPIS_ORE: 1.0
+    DEEPSLATE_LAPIS_ORE: 1.0
+    DIAMOND_ORE: 1.5
+    DEEPSLATE_DIAMOND_ORE: 1.5
+    EMERALD_ORE: 1.5
+    DEEPSLATE_EMERALD_ORE: 1.5
+    ANCIENT_DEBRIS: 2.0
+  # Ab diesem Geldbetrag wird ein Geld-Drop immer im Chat verkuendet
+  broadcast-money-min: 250000
+
+# ---------------------------------------------------------------- Seltenheiten
+# weight = relatives Gewicht bei der Auswahl der Seltenheit (Summe muss nicht 100 sein).
+# Nur Stufen, die mindestens eine Belohnung haben, werden gewuerfelt.
+# animation: NONE | BURST | HELIX | MYTHIC
+rarities:
+  common:
+    weight: 70
+    name: "<white><bold>COMMON"
+    color: "<white>"
+    sound: "minecraft:entity.experience_orb.pickup"
+    pitch: 1.0
+    sound2: ""
+    particle: HAPPY_VILLAGER
+    particles: 12
+    title: "<white>Goldenes Geschenk"
+    broadcast: false
+    animation: NONE
+  rare:
+    weight: 20
+    name: "<aqua><bold>RARE"
+    color: "<aqua>"
+    sound: "minecraft:entity.player.levelup"
+    pitch: 1.2
+    sound2: ""
+    particle: END_ROD
+    particles: 25
+    title: "<aqua>Goldenes Geschenk"
+    broadcast: false
+    animation: BURST
+  epic:
+    weight: 7
+    name: "<light_purple><bold>EPIC"
+    color: "<light_purple>"
+    sound: "minecraft:entity.firework_rocket.twinkle"
+    pitch: 1.0
+    sound2: "minecraft:entity.player.levelup"
+    particle: FIREWORK
+    particles: 40
+    title: "<light_purple>Goldenes Geschenk"
+    broadcast: false
+    animation: BURST
+  legendary:
+    weight: 2.4
+    name: "<gold><bold>LEGENDARY"
+    color: "<gold>"
+    sound: "minecraft:ui.toast.challenge_complete"
+    pitch: 1.0
+    sound2: "minecraft:entity.firework_rocket.launch"
+    particle: TOTEM_OF_UNDYING
+    particles: 60
+    title: "<gold><bold>Goldenes Geschenk"
+    broadcast: true
+    animation: HELIX
+  mythic:
+    weight: 0.6
+    name: "<red><bold>MYTHIC"
+    color: "<red>"
+    sound: "minecraft:entity.ender_dragon.growl"
+    pitch: 1.0
+    sound2: "minecraft:entity.lightning_bolt.thunder"
+    particle: FLAME
+    particles: 100
+    title: "<red><bold>Goldenes Geschenk"
+    broadcast: true
+    animation: MYTHIC
+
+# ---------------------------------------------------------------- Belohnungen
+# type: MONEY | SPAWNER | ITEM | COMMAND
+#   MONEY:   min, max (zufaelliger Betrag), step (Rundung, Standard 1)
+#   SPAWNER: mob (Bukkit-EntityType, z.B. ZOMBIE)
+#   ITEM:    material, amount, lore (Liste), enchants (Name: Stufe)
+#   COMMAND: commands (Konsole, %player% = Spielername)
+# weight = Gewicht INNERHALB der Seltenheitsstufe.  name = Anzeigename (MiniMessage).
+rewards:
+  geld_klein:
+    type: MONEY
+    rarity: common
+    weight: 100
+    name: "<green>Kleiner Geldsegen"
+    min: 500
+    max: 2500
+    step: 50
+  geld_mittel:
+    type: MONEY
+    rarity: rare
+    weight: 100
+    name: "<green>Geldsegen"
+    min: 5000
+    max: 15000
+    step: 500
+  geld_gross:
+    type: MONEY
+    rarity: epic
+    weight: 100
+    name: "<green>Grosser Geldsegen"
+    min: 25000
+    max: 75000
+    step: 1000
+  geld_jackpot:
+    type: MONEY
+    rarity: legendary
+    weight: 70
+    name: "<gold>Geld-Jackpot"
+    min: 150000
+    max: 400000
+    step: 5000
+  geld_mega_jackpot:
+    type: MONEY
+    rarity: mythic
+    weight: 60
+    name: "<red>MEGA-JACKPOT"
+    min: 1000000
+    max: 2500000
+    step: 50000
+  spawner_zombie:
+    type: SPAWNER
+    rarity: rare
+    weight: 50
+    mob: ZOMBIE
+    name: "<green>Zombie-Spawner"
+  spawner_skelett:
+    type: SPAWNER
+    rarity: rare
+    weight: 50
+    mob: SKELETON
+    name: "<gray>Skelett-Spawner"
+  spawner_creeper:
+    type: SPAWNER
+    rarity: epic
+    weight: 40
+    mob: CREEPER
+    name: "<green>Creeper-Spawner"
+  spawner_blaze:
+    type: SPAWNER
+    rarity: legendary
+    weight: 30
+    mob: BLAZE
+    name: "<gold>Blaze-Spawner"
+  spawner_eisengolem:
+    type: SPAWNER
+    rarity: mythic
+    weight: 40
+    mob: IRON_GOLEM
+    name: "<red>Eisengolem-Spawner"
+  special_diamanten:
+    type: ITEM
+    rarity: epic
+    weight: 20
+    material: DIAMOND
+    amount: 16
+    name: "<aqua>16 Diamanten"
+  special_netherstern:
+    type: ITEM
+    rarity: legendary
+    weight: 10
+    material: NETHER_STAR
+    amount: 1
+    name: "<gold>Netherstern"
+  ueberraschung_totem:
+    type: ITEM
+    rarity: mythic
+    weight: 20
+    material: TOTEM_OF_UNDYING
+    amount: 1
+    name: "<red>Goldener Totem"
+    lore:
+      - "<gray>Ein Geschenk aus dem Goldenen Geschenk."
+    enchants: {}
+
+# ---------------------------------------------------------------- Wirtschaft
+economy:
+  # AUTO    = Vault, wenn vorhanden, sonst COMMAND
+  # VAULT   = nur Vault
+  # COMMAND = Konsolenbefehl (Standard passt zu SMPCore: /eco give <Spieler> <Betrag>)
+  mode: AUTO
+  command: "eco give %player% %amount%"
+
+# ---------------------------------------------------------------- Speicher (Statistiken)
+storage:
+  type: SQLITE                    # SQLITE oder MYSQL
+  sqlite-file: "stats.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "goldenesgeschenk"
+    user: "root"
+    password: ""

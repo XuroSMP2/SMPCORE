@@ -29,18 +29,24 @@ public final class RankCommand implements TabExecutor {
             }
             case "set" -> {
                 if (!s.hasPermission("smpcore.admin")) { Msg.error(s, "Keine Rechte."); return true; }
-                if (a.length < 3) { Msg.error(s, "Nutzung: /rank set <Spieler> <Rang>"); return true; }
+                if (a.length < 3) { Msg.error(s, "Nutzung: /rank set <Spieler> <Rang> [Tage|perm]"); return true; }
                 PlayerData d = plugin.data().find(a[1]);
                 RankManager.Rank r = plugin.ranks().get(a[2]);
                 if (d == null) { Msg.error(s, "Spieler nicht gefunden."); return true; }
                 if (r == null) { Msg.error(s, "Rang nicht gefunden. /rank list"); return true; }
-                plugin.ranks().setRank(d.uuid, r.id);
-                Msg.ok(s, Msg.esc(d.name) + " hat jetzt den Rang " + r.id + ".");
+                int days = plugin.ranks().defaultDays(r.id);
+                if (a.length >= 4) {
+                    if (a[3].equalsIgnoreCase("perm") || a[3].equalsIgnoreCase("dauerhaft")) days = 0;
+                    else { try { days = Integer.parseInt(a[3]); } catch (NumberFormatException ex) { Msg.error(s, "Tage müssen eine Zahl sein (oder 'perm')."); return true; } }
+                }
+                plugin.ranks().setRank(d.uuid, r.id, days);
+                Msg.ok(s, Msg.esc(d.name) + " hat jetzt den Rang " + r.id + (days > 0 ? " für " + days + " Tage." : " (dauerhaft)."));
             }
             default -> {
                 PlayerData d = a.length > 1 ? plugin.data().find(a[1]) : (s instanceof Player p ? plugin.data().get(p.getUniqueId()) : null);
                 if (d == null) { Msg.error(s, "Spieler nicht gefunden."); return true; }
-                Msg.send(s, "<white>" + Msg.esc(d.name) + "<gray>: " + plugin.ranks().rankOf(d.uuid).display);
+                long left = plugin.ranks().daysLeft(d.uuid);
+                Msg.send(s, "<white>" + Msg.esc(d.name) + "<gray>: " + plugin.ranks().rankOf(d.uuid).display + (left > 0 ? " <gray>(noch <white>" + left + "<gray> Tage)" : ""));
             }
         }
         return true;
@@ -50,6 +56,7 @@ public final class RankCommand implements TabExecutor {
     public List<String> onTabComplete(CommandSender s, Command c, String label, String[] a) {
         if (a.length == 1) return Players.complete(a[0], s.hasPermission("smpcore.admin") ? List.of("list", "set", "info") : List.of("list", "info"));
         if (a.length == 2) return Players.names(a[1]);
+        if (a.length == 4 && a[0].equalsIgnoreCase("set")) return Players.complete(a[3], List.of("30", "perm"));
         if (a.length == 3 && a[0].equalsIgnoreCase("set")) return Players.complete(a[2], plugin.ranks().all().stream().map(r -> r.id).toList());
         return List.of();
     }
