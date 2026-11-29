@@ -96,12 +96,12 @@ public final class ScoreboardManager {
                     if (t != null) t.prefix(Msg.c(Placeholders.apply(lines.get(i), p)));
                 }
             }
-            if (see && (doBal || b.shown.isEmpty())) balances(b);
+            if (see && (doBal || b.shown.isEmpty())) balances(p, b);
         }
     }
 
     /** Kontostand unter den Namen aller Spieler (BELOW_NAME), mit festem Text statt Zahl. */
-    private void balances(Board b) {
+    private void balances(Player viewer, Board b) {
         Scoreboard sb = b.sb();
         Objective bo = sb.getObjective("bal");
         if (bo == null) {
@@ -116,11 +116,14 @@ public final class ScoreboardManager {
             PlayerData td = plugin.data().get(t.getUniqueId());
             boolean vis = td != null && plugin.settings().on(t.getUniqueId(), "balance_show") && !plugin.vanished().contains(t.getUniqueId());
             if (!vis) { if (b.shown.remove(name) != null) sb.resetScores(name); continue; }
-            String txt = de.smpcore.economy.EconomyManager.fmt(td.money);
+            double bty = plugin.bounties().get(t.getUniqueId());
+            String fmt = plugin.getConfig().getString("settings.belowname-format", "%i_money% <green>{balance} <dark_gray>| <red>%i_deaths% {bounty}");
+            String txt = plugin.packs().apply(fmt.replace("{balance}", de.smpcore.economy.EconomyManager.fmt(td.money))
+                    .replace("{bounty}", bty > 0 ? de.smpcore.economy.EconomyManager.fmt(bty) : "-"), viewer);
             if (!txt.equals(b.shown.get(name))) {
                 Score sc = bo.getScore(name);
                 sc.setScore(0);
-                sc.numberFormat(io.papermc.paper.scoreboard.numbers.NumberFormat.fixed(Msg.c("<gold>" + Msg.esc(txt))));
+                sc.numberFormat(io.papermc.paper.scoreboard.numbers.NumberFormat.fixed(Msg.c(txt)));
                 b.shown.put(name, txt);
             }
         }

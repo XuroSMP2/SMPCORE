@@ -27,6 +27,8 @@ public final class ClanManager {
     public static final class Clan {
         public final String id;
         public String name, tag, home;
+        /** Tag-Farbe: Name ("red") oder Verlauf ("#ff0000:#ffcc00"). Leer = Standard (gelb). */
+        public String color = "";
         public UUID leader;
         public long created;
         public double bank;
@@ -73,6 +75,7 @@ public final class ClanManager {
                 cl.deaths = c.getInt("deaths");
                 cl.friendlyFire = c.getBoolean("ff");
                 cl.home = c.getString("home");
+                cl.color = c.getString("color", "");
                 ConfigurationSection ms = c.getConfigurationSection("members");
                 if (ms != null) {
                     for (String u : ms.getKeys(false)) {
@@ -103,6 +106,7 @@ public final class ClanManager {
             y.set(b + "deaths", c.deaths);
             y.set(b + "ff", c.friendlyFire);
             y.set(b + "home", c.home);
+            y.set(b + "color", c.color == null || c.color.isBlank() ? null : c.color);
             for (Map.Entry<UUID, Role> e : c.members.entrySet()) y.set(b + "members." + e.getKey(), e.getValue().name());
         }
         Persist.write(plugin, file, y.saveToString(), async);
@@ -117,6 +121,78 @@ public final class ClanManager {
     public Role role(Clan c, UUID id) { return c.members.getOrDefault(id, Role.MEMBER); }
     public int maxMembers() { return plugin.getConfig().getInt("clans.max-members", 10); }
     public boolean canManage(Role actor, Role target) { return actor.atLeast(Role.OFFICER) && actor.ordinal() > target.ordinal(); }
+
+
+    // ---------------------------------------------------------- Tag-Farben
+    /** Deutsche Farbnamen -> MiniMessage-Farben. */
+    public static final Map<String, String> COLORS = new LinkedHashMap<>();
+    /** Verlauf-Vorlagen (zwei Hex-Farben). */
+    public static final Map<String, String[]> GRADIENTS = new LinkedHashMap<>();
+    static {
+        String[][] c = {{"schwarz", "black"}, {"dunkelblau", "dark_blue"}, {"dunkelgruen", "dark_green"}, {"tuerkis", "dark_aqua"}, {"dunkelrot", "dark_red"},
+                {"lila", "dark_purple"}, {"gold", "gold"}, {"grau", "gray"}, {"dunkelgrau", "dark_gray"}, {"blau", "blue"}, {"gruen", "green"}, {"aqua", "aqua"},
+                {"rot", "red"}, {"pink", "light_purple"}, {"gelb", "yellow"}, {"weiss", "white"}};
+        for (String[] x : c) COLORS.put(x[0], x[1]);
+        GRADIENTS.put("sonnenuntergang", new String[]{"#ff512f", "#f09819"});
+        GRADIENTS.put("ozean", new String[]{"#2193b0", "#6dd5ed"});
+        GRADIENTS.put("feuer", new String[]{"#ff0000", "#ffcc00"});
+        GRADIENTS.put("polarlicht", new String[]{"#00c9ff", "#92fe9d"});
+        GRADIENTS.put("galaxie", new String[]{"#654ea3", "#eaafc8"});
+        GRADIENTS.put("zuckerwatte", new String[]{"#ff6a95", "#8f6bff"});
+        GRADIENTS.put("gift", new String[]{"#a8ff00", "#00b84f"});
+        GRADIENTS.put("eis", new String[]{"#9ad8ff", "#ffffff"});
+        GRADIENTS.put("weihnachten", new String[]{"#ff2a2a", "#2bd35b"});
+        GRADIENTS.put("gold-glanz", new String[]{"#ffd000", "#ff8a00"});
+    }
+
+    /** Darf der Leader dieses Clans Farbverläufe nutzen? (Rang höher als clans.solid-color-max-rank, Standard: höher als ELITE) */
+    public boolean gradientAllowed(Clan c) {
+        var lr = plugin.ranks().rankOf(c.leader);
+        var max = plugin.ranks().get(plugin.getConfig().getString("clans.solid-color-max-rank", "elite"));
+        if (lr == null) return false;
+        return max == null || lr.weight > max.weight;
+    }
+
+    /** Der farbige Tag als MiniMessage (ohne Klammern). Ein nicht mehr erlaubter Verlauf (Leader-Rang gesunken) fällt auf Gelb zurück. */
+    public String tagText(Clan c) {
+        String t = Msg.esc(c.tag), col = c.color == null ? "" : c.color;
+        if (col.contains(":")) {
+            String[] g = col.split(":");
+            if (g.length == 2 && gradientAllowed(c)) return "<gradient:" + g[0] + ":" + g[1] + ">" + t + "</gradient>";
+            return "<yellow>" + t + "</yellow>";
+        }
+        if (COLORS.containsValue(col)) return "<" + col + ">" + t + "</" + col + ">";
+        return "<yellow>" + t + "</yellow>";
+    }
+
+    /** "[TAG] " mit grauen Klammern, für Chat, TAB und Namensschild. */
+    public String tagPrefix(Clan c) { return "<dark_gray>[</dark_gray>" + tagText(c) + "<dark_gray>]</dark_gray> "; }
+
+    /** Setzt die Tag-Farbe. spec: deutscher Farbname, "verlauf <Vorlage|#hex #hex>" oder "reset". Gibt eine Fehlermeldung oder null zurück. */
+    public String setColor(Player p, String[] spec) {
+        Clan c = of(p.getUniqueId());
+        if (c == null) return "Du bist in keinem Clan.";
+        if (role(c, p.getUniqueId()) != Role.LEADER) return "Nur der Clan-Leader darf die Farbe ändern.";
+        if (spec.length == 0) return "Nutzung: /clan color <Farbe> | verlauf <Vorlage> | verlauf <#hex> <#hex> | reset";
+        String a = spec[0].toLowerCase(Locale.ROOT).replace("ü", "ue").replace("ß", "ss").replace("ä", "ae").replace("ö", "oe");
+        if (a.equals("reset")) { c.color = ""; save(true); return null; }
+        if (a.equals("verlauf") || a.equals("gradient")) {
+            if (!gradientAllowed(c)) return "Farbverläufe gibt es erst ab einem höheren Rang des Leaders (über " + plugin.getConfig().getString("clans.solid-color-max-rank", "elite").toUpperCase(Locale.ROOT) + ").";
+            String[] g;
+            if (spec.length == 2 && GRADIENTS.containsKey(spec[1].toLowerCase(Locale.ROOT))) g = GRADIENTS.get(spec[1].toLowerCase(Locale.ROOT));
+            else if (spec.length == 3 && spec[1].matches("#[0-9a-fA-F]{6}") && spec[2].matches("#[0-9a-fA-F]{6}")) g = new String[]{spec[1].toLowerCase(Locale.ROOT), spec[2].toLowerCase(Locale.ROOT)};
+            else return "Nutzung: /clan color verlauf <" + String.join("|", GRADIENTS.keySet()) + "> oder /clan color verlauf <#hex> <#hex>";
+            c.color = g[0] + ":" + g[1];
+            save(true);
+            return null;
+        }
+        String mm = COLORS.get(a);
+        if (mm == null && COLORS.containsValue(a)) mm = a;
+        if (mm == null) return "Unbekannte Farbe. Möglich: " + String.join(", ", COLORS.keySet());
+        c.color = mm;
+        save(true);
+        return null;
+    }
 
     private boolean tagTaken(String tag) {
         for (Clan c : clans.values()) if (c.tag.equalsIgnoreCase(tag)) return true;

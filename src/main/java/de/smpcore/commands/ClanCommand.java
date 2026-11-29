@@ -13,6 +13,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -59,7 +60,7 @@ public final class ClanCommand implements TabExecutor {
             case "info" -> {
                 ClanManager.Clan cl = a.length > 1 ? cm.get(a[1]) : cm.of(p.getUniqueId());
                 if (cl == null) { Msg.error(p, "Clan nicht gefunden."); return true; }
-                Msg.send(p, "<yellow><bold>" + Msg.esc(cl.name) + " <dark_gray>[<yellow>" + cl.tag + "<dark_gray>]");
+                Msg.send(p, "<yellow><bold>" + Msg.esc(cl.name) + " " + cm.tagPrefix(cl));
                 StringBuilder sb = new StringBuilder();
                 for (UUID u : cl.members.keySet()) {
                     PlayerData d = plugin.data().get(u);
@@ -68,6 +69,22 @@ public final class ClanCommand implements TabExecutor {
                 }
                 p.sendMessage(Msg.c("<gray>Mitglieder (" + cl.members.size() + "): " + sb));
                 p.sendMessage(Msg.c("<gray>Kills: <red>" + cl.kills + " <gray>Tode: <white>" + cl.deaths + " <gray>Bank: <green>" + EconomyManager.fmt(cl.bank)));
+            }
+            case "color", "farbe" -> {
+                String[] rest = Arrays.copyOfRange(a, 1, a.length);
+                if (rest.length == 0) {
+                    ClanManager.Clan cl = cm.of(p.getUniqueId());
+                    if (cl == null) { Msg.error(p, "Du bist in keinem Clan."); return true; }
+                    p.sendMessage(Msg.c("<yellow>Tag-Farbe: " + cm.tagPrefix(cl)));
+                    p.sendMessage(Msg.c("<gray>Farben: <white>" + String.join("<gray>, <white>", ClanManager.COLORS.keySet())));
+                    p.sendMessage(Msg.c(cm.gradientAllowed(cl) ? "<gray>Verläufe: <white>" + String.join("<gray>, <white>", ClanManager.GRADIENTS.keySet()) + " <gray>oder <white>/clan color verlauf <#hex> <#hex>"
+                            : "<gray>Farbverläufe: <dark_gray>erst ab höherem Rang des Leaders"));
+                    p.sendMessage(Msg.c("<gray>Setzen: <white>/clan color <Farbe> <dark_gray>| <white>/clan color reset"));
+                    return true;
+                }
+                String err = cm.setColor(p, rest);
+                if (err != null) Msg.error(p, err);
+                else { ClanManager.Clan cl = cm.of(p.getUniqueId()); p.sendMessage(Msg.c("<green>Clan-Farbe geändert: " + cm.tagPrefix(cl))); }
             }
             case "top" -> new ClanMenus.Top(p).open();
             case "chat" -> {
@@ -94,15 +111,22 @@ public final class ClanCommand implements TabExecutor {
     @Override
     public List<String> onTabComplete(CommandSender s, Command c, String label, String[] a) {
         if (a.length == 1) return Players.complete(a[0], List.of("menu", "create", "invite", "accept", "deny", "leave", "kick", "promote", "demote",
-                "transfer", "disband", "info", "top", "chat", "bank", "sethome", "home", "ff"));
+                "transfer", "disband", "info", "top", "chat", "bank", "sethome", "home", "ff", "color"));
         if (a.length == 2) {
             switch (a[0].toLowerCase(Locale.ROOT)) {
                 case "invite", "kick", "promote", "demote", "transfer" -> { return Players.names(a[1]); }
                 case "accept", "info" -> { return Players.complete(a[1], plugin.clans().all().stream().map(x -> x.name).toList()); }
                 case "bank" -> { return Players.complete(a[1], List.of("deposit", "withdraw")); }
+                case "color", "farbe" -> {
+                    List<String> o = new ArrayList<>(ClanManager.COLORS.keySet());
+                    o.add("verlauf"); o.add("reset");
+                    return Players.complete(a[1], o);
+                }
                 default -> { return List.of(); }
             }
         }
+        if (a.length == 3 && (a[0].equalsIgnoreCase("color") || a[0].equalsIgnoreCase("farbe")) && a[1].toLowerCase(Locale.ROOT).startsWith("verlauf"))
+            return Players.complete(a[2], new ArrayList<>(ClanManager.GRADIENTS.keySet()));
         return List.of();
     }
 }

@@ -43,40 +43,48 @@ public final class TabManager {
     private Component listName(Player p) {
         ClanManager.Clan clan = plugin.clans().of(p.getUniqueId());
         RankManager.Rank r = plugin.ranks().rankOf(p.getUniqueId());
-        String clanTag = clan == null ? "" : "<dark_gray>[<yellow>" + clan.tag + "<dark_gray>] ";
+        String clanTag = clan == null ? "" : plugin.clans().tagPrefix(clan);
         String nc = plugin.getConfig().getString("tab.name-color", "<white>");
         return Msg.c(clanTag + (r == null ? "" : r.prefix) + nc + Msg.esc(p.getName()) + plugin.live().suffix(p));
     }
 
-    private static String teamName(RankManager.Rank r) {
-        String id = r.id.length() > 10 ? r.id.substring(0, 10) : r.id;
-        return String.format("xr%03d_%s", Math.max(0, Math.min(999, 999 - r.weight)), id);
+    /** Ein Team pro Spieler (damit jeder seinen eigenen Clan-Tag über dem Kopf haben kann), sortiert nach Rang, dann nach Name. */
+    private static String teamName(RankManager.Rank r, Player q) {
+        String nm = q.getName().toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9_]", "_");
+        if (nm.length() > 9) nm = nm.substring(0, 9);
+        char h = Character.forDigit(Math.floorMod(q.getName().hashCode(), 36), 36);
+        return String.format("xr%03d_", Math.max(0, Math.min(999, 999 - r.weight))) + nm + h;
     }
 
-    /** Sortiert die TAB-Liste nach Rang (auf der Haupt- und allen Spieler-Scoreboards). */
+    /** Sortiert die TAB-Liste nach Rang und setzt das Namensschild: [CLAN] Rang-Prefix Name. */
     private void syncTeams() {
         List<Scoreboard> all = new ArrayList<>(plugin.scoreboards().boards());
         all.add(Bukkit.getScoreboardManager().getMainScoreboard());
         boolean nametag = plugin.getConfig().getBoolean("tab.nametag-prefix", true);
+        boolean clanTag = plugin.getConfig().getBoolean("tab.nametag-clan", true);
+        String nc = plugin.getConfig().getString("tab.name-color", "<white>");
         for (Scoreboard sb : all) {
             for (Player q : Bukkit.getOnlinePlayers()) {
                 RankManager.Rank r = plugin.ranks().rankOf(q.getUniqueId());
                 if (r == null) continue;
-                String tn = teamName(r);
+                String tn = teamName(r, q);
                 Team t = sb.getTeam(tn);
                 if (t == null) t = sb.registerNewTeam(tn);
-                t.prefix(nametag ? Msg.c(r.prefix + plugin.getConfig().getString("tab.name-color", "<white>")) : Component.empty());
+                ClanManager.Clan clan = clanTag ? plugin.clans().of(q.getUniqueId()) : null;
+                Component prefix = nametag ? Msg.c((clan == null ? "" : plugin.clans().tagPrefix(clan)) + r.prefix + nc) : Component.empty();
+                if (!prefix.equals(t.prefix())) t.prefix(prefix);
                 Team cur = sb.getEntryTeam(q.getName());
                 if (cur != t) {
                     if (cur != null && cur.getName().startsWith("xr")) cur.removeEntry(q.getName());
                     t.addEntry(q.getName());
                 }
             }
-            for (Team t : sb.getTeams()) {
+            for (Team t : new ArrayList<>(sb.getTeams())) {
                 if (!t.getName().startsWith("xr")) continue;
                 for (String entry : new HashSet<>(t.getEntries())) {
                     if (Bukkit.getPlayerExact(entry) == null) t.removeEntry(entry);
                 }
+                if (t.getEntries().isEmpty()) t.unregister();
             }
         }
     }

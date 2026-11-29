@@ -33,7 +33,7 @@ public final class ChatListener implements Listener {
         }
         if (!plugin.getConfig().getBoolean("chat.rank-format", true)) return;
         RankManager.Rank r = plugin.ranks().rankOf(p.getUniqueId());
-        String prefix = (clan == null ? "" : "<dark_gray>[<yellow>" + clan.tag + "<dark_gray>] ") + (r == null ? "" : r.prefix);
+        String prefix = (clan == null ? "" : plugin.clans().tagPrefix(clan)) + (r == null ? "" : r.prefix);
         e.renderer(ChatRenderer.viewerUnaware((source, name, message) ->
                 Msg.c(prefix + Msg.esc(source.getName()) + plugin.live().suffix(source) + "<dark_gray> » <white>").append(message)));
     }

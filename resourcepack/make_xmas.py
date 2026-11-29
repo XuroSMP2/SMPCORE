@@ -93,7 +93,8 @@ def star():
     return outline(im, rgb('6b3d00'))
 
 
-XTEX = {'xmas_present': present(), 'candy_cane': candy_cane(), 'xmas_cookie': cookie(), 'xmas_star': star()}
+import xmas_hd
+XTEX = {'xmas_present': xmas_hd.present(), 'candy_cane': xmas_hd.candy_cane(), 'xmas_cookie': xmas_hd.cookie(), 'xmas_star': xmas_hd.star()}  # HD 64x64
 XMODELS = {  # Basis-Item -> [(custom_model_data, Modell)]
     'chest': [(20, 'xmas_present')], 'stick': [(21, 'candy_cane')], 'cookie': [(22, 'xmas_cookie')], 'nether_star': [(23, 'xmas_star')],
 }
@@ -207,7 +208,7 @@ def build():
         for x in range(sheet.w):
             sheet.px[y][x] = (40, 22, 60, 255)
     for i, n in enumerate(['xmas_present', 'candy_cane', 'xmas_cookie', 'xmas_star']):
-        sheet.blit(XTEX[n].scaled(6), 8 + i * 110, 8)
+        sheet.blit(XTEX[n].scaled(1), 8 + i * 110, 8)
     sheet.blit(chest_texture(), 480, 8)
     open(os.path.join(OUT, 'preview-weihnachten.png'), 'wb').write(sheet.png())
     return sha

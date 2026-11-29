@@ -159,6 +159,9 @@ afk:
 clans:
   create-cost: 50000
   max-members: 10
+  # Clan-Tag-Farbe: Leader mit diesem Rang oder niedriger dürfen nur die 16 normalen Farben (/clan color rot),
+  # Leader mit höherem Rang zusätzlich Farbverläufe (/clan color verlauf feuer | verlauf #ff0000 #ffcc00).
+  solid-color-max-rank: elite
 
 # Automatischer Keyall: alle X Minuten bekommen alle Online-Spieler Keys
 keyall:
@@ -215,6 +218,7 @@ orders:
 tab:
   enabled: true
   nametag-prefix: true
+  nametag-clan: true           # Clan-Tag links neben dem Namen über dem Kopf
   name-color: "<white>"
   header:
   - ""
@@ -443,6 +447,8 @@ anti-piechart:
 # Feature an/aus: features.settings. Nachtsicht braucht die Permission smpcore.settings.nightvision.
 settings:
   mobspawn-radius: 64          # Spieler in diesem Umkreis zählen für "Monster-Spawns aus"
+  # Text unter dem Namen. %i_money% / %i_deaths% = Pack-Icons (Fallback Emoji ohne Pack)
+  belowname-format: "%i_money% <green>{balance} <dark_gray>| <red>%i_deaths% {bounty}"
   balance-below-name: true     # Kontostand unter dem Namen (jeder Spieler kann es in /settings aus-/einschalten)
 
 # ===== Weihnachten =====
