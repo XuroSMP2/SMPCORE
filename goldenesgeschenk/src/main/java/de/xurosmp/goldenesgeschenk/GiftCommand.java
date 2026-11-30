@@ -31,10 +31,10 @@ public final class GiftCommand implements TabExecutor {
                 int min = plugin.getConfig().getInt("event.default-duration-minutes", 60);
                 if (a.length > 1) {
                     try { min = Integer.parseInt(a[1]); } catch (NumberFormatException e) { m.send(s, "number-invalid", "value", a[1]); return true; }
-                    if (min < 1 || min > 10_080) { m.send(s, "number-invalid", "value", a[1]); return true; }
+                    if (min < 1 || min > 129_600) { m.send(s, "number-invalid", "value", a[1]); return true; }
                 }
                 if (!plugin.events().start(min)) { m.send(s, "event-already"); return true; }
-                m.send(s, "event-started", "duration", min + " Min.");
+                m.send(s, "event-started", "duration", Messages.duration(min));
             }
             case "stop" -> {
                 if (!admin(s)) return true;
@@ -131,7 +131,7 @@ public final class GiftCommand implements TabExecutor {
         } else if (a.length == 3 && a[0].equalsIgnoreCase("give") && s.hasPermission("goldenesgeschenk.admin")) {
             for (Reward r : plugin.rewards().all()) if (r.id.startsWith(a[2].toLowerCase(Locale.ROOT))) out.add(r.id);
         } else if (a.length == 2 && a[0].equalsIgnoreCase("start")) {
-            out.addAll(List.of("30", "60", "120"));
+            out.addAll(List.of("60", "1440", "10080", "30240"));
         }
         return out;
     }

@@ -81,7 +81,7 @@ public final class EventManager {
         }
         if (announce) {
             long mins = Math.max(1, Math.round((end - System.currentTimeMillis()) / 60000.0));
-            Bukkit.broadcast(plugin.messages().p("event-start", "duration", mins + " Min."));
+            Bukkit.broadcast(plugin.messages().p("event-start", "duration", Messages.duration(mins)));
             for (Player p : Bukkit.getOnlinePlayers()) p.playSound(p.getLocation(), "minecraft:ui.toast.challenge_complete", org.bukkit.SoundCategory.MASTER, 1f, 1f);
         }
         saveState();

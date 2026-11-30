@@ -52,7 +52,19 @@ public final class Messages {
 
     public static String time(long seconds) {
         if (seconds < 0) seconds = 0;
-        long h = seconds / 3600, m = (seconds % 3600) / 60, s = seconds % 60;
+        long d = seconds / 86400, h = (seconds % 86400) / 3600, m = (seconds % 3600) / 60, s = seconds % 60;
+        if (d > 0) return String.format("%dT %02d:%02d:%02d", d, h, m, s);
         return h > 0 ? String.format("%d:%02d:%02d", h, m, s) : String.format("%02d:%02d", m, s);
+    }
+
+    /** Dauer in Minuten als Text, z.B. "3 Wochen", "2 Tage 4 Std.", "30 Min.". */
+    public static String duration(long minutes) {
+        long d = minutes / 1440, h = (minutes % 1440) / 60, m = minutes % 60;
+        if (d >= 7 && d % 7 == 0 && h == 0 && m == 0) return (d / 7) + (d / 7 == 1 ? " Woche" : " Wochen");
+        StringBuilder sb = new StringBuilder();
+        if (d > 0) sb.append(d).append(d == 1 ? " Tag " : " Tage ");
+        if (h > 0) sb.append(h).append(" Std. ");
+        if (m > 0 || sb.length() == 0) sb.append(m).append(" Min.");
+        return sb.toString().trim();
     }
 }

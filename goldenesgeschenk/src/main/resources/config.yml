@@ -9,15 +9,15 @@ event:
   # true  = Drops gibt es NUR waehrend eines laufenden Events (/goldenesgeschenk start)
   # false = Drops sind immer aktiv, das Event gibt nur den Bonus (chance-multiplier)
   require-event: true
-  default-duration-minutes: 60
+  default-duration-minutes: 30240   # 3 Wochen (21 Tage x 24 h x 60 min). /goldenesgeschenk start <Minuten> geht bis 90 Tage
   chance-multiplier: 1.0          # waehrend des Events (z.B. 2.0 = doppelte Chance)
   bossbar: true                   # Countdown oben im Bildschirm
-  announce-at-seconds: [600, 300, 60, 10]   # Ansagen vor Eventende
+  announce-at-seconds: [604800, 86400, 3600, 600, 60, 10]   # 1 Woche, 1 Tag, 1 Std., ...   # Ansagen vor Eventende
   # Automatische Events (optional)
   auto:
     enabled: false
     interval-minutes: 360         # Abstand zwischen zwei Events
-    duration-minutes: 60
+    duration-minutes: 30240
 
 # ---------------------------------------------------------------- Drops
 drops:
@@ -224,7 +224,7 @@ rewards:
 # "picks-per-day" Crates seiner Wahl aussuchen (kommt als Key via give-command).
 daily:
   picks-per-day: 2
-  unlock-days: 21                # Das Goldene Geschenk gilt 3 Wochen (21 Tage) ab dem Fund; 0 = dauerhaft
+  unlock-days: 0                 # 0 = Goldenes Geschenk dauerhaft; sonst nur so viele Tage ab dem Fund
   timezone: "Europe/Berlin"      # um Mitternacht dieser Zeitzone setzt sich der Tag zurueck
   give-command: "crate give %player% %crate% 1"
   crates:                        # id aus SMPCore crates.yml

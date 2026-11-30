@@ -4,7 +4,7 @@ Paper-Plugin (1.21.4+, Java 21): zufällige Belohnungen beim Abbau **natürliche
 
 - Drops: Goldnuggets (1.000–100.000 $, häufig), Goldbarren (100.000–1.000.000 $, seltener), Spawner und Crate-Keys (noch seltener) und das **Goldene Geschenk** (am seltensten)
 - Geld wird sofort gutgeschrieben; unten (Actionbar) zählt die Zahl von 0 auf den Betrag hoch
-- **Goldenes Geschenk gefunden = jeden Tag 2 Crates nach Wahl** (`/geschenk kisten`) – das Geschenk gilt 3 Wochen (21 Tage, einstellbar)
+- **Goldenes Geschenk gefunden = jeden Tag 2 Crates nach Wahl** (`/geschenk kisten`) 
 - Seltenheiten: Common, Rare, Epic, Legendary, Mythic – Gewichte frei einstellbar
 - Effekte: Partikel, Sounds, Titel, Chat, Broadcast, Helix-/Mythic-Animation
 - Events: zeitlich begrenzt, Bossbar-Countdown, Ansagen, Auto-Events, Event-Statistik
@@ -17,7 +17,7 @@ Paper-Plugin (1.21.4+, Java 21): zufällige Belohnungen beim Abbau **natürliche
 1. `GoldenesGeschenk.jar` in `plugins/` legen (Download: Releases → *GoldenesGeschenk (Latest Build)*).
 2. Server starten, `plugins/GoldenesGeschenk/config.yml` und `messages.yml` anpassen.
 3. `/goldenesgeschenk reload`
-4. Event starten: `/goldenesgeschenk start 60`
+4. Event starten: `/goldenesgeschenk start` (Standard: **3 Wochen**) oder `/goldenesgeschenk start <Minuten>`
 
 ### Geld
 `economy.mode: AUTO` nutzt Vault, falls eine Economy vorhanden ist, sonst den Konsolenbefehl `economy.command`.
