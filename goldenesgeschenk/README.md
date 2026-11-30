@@ -2,7 +2,9 @@
 
 Paper-Plugin (1.21.4+, Java 21): zufällige Belohnungen beim Abbau **natürlicher Erze**.
 
-- Drops: Geld, Spawner, Items/Specials, eigene Konsolenbefehle (alles in `config.yml`)
+- Drops: Goldnuggets (1.000–100.000 $, häufig), Goldbarren (100.000–1.000.000 $, seltener), Spawner und Crate-Keys (noch seltener) und das **Goldene Geschenk** (am seltensten)
+- Geld wird sofort gutgeschrieben; unten (Actionbar) zählt die Zahl von 0 auf den Betrag hoch
+- **Goldenes Geschenk gefunden = jeden Tag 2 Crates nach Wahl** (`/geschenk kisten`)
 - Seltenheiten: Common, Rare, Epic, Legendary, Mythic – Gewichte frei einstellbar
 - Effekte: Partikel, Sounds, Titel, Chat, Broadcast, Helix-/Mythic-Animation
 - Events: zeitlich begrenzt, Bossbar-Countdown, Ansagen, Auto-Events, Event-Statistik
@@ -29,6 +31,8 @@ Der Standard (`eco give %player% %amount%`) passt zu **SMPCore**.
 | `/goldenesgeschenk reload` | Config neu laden | goldenesgeschenk.admin |
 | `/goldenesgeschenk info` | Status, Chance, Seltenheiten | goldenesgeschenk.info (alle) |
 | `/goldenesgeschenk give <Spieler> <Belohnung>` | Belohnung vergeben | goldenesgeschenk.admin |
+| `/goldenesgeschenk kisten` | Tages-Crates wählen (nur mit Goldenem Geschenk) | goldenesgeschenk.daily (alle) |
+| `/goldenesgeschenk unlock/lock <Spieler>` | Goldenes Geschenk manuell geben/entziehen | goldenesgeschenk.admin |
 | `/goldenesgeschenk stats [Spieler]` | Statistik (fremde: Admin) | goldenesgeschenk.stats (alle) |
 
 Aliase: `/gg`, `/geschenk`.

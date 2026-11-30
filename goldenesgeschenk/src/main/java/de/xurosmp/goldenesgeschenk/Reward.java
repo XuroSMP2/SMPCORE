@@ -10,7 +10,7 @@ import java.util.Map;
 
 /** Eine konfigurierte Belohnung. */
 public final class Reward {
-    public enum Type { MONEY, SPAWNER, ITEM, COMMAND }
+    public enum Type { MONEY, SPAWNER, ITEM, COMMAND, GIFT }
 
     public final String id;
     public Type type;

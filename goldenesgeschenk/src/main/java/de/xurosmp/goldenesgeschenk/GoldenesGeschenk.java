@@ -16,6 +16,7 @@ public final class GoldenesGeschenk extends JavaPlugin {
     private SpawnerItems spawners;
     private PlacedBlocks placed;
     private DropListener listener;
+    private DailyManager daily;
 
     @Override
     public void onEnable() {
@@ -32,6 +33,9 @@ public final class GoldenesGeschenk extends JavaPlugin {
         rewards.load();
         db = new StatsDatabase(this);
         db.start();
+        daily = new DailyManager(this);
+        daily.load();
+        getServer().getPluginManager().registerEvents(daily, this);
         events = new EventManager(this);
         events.enable();
         listener = new DropListener(this);
@@ -71,6 +75,7 @@ public final class GoldenesGeschenk extends JavaPlugin {
         getLogger().info(p.getName() + " erhielt " + r.id + " (" + r.rarity.id() + ")" + (g.money() > 0 ? " " + Effects.fmtMoney(g.money()) : ""));
     }
 
+    public DailyManager daily() { return daily; }
     public Messages messages() { return messages; }
     public RewardManager rewards() { return rewards; }
     public EconomyHook economy() { return economy; }

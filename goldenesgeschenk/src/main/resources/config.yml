@@ -58,7 +58,7 @@ drops:
 # animation: NONE | BURST | HELIX | MYTHIC
 rarities:
   common:
-    weight: 70
+    weight: 62
     name: "<white><bold>COMMON"
     color: "<white>"
     sound: "minecraft:entity.experience_orb.pickup"
@@ -70,7 +70,7 @@ rarities:
     broadcast: false
     animation: NONE
   rare:
-    weight: 20
+    weight: 25
     name: "<aqua><bold>RARE"
     color: "<aqua>"
     sound: "minecraft:entity.player.levelup"
@@ -82,7 +82,7 @@ rarities:
     broadcast: false
     animation: BURST
   epic:
-    weight: 7
+    weight: 9
     name: "<light_purple><bold>EPIC"
     color: "<light_purple>"
     sound: "minecraft:entity.firework_rocket.twinkle"
@@ -94,7 +94,7 @@ rarities:
     broadcast: false
     animation: BURST
   legendary:
-    weight: 2.4
+    weight: 3.7
     name: "<gold><bold>LEGENDARY"
     color: "<gold>"
     sound: "minecraft:ui.toast.challenge_complete"
@@ -106,7 +106,7 @@ rarities:
     broadcast: true
     animation: HELIX
   mythic:
-    weight: 0.6
+    weight: 0.3
     name: "<red><bold>MYTHIC"
     color: "<red>"
     sound: "minecraft:entity.ender_dragon.growl"
@@ -119,107 +119,127 @@ rarities:
     animation: MYTHIC
 
 # ---------------------------------------------------------------- Belohnungen
-# type: MONEY | SPAWNER | ITEM | COMMAND
-#   MONEY:   min, max (zufaelliger Betrag), step (Rundung, Standard 1)
-#   SPAWNER: mob (Bukkit-EntityType, z.B. ZOMBIE)
-#   ITEM:    material, amount, lore (Liste), enchants (Name: Stufe)
-#   COMMAND: commands (Konsole, %player% = Spielername)
+# Ablauf: Erz abbauen -> Chance -> Seltenheit wuerfeln -> Belohnung wuerfeln.
+#  Goldnuggets (1.000 - 100.000$)   = haeufig        (common/rare)
+#  Goldbarren (100.000 - 1.000.000$) = seltener      (epic)
+#  Spawner + Crate-Keys              = noch seltener  (legendary)
+#  Goldenes Geschenk                 = am seltensten  (mythic)
+# Geld wird SOFORT gutgeschrieben, unten (Actionbar) zaehlt die Zahl von 0 hoch.
+# type: MONEY | SPAWNER | ITEM | COMMAND | GIFT
+#   MONEY:   min, max (zufaelliger Betrag), step (Rundung)
+#   SPAWNER: mob (Bukkit-EntityType)
+#   ITEM:    material, amount, lore, enchants
+#   COMMAND: commands (Konsole, %player% = Spielername) - z.B. Crate-Keys aus SMPCore
+#   GIFT:    schaltet das "Goldene Geschenk" frei (taeglich Crates waehlen, siehe daily:)
 # weight = Gewicht INNERHALB der Seltenheitsstufe.  name = Anzeigename (MiniMessage).
 rewards:
-  geld_klein:
+  nugget_klein:
     type: MONEY
     rarity: common
     weight: 100
-    name: "<green>Kleiner Geldsegen"
-    min: 500
-    max: 2500
-    step: 50
-  geld_mittel:
+    name: "<yellow>Goldnugget"
+    min: 1000
+    max: 30000
+    step: 500
+  nugget_gross:
     type: MONEY
     rarity: rare
     weight: 100
-    name: "<green>Geldsegen"
-    min: 5000
-    max: 15000
-    step: 500
-  geld_gross:
+    name: "<gold>Grosses Goldnugget"
+    min: 30000
+    max: 100000
+    step: 1000
+  barren_klein:
     type: MONEY
     rarity: epic
     weight: 100
-    name: "<green>Grosser Geldsegen"
-    min: 25000
-    max: 75000
-    step: 1000
-  geld_jackpot:
-    type: MONEY
-    rarity: legendary
-    weight: 70
-    name: "<gold>Geld-Jackpot"
-    min: 150000
+    name: "<gold><bold>Goldbarren"
+    min: 100000
     max: 400000
     step: 5000
-  geld_mega_jackpot:
+  barren_gross:
     type: MONEY
-    rarity: mythic
-    weight: 60
-    name: "<red>MEGA-JACKPOT"
-    min: 1000000
-    max: 2500000
-    step: 50000
+    rarity: epic
+    weight: 30
+    name: "<gold><bold>Grosser Goldbarren"
+    min: 400000
+    max: 1000000
+    step: 10000
   spawner_zombie:
     type: SPAWNER
-    rarity: rare
-    weight: 50
+    rarity: legendary
+    weight: 30
     mob: ZOMBIE
     name: "<green>Zombie-Spawner"
   spawner_skelett:
     type: SPAWNER
-    rarity: rare
-    weight: 50
+    rarity: legendary
+    weight: 30
     mob: SKELETON
     name: "<gray>Skelett-Spawner"
   spawner_creeper:
     type: SPAWNER
-    rarity: epic
-    weight: 40
+    rarity: legendary
+    weight: 20
     mob: CREEPER
     name: "<green>Creeper-Spawner"
   spawner_blaze:
     type: SPAWNER
     rarity: legendary
-    weight: 30
+    weight: 12
     mob: BLAZE
     name: "<gold>Blaze-Spawner"
   spawner_eisengolem:
     type: SPAWNER
-    rarity: mythic
-    weight: 40
-    mob: IRON_GOLEM
-    name: "<red>Eisengolem-Spawner"
-  special_diamanten:
-    type: ITEM
-    rarity: epic
-    weight: 20
-    material: DIAMOND
-    amount: 16
-    name: "<aqua>16 Diamanten"
-  special_netherstern:
-    type: ITEM
     rarity: legendary
-    weight: 10
-    material: NETHER_STAR
-    amount: 1
-    name: "<gold>Netherstern"
-  ueberraschung_totem:
-    type: ITEM
+    weight: 8
+    mob: IRON_GOLEM
+    name: "<white>Eisengolem-Spawner"
+  crate_rare:
+    type: COMMAND
+    rarity: legendary
+    weight: 40
+    name: "<aqua>Rare Crate Key"
+    commands: ["crate give %player% rare 1"]
+  crate_epic:
+    type: COMMAND
+    rarity: legendary
+    weight: 25
+    name: "<dark_purple>Epic Crate Key"
+    commands: ["crate give %player% epic 1"]
+  crate_legendary:
+    type: COMMAND
+    rarity: legendary
+    weight: 12
+    name: "<gold>Legendary Crate Key"
+    commands: ["crate give %player% legendary 1"]
+  goldenes_geschenk:
+    type: GIFT
     rarity: mythic
-    weight: 20
-    material: TOTEM_OF_UNDYING
-    amount: 1
-    name: "<red>Goldener Totem"
-    lore:
-      - "<gray>Ein Geschenk aus dem Goldenen Geschenk."
-    enchants: {}
+    weight: 100
+    name: "<gold><bold>GOLDENES GESCHENK"
+
+# ---------------------------------------------------------------- Goldenes Geschenk (Tages-Crates)
+# Wer das Goldene Geschenk findet, darf sich JEDEN TAG per /geschenk kisten
+# "picks-per-day" Crates seiner Wahl aussuchen (kommt als Key via give-command).
+daily:
+  picks-per-day: 2
+  unlock-days: 0                 # 0 = dauerhaft freigeschaltet, sonst nur so viele Tage nach dem Fund
+  timezone: "Europe/Berlin"      # um Mitternacht dieser Zeitzone setzt sich der Tag zurueck
+  give-command: "crate give %player% %crate% 1"
+  crates:                        # id aus SMPCore crates.yml
+    common:    {name: "<green><bold>Common Crate",        icon: CHEST}
+    rare:      {name: "<aqua><bold>Rare Crate",           icon: ENDER_CHEST}
+    epic:      {name: "<dark_purple><bold>Epic Crate",    icon: PURPLE_SHULKER_BOX}
+    legendary: {name: "<gold><bold>Legendary Crate",      icon: BEACON}
+    mythic:    {name: "<gold><bold>Mythic Crate",         icon: GOLD_BLOCK}
+    special:   {name: "<light_purple><bold>Special Crate", icon: END_PORTAL_FRAME}
+
+# Hochzaehl-Anzeige unten (Actionbar) fuer Geld-Drops
+count-up:
+  enabled: true
+  ticks: 50                      # Dauer des Hochzaehlens
+  hold-ticks: 40                 # so lange bleibt die Endzahl stehen
 
 # ---------------------------------------------------------------- Wirtschaft
 economy:

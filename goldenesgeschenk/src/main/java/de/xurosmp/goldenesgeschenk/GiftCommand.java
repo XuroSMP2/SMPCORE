@@ -59,6 +59,20 @@ public final class GiftCommand implements TabExecutor {
                 m.send(s, "given", "player", Messages.esc(t.getName()), "reward", r.display);
             }
             case "stats" -> stats(s, a);
+            case "kisten", "daily", "tageskisten", "crates" -> {
+                if (!(s instanceof Player p)) { m.send(s, "player-not-found", "player", "-"); return true; }
+                if (!s.hasPermission("goldenesgeschenk.daily")) { m.send(s, "no-permission"); return true; }
+                plugin.daily().open(p);
+            }
+            case "unlock", "lock" -> {
+                if (!admin(s)) return true;
+                if (a.length < 2) { s.sendMessage(m.p("unknown-command")); return true; }
+                OfflinePlayer t = Bukkit.getPlayerExact(a[1]);
+                if (t == null) t = Bukkit.getOfflinePlayerIfCached(a[1]);
+                if (t == null) { m.send(s, "player-not-found", "player", Messages.esc(a[1])); return true; }
+                if (sub.equals("unlock")) { plugin.daily().unlock(t.getUniqueId()); m.send(s, "unlocked", "player", Messages.esc(a[1])); }
+                else { plugin.daily().lock(t.getUniqueId()); m.send(s, "locked", "player", Messages.esc(a[1])); }
+            }
             default -> m.send(s, "unknown-command");
         }
         return true;
@@ -110,9 +124,9 @@ public final class GiftCommand implements TabExecutor {
     public List<String> onTabComplete(CommandSender s, Command c, String l, String[] a) {
         List<String> out = new ArrayList<>();
         if (a.length == 1) {
-            List<String> subs = s.hasPermission("goldenesgeschenk.admin") ? List.of("start", "stop", "reload", "info", "give", "stats") : List.of("info", "stats");
+            List<String> subs = s.hasPermission("goldenesgeschenk.admin") ? List.of("start", "stop", "reload", "info", "give", "stats", "kisten", "unlock", "lock") : List.of("info", "stats", "kisten");
             for (String x : subs) if (x.startsWith(a[0].toLowerCase(Locale.ROOT))) out.add(x);
-        } else if (a.length == 2 && (a[0].equalsIgnoreCase("give") || a[0].equalsIgnoreCase("stats")) && s.hasPermission("goldenesgeschenk.admin")) {
+        } else if (a.length == 2 && (a[0].equalsIgnoreCase("give") || a[0].equalsIgnoreCase("stats") || a[0].equalsIgnoreCase("unlock") || a[0].equalsIgnoreCase("lock")) && s.hasPermission("goldenesgeschenk.admin")) {
             for (Player p : Bukkit.getOnlinePlayers()) if (p.getName().toLowerCase(Locale.ROOT).startsWith(a[1].toLowerCase(Locale.ROOT))) out.add(p.getName());
         } else if (a.length == 3 && a[0].equalsIgnoreCase("give") && s.hasPermission("goldenesgeschenk.admin")) {
             for (Reward r : plugin.rewards().all()) if (r.id.startsWith(a[2].toLowerCase(Locale.ROOT))) out.add(r.id);

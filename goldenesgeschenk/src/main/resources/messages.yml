@@ -32,7 +32,7 @@ found-spawner: "<gray>Du hast einen <gold>{reward} <gray>gefunden! {rarity}"
 inventory-full: "<yellow>Dein Inventar war voll - die Belohnung liegt vor deinen Fuessen."
 broadcast: "<gold><bold>GESCHENK <dark_gray>» <white>{player} <gray>hat <gold>{reward}{amount} <gray>gefunden! {rarity}"
 title-sub: "{reward}"
-title-sub-money: "{reward} <gray>- <green>{amount}$"
+title-sub-money: "{reward}"
 
 given: "<green>{player} hat {reward} erhalten."
 given-target: "<gray>Du hast <gold>{reward} <gray>vom Team erhalten."
@@ -45,3 +45,18 @@ stats-disabled: "<red>Statistiken sind nicht verfuegbar (Datenbankfehler, siehe 
 
 spawner-fake: "<red>Dieser Spawner ist ungueltig oder gefaelscht und wurde entfernt."
 spawner-used: "<red>Dieser Spawner wurde bereits platziert (Duplikat) und wurde entfernt."
+
+found-gift: "<gold><bold>DU HAST DAS GOLDENE GESCHENK GEFUNDEN! <gray>Ab jetzt darfst du dir jeden Tag <white>{picks} Crates <gray>deiner Wahl holen: <yellow>/geschenk kisten"
+actionbar-money: "<gold><bold>+{amount}$"
+
+daily-locked: "<red>Du hast das Goldene Geschenk noch nicht gefunden. Baue Erze ab - es ist extrem selten!"
+daily-expired: "<red>Dein Goldenes Geschenk ist abgelaufen."
+daily-title: "Goldenes Geschenk - Tages-Crates"
+daily-info-name: "<gold><bold>Heute noch <white>{left}<gold> von {picks}"
+daily-info-lore: "<gray>Klicke eine Crate, um sie zu waehlen."
+daily-info-lore2: "<gray>Neue Auswahl: <white>jeden Tag um Mitternacht"
+daily-picked: "<green>Du hast eine {crate} <green>gewaehlt! <gray>(heute noch <white>{left}<gray>)"
+daily-none-left: "<red>Du hast heute schon alle {picks} Crates gewaehlt. Komm morgen wieder!"
+daily-failed: "<red>Die Crate konnte nicht vergeben werden. Melde das dem Team."
+unlocked: "<green>{player} hat jetzt das Goldene Geschenk."
+locked: "<yellow>{player} hat das Goldene Geschenk nicht mehr."

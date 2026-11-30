@@ -9,7 +9,7 @@ softdepend: [Vault, SMPCore]
 commands:
   goldenesgeschenk:
     description: Goldenes Geschenk verwalten
-    usage: /goldenesgeschenk <start|stop|reload|info|give|stats>
+    usage: /goldenesgeschenk <start|stop|reload|info|give|stats|kisten>
     aliases: [gg, geschenk]
 
 permissions:
@@ -18,6 +18,9 @@ permissions:
     default: op
   goldenesgeschenk.stats:
     description: Eigene Statistik ansehen
+    default: true
+  goldenesgeschenk.daily:
+    description: Tages-Crates oeffnen (nach Fund des Goldenen Geschenks)
     default: true
   goldenesgeschenk.info:
     description: Event-Info ansehen

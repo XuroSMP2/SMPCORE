@@ -46,8 +46,9 @@ public final class Effects {
         String disp = r.display;
 
         // Chat
-        String key = r.type == Reward.Type.MONEY ? "found-money" : r.type == Reward.Type.SPAWNER ? "found-spawner" : "found";
-        p.sendMessage(m.p(key, "reward", disp, "amount", g.amountText(), "rarity", rname));
+        String key = switch (r.type) { case MONEY -> "found-money"; case SPAWNER -> "found-spawner"; case GIFT -> "found-gift"; default -> "found"; };
+        p.sendMessage(m.p(key, "reward", disp, "amount", g.amountText(), "rarity", rname, "picks", plugin.daily().picksPerDay()));
+        if (r.type == Reward.Type.MONEY) countUp(p, g.money());
         if (g.inventoryFull()) p.sendMessage(m.p("inventory-full"));
 
         // Titel
@@ -84,6 +85,25 @@ public final class Effects {
             case "MYTHIC" -> helix(origin, "FLAME", 2, 70, true);
             default -> { }
         }
+    }
+
+    /** Geld-Anzeige unten: Zahl zaehlt von 0 auf den gefundenen Betrag hoch (das Geld ist bereits gutgeschrieben). */
+    private void countUp(Player p, double target) {
+        var cfg = plugin.getConfig();
+        if (!cfg.getBoolean("count-up.enabled", true)) return;
+        final int ticks = Math.max(5, cfg.getInt("count-up.ticks", 50));
+        final int hold = Math.max(0, cfg.getInt("count-up.hold-ticks", 40));
+        new BukkitRunnable() {
+            int t = 0;
+            @Override public void run() {
+                if (!p.isOnline() || t > ticks + hold) { cancel(); if (p.isOnline()) p.sendActionBar(Component.empty()); return; }
+                double f = Math.min(1.0, (double) t / ticks);
+                double eased = 1 - Math.pow(1 - f, 3);              // schnell am Anfang, am Ende langsam
+                p.sendActionBar(plugin.messages().c("actionbar-money", "amount", fmtMoney(Math.floor(target * eased))));
+                if (t <= ticks && t % 2 == 0) p.playSound(p.getLocation(), "minecraft:block.note_block.hat", SoundCategory.MASTER, 0.4f, 0.6f + (float) f * 1.4f);
+                t++;
+            }
+        }.runTaskTimer(plugin, 0L, 1L);
     }
 
     private void sound(Player p, Location at, String key, float pitch) {

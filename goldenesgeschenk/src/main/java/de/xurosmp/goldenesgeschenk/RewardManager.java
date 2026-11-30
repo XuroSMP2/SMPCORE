@@ -63,6 +63,7 @@ public final class RewardManager {
                     ConfigurationSection en = c.getConfigurationSection("enchants");
                     if (en != null) for (String k : en.getKeys(false)) r.enchants.put(k, en.getInt(k, 1));
                 }
+                case GIFT -> { }
                 case COMMAND -> {
                     r.commands = c.getStringList("commands");
                     if (r.commands.isEmpty()) { warn("Belohnung " + id + ": keine commands"); continue; }
@@ -147,6 +148,7 @@ public final class RewardManager {
                 }
                 full = give(p, it);
             }
+            case GIFT -> plugin.daily().unlock(p);
             case COMMAND -> {
                 for (String cmd : r.commands)
                     Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd.replace("%player%", p.getName()));
