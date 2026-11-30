@@ -224,7 +224,7 @@ rewards:
 # "picks-per-day" Crates seiner Wahl aussuchen (kommt als Key via give-command).
 daily:
   picks-per-day: 2
-  unlock-days: 0                 # 0 = dauerhaft freigeschaltet, sonst nur so viele Tage nach dem Fund
+  unlock-days: 21                # Das Goldene Geschenk gilt 3 Wochen (21 Tage) ab dem Fund; 0 = dauerhaft
   timezone: "Europe/Berlin"      # um Mitternacht dieser Zeitzone setzt sich der Tag zurueck
   give-command: "crate give %player% %crate% 1"
   crates:                        # id aus SMPCore crates.yml
