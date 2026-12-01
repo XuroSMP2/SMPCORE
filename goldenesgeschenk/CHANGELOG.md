@@ -11,7 +11,7 @@
 - **Spawner-Drops:** Zombie, Skelett, Creeper, Blaze und Eisengolem, je seltener desto wertvoller.
 - **Crate-Drops:** Rare, Epic und Legendary Crate als Key. Sie werden wie normale Crates behandelt.
 - **Das Goldene Geschenk:** Der seltenste Drop (Mythic).
-  - Wer es findet, darf sich jeden Tag mit `/geschenk` zwei Crates seiner Wahl aussuchen.
+  - Wer es findet, darf sich jeden Tag mit `/geschenk kisten` zwei Crates seiner Wahl aussuchen.
   - Zur Auswahl stehen Common, Rare, Epic, Legendary, Mythic und Special Crate.
   - Der Tag setzt sich um Mitternacht (Europe/Berlin) zurück.
 - **Event-System:** Drops gibt es nur während eines laufenden Events.
@@ -32,7 +32,7 @@
 | `/goldenesgeschenk info` | Status und Restzeit anzeigen |
 | `/goldenesgeschenk give <Spieler> <Belohnung>` | Belohnung direkt vergeben |
 | `/goldenesgeschenk stats <Spieler>` | Statistik eines Spielers |
-| `/geschenk` | Tägliche Crates abholen (nur mit Goldenem Geschenk) |
+| `/geschenk kisten` | Tägliche Crates abholen (nur mit Goldenem Geschenk) |
 
 ### Hinweise
 - Alle Wahrscheinlichkeiten und Beträge sind **eigene Platzhalter-Werte** und keine Originalwerte von HugoSMP. Du kannst sie in der `config.yml` frei einstellen.
