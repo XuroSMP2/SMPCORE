@@ -57,6 +57,7 @@ public final class ScoreboardManager {
     private Board create(Player p, int lines) {
         Scoreboard sb = Bukkit.getScoreboardManager().getNewScoreboard();
         Objective o = sb.registerNewObjective("smp", Criteria.DUMMY, Msg.c("SMP"));
+        o.numberFormat(io.papermc.paper.scoreboard.numbers.NumberFormat.blank()); // keine roten Zahlen rechts
         if (lines > 0) o.setDisplaySlot(DisplaySlot.SIDEBAR);
         for (int i = 0; i < lines; i++) {
             String entry = "\u00a7" + "0123456789abcdef".charAt(i) + "\u00a7r";
