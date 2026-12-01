@@ -28,6 +28,7 @@ public final class DropListener implements Listener {
     private boolean requirePickaxe, allowSilk, allowCreative, requireEvent;
     private double baseChance;
     private long cooldown;
+    private boolean miningParticles; private int particleCount; private org.bukkit.Color particleColor = org.bukkit.Color.fromRGB(255, 200, 40);
 
     public DropListener(GoldenesGeschenk plugin) { this.plugin = plugin; }
 
@@ -49,6 +50,21 @@ public final class DropListener implements Listener {
         requireEvent = cfg.getBoolean("event.require-event", true);
         baseChance = cfg.getDouble("drops.base-chance", 0.015);
         cooldown = cfg.getLong("drops.cooldown-ms", 0);
+        miningParticles = cfg.getBoolean("mining-particles.enabled", true);
+        particleCount = Math.max(1, Math.min(100, cfg.getInt("mining-particles.count", 18)));
+        try {
+            String[] c = cfg.getString("mining-particles.color", "255,200,40").split(",");
+            particleColor = org.bukkit.Color.fromRGB(Integer.parseInt(c[0].trim()), Integer.parseInt(c[1].trim()), Integer.parseInt(c[2].trim()));
+        } catch (Exception ex) { particleColor = org.bukkit.Color.fromRGB(255, 200, 40); }
+    }
+
+    /** Goldene Partikel am abgebauten Erz - NUR waehrend das Event laeuft. */
+    private void goldParticles(Block b) {
+        var loc = b.getLocation().add(.5, .5, .5);
+        var w = b.getWorld();
+        w.spawnParticle(org.bukkit.Particle.DUST, loc, particleCount, .38, .38, .38, 0, new org.bukkit.Particle.DustOptions(particleColor, 1.3f));
+        w.spawnParticle(org.bukkit.Particle.WAX_ON, loc, Math.max(2, particleCount / 3), .4, .4, .4, 0);
+        w.spawnParticle(org.bukkit.Particle.END_ROD, loc, 3, .25, .25, .25, .02);
     }
 
     private static String key(Block b) { return b.getWorld().getName() + ":" + b.getX() + ":" + b.getY() + ":" + b.getZ(); }
@@ -70,6 +86,7 @@ public final class DropListener implements Listener {
         if (!worlds.isEmpty() && !worlds.contains(b.getWorld().getName())) return;
         GameMode gm = p.getGameMode();
         if (gm == GameMode.SPECTATOR || (gm == GameMode.CREATIVE && !allowCreative)) return;
+        if (miningParticles && plugin.events().isActive()) goldParticles(b);
         ItemStack tool = p.getInventory().getItemInMainHand();
         if (requirePickaxe && !tool.getType().name().endsWith("_PICKAXE")) return;
         if (!allowSilk && tool.containsEnchantment(Enchantment.SILK_TOUCH)) return;

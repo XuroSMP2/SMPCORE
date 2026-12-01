@@ -81,6 +81,10 @@ prefixes:
   near: "NEAR"
   seen: "SEEN"
   rules: "RULES"
+  web: "WEB"
+  market: "MARKT"
+  discord: "DC"
+  bossbar: "BAR"
   wiki: "WIKI"
   tpahere: "TPA"
   invsee: "SEE"
@@ -310,6 +314,9 @@ repair:
 # ===== /wiki und /rules =====
 links:
   wiki: ""                 # z.B. https://dein-wiki.netlify.app
+  web: ""                  # /web   - Website, z.B. https://xurosmp.netlify.app
+  market: ""               # /market - XuroMarket, z.B. https://xuromarket.netlify.app
+  discord: ""              # /discord - Einladungslink, z.B. https://discord.gg/xxxx
 rules:
   - "<gray>1. <white>Allgemeines: Mit dem Beitritt akzeptierst du die Regeln. Anweisungen des Teams sind zu befolgen. Regellücken auszunutzen ist ebenfalls ein Verstoß."
   - "<gray>2. <white>Community: Respekt, keine Beleidigungen, Mobbing oder Diskriminierung. Griefing bleibt im Spiel, keine Drohungen oder Beleidigungen deswegen. Kein Spam."

@@ -20,7 +20,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 import java.time.Duration;
 import java.util.*;
 
-/** live, announce, farmmode, hat, repair, near, seen, rules, wiki */
+/** live, announce, farmmode, hat, repair, near, seen, rules, wiki, web, market, discord */
 public final class FeatureCommands implements TabExecutor {
     private final SMPCore plugin;
     private final Map<UUID, Long> repairCd = new HashMap<>();
@@ -44,6 +44,13 @@ public final class FeatureCommands implements TabExecutor {
                 String url = plugin.getConfig().getString("links.wiki", "");
                 if (url.isBlank()) Msg.error(s, "Es ist noch kein Wiki-Link eingetragen.");
                 else s.sendMessage(Msg.c("<gold>Wiki & Regeln: <click:open_url:'" + url + "'><aqua><underlined>" + Msg.esc(url) + "</underlined></aqua></click>"));
+                return true;
+            }
+            case "web", "market", "discord" -> {
+                String url = plugin.getConfig().getString("links." + n, "");
+                String title = switch (n) { case "web" -> "Website"; case "market" -> "XuroMarket"; default -> "Discord"; };
+                if (url.isBlank()) Msg.error(s, "Für " + title + " ist noch kein Link eingetragen (config.yml, links." + n + ").");
+                else s.sendMessage(Msg.c("<gold><bold>" + title + ": <click:open_url:'" + url + "'><hover:show_text:'<gray>Klicken zum Öffnen'><aqua><underlined>" + Msg.esc(url) + "</underlined></aqua></hover></click>"));
                 return true;
             }
             case "announce" -> { announce(s, a); return true; }

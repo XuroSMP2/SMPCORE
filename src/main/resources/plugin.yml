@@ -160,6 +160,18 @@ commands:
     description: Server-Regeln
   wiki:
     description: Link zum Wiki
+  web:
+    description: Link zur Website
+    aliases: [website, homepage]
+  market:
+    description: Link zu XuroMarket
+    aliases: [xuromarket]
+  discord:
+    description: Link zum Discord
+    aliases: [dc]
+  bossbar:
+    description: Bossbar einrichten (Admin) oder für dich ein-/ausblenden
+    aliases: [bb]
   border:
     description: Worldborder verwalten (Admin)
     aliases: [wb]

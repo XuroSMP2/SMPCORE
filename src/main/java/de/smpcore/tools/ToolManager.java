@@ -20,7 +20,7 @@ import java.util.*;
 /** Spezial-Tools (Hammer, Excavator ...), die NxN Blöcke auf einmal abbauen. */
 public final class ToolManager {
     public record Tool(String id, Material material, String name, List<String> lore, int size, Map<String, Integer> enchants, int model,
-                       String mode, int maxBlocks, boolean leaves, boolean requireLeaves, String equipment) {
+                       String mode, int maxBlocks, boolean leaves, boolean requireLeaves, String equipment, String trimPattern, String trimMaterial) {
         public boolean tree() { return "tree".equals(mode); }
         public boolean infinite() { return "infinite".equals(mode); }
     }
@@ -55,7 +55,8 @@ public final class ToolManager {
             tools.put(id.toLowerCase(Locale.ROOT), new Tool(id.toLowerCase(Locale.ROOT), m, c.getString("name", id),
                     c.getStringList("lore"), size, ench, c.getInt("model", 0),
                     c.getString("mode", "area").toLowerCase(Locale.ROOT), Math.max(1, Math.min(500, c.getInt("max-blocks", 200))),
-                    c.getBoolean("leaves", true), c.getBoolean("require-leaves", true), c.getString("equipment", "")));
+                    c.getBoolean("leaves", true), c.getBoolean("require-leaves", true), c.getString("equipment", ""),
+                    c.getString("trim-pattern", ""), c.getString("trim-material", "")));
         }
     }
 
@@ -84,6 +85,12 @@ public final class ToolManager {
             if (en != null) meta.addEnchant(en, e.getValue(), true);
         }
         if (t.model() > 0) meta.setCustomModelData(t.model());
+        if (!t.trimPattern().isEmpty() && !t.trimMaterial().isEmpty() && meta instanceof org.bukkit.inventory.meta.ArmorMeta am) { // z. B. Silence + Amethyst
+            var pat = Registry.TRIM_PATTERN.get(NamespacedKey.minecraft(t.trimPattern().toLowerCase(Locale.ROOT)));
+            var mat = Registry.TRIM_MATERIAL.get(NamespacedKey.minecraft(t.trimMaterial().toLowerCase(Locale.ROOT)));
+            if (pat != null && mat != null) am.setTrim(new org.bukkit.inventory.meta.trim.ArmorTrim(mat, pat));
+            else plugin.getLogger().warning("Tool " + t.id() + ": unbekannter Trim " + t.trimPattern() + "/" + t.trimMaterial());
+        }
         if (!t.equipment().isEmpty()) { // Resource-Pack: eigene Rüstungsoptik am Körper (assets/<ns>/equipment/<name>.json)
             NamespacedKey eqKey = NamespacedKey.fromString(t.equipment());
             if (eqKey != null) {

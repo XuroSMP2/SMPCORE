@@ -1,0 +1,23 @@
+# Bossbar oben im Bildschirm. Einrichten im Spiel mit /bossbar oder hier direkt (danach /bossbar reload).
+# color: pink, blau, rot, gruen, gelb, lila, weiss | style: voll, 6, 10, 12, 20 (Striche) | seconds: Anzeigedauer dieser Nachricht (0 = interval-seconds)
+# Platzhalter: %player% %online% %max% %money% %gems% %crystals% %rank% %ip% %server% %playtime% %kills% %deaths% %ping%
+enabled: true
+interval-seconds: 20
+progress: timer
+messages:
+  - text: "<light_purple><bold>Willkommen auf <white>XuroSMP <gray>| <white>%online%<gray>/<white>%max% <gray>online"
+    color: lila
+    style: voll
+    seconds: 0
+  - text: "<gold><bold>Goldenes Geschenk <gray>| <yellow>Baue Erze ab und finde Geschenke!"
+    color: gelb
+    style: voll
+    seconds: 0
+  - text: "<aqua>Dein Kontostand: <white>%money% <gray>| <aqua>Stars: <white>%crystals%"
+    color: blau
+    style: 10
+    seconds: 0
+  - text: "<green>Discord: <white>/discord <gray>| <green>Website: <white>/web <gray>| <green>Markt: <white>/market"
+    color: gruen
+    style: voll
+    seconds: 0

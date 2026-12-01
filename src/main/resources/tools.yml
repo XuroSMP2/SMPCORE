@@ -1,26 +1,28 @@
 # Spezial-Tools, die NxN Blöcke abbauen (nur ungerade Größen: 3, 5, 7, 9).
 # Sneaken = nur 1 Block. Geben: /tool give <Spieler> <id> [Anzahl]
 # model = Custom-Model-Data für das Resource-Pack (resourcepack/XuroSMP-Pack.zip), 0 = Standard-Optik
+# SUPER TOOLS (hammer, megahammer, excavator, lumberaxe) sehen im Resource-Pack komplett GOLDEN aus.
+# CRYSTAL-Ausrüstung = lila Netherite; die Rüstung bekommt dazu den Trim silence + amethyst (trim-pattern / trim-material).
 # material: Pickaxe/Shovel/Axe/Hoe bestimmt, welche Blöcke abgebaut werden.
 # mode: tree = Holzfäller-Modus (fällt ganze Bäume), sonst NxN-Fläche mit size.
 tools:
   hammer:
     material: NETHERITE_PICKAXE
-    name: "<red><bold>Hammer"
+    name: "<gold><bold>Hammer"
     lore: ["<gray>Baut 3x3 Blöcke ab", "<dark_gray>Sneaken = nur 1 Block"]
     size: 3
     model: 9
     enchants: {EFFICIENCY: 5, UNBREAKING: 3, MENDING: 1}
   excavator:
     material: NETHERITE_SHOVEL
-    name: "<yellow><bold>Excavator"
+    name: "<gold><bold>Excavator"
     lore: ["<gray>Gräbt 3x3 Blöcke", "<dark_gray>Sneaken = nur 1 Block"]
     size: 3
     model: 10
     enchants: {EFFICIENCY: 5, UNBREAKING: 3, MENDING: 1}
   megahammer:
     material: NETHERITE_PICKAXE
-    name: "<dark_red><bold>Mega-Hammer"
+    name: "<gold><bold>Mega-Hammer"
     lore: ["<gray>Baut 5x5 Blöcke ab", "<dark_gray>Sneaken = nur 1 Block"]
     size: 5
     model: 11
@@ -29,7 +31,7 @@ tools:
     material: NETHERITE_AXE
     name: "<gold><bold>Holzfäller-Axt"
     lore: ["<gray>Fällt den ganzen Baum auf einmal"]  # darunter steht automatisch der Sneak-Hinweis
-    model: 8               # Resource-Pack: grüne Crystal-Axt
+    model: 8               # Resource-Pack: komplett goldene Axt
     mode: tree             # tree = ganzer Baum (Stämme + Blätter), Standard "area" = NxN-Fläche
     max-blocks: 200        # max. Stämme pro Baum (zusätzlich begrenzt durch die Haltbarkeit)
     leaves: true           # natürliche Blätter mit abbauen
@@ -43,7 +45,9 @@ tools:
     lore: ["<gray>Crystal-Ausrüstung"]
     size: 1
     model: 4
-    equipment: xurosmp:crystal   # Rüstungs-Textur am Körper (Resource-Pack)
+    equipment: xurosmp:crystal   # lila Netherite am Körper (Resource-Pack)
+    trim-pattern: silence        # Rüstungsverzierung (Vanilla-Trim)
+    trim-material: amethyst
     enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1, RESPIRATION: 3, AQUA_AFFINITY: 1}
   crystal_chestplate:
     material: NETHERITE_CHESTPLATE
@@ -51,7 +55,9 @@ tools:
     lore: ["<gray>Crystal-Ausrüstung"]
     size: 1
     model: 5
-    equipment: xurosmp:crystal   # Rüstungs-Textur am Körper (Resource-Pack)
+    equipment: xurosmp:crystal   # lila Netherite am Körper (Resource-Pack)
+    trim-pattern: silence        # Rüstungsverzierung (Vanilla-Trim)
+    trim-material: amethyst
     enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1}
   crystal_leggings:
     material: NETHERITE_LEGGINGS
@@ -59,7 +65,9 @@ tools:
     lore: ["<gray>Crystal-Ausrüstung"]
     size: 1
     model: 6
-    equipment: xurosmp:crystal   # Rüstungs-Textur am Körper (Resource-Pack)
+    equipment: xurosmp:crystal   # lila Netherite am Körper (Resource-Pack)
+    trim-pattern: silence        # Rüstungsverzierung (Vanilla-Trim)
+    trim-material: amethyst
     enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1}
   crystal_boots:
     material: NETHERITE_BOOTS
@@ -67,7 +75,9 @@ tools:
     lore: ["<gray>Crystal-Ausrüstung"]
     size: 1
     model: 7
-    equipment: xurosmp:crystal   # Rüstungs-Textur am Körper (Resource-Pack)
+    equipment: xurosmp:crystal   # lila Netherite am Körper (Resource-Pack)
+    trim-pattern: silence        # Rüstungsverzierung (Vanilla-Trim)
+    trim-material: amethyst
     enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1, FEATHER_FALLING: 4, DEPTH_STRIDER: 3}
   crystal_sword:
     material: NETHERITE_SWORD

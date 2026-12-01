@@ -19,6 +19,13 @@ event:
     interval-minutes: 360         # Abstand zwischen zwei Events
     duration-minutes: 30240
 
+# ---------------------------------------------------------------- Goldene Partikel beim Erzabbau
+# Gibt es NUR, solange das Event laeuft (/goldenesgeschenk start). Danach verschwinden sie wieder.
+mining-particles:
+  enabled: true
+  count: 18                  # Menge an Gold-Staub pro abgebautem Erz (1-100)
+  color: "255,200,40"        # RGB des Gold-Staubs
+
 # ---------------------------------------------------------------- Drops
 drops:
   base-chance: 0.015              # Grundchance pro abgebautem Erz (0.015 = 1,5 %)

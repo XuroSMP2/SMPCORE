@@ -1,4 +1,6 @@
 XuroSMP Crystal-Pack
+Optik: SUPER TOOLS (Hammer, Mega-Hammer, Excavator, Holzfaeller-Axt) = komplett GOLD | CRYSTAL-Tools/Ruestung = LILA NETHERITE (+ Silence-Trim in Amethyst per tools.yml)
+Neu erzeugen: python3 make_tools.py
 Items per CustomModelData (Plugin: tools.yml "model:"):
  1 Crystal-Spitzhacke | 2 Crystal-Axt | 3 Crystal-Schwert | 4-7 Crystal Helm/Brust/Hose/Stiefel (netherite_*)
  8 Holzfaeller-Axt (netherite_axe) | 9 Hammer (netherite_pickaxe) | 10 Excavator (netherite_shovel) | 11 Mega-Hammer (netherite_pickaxe)

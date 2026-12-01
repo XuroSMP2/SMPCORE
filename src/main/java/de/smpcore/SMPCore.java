@@ -76,6 +76,7 @@ public final class SMPCore extends JavaPlugin {
     private KeyallManager keyall;
     private de.smpcore.advent.AdventManager advent;
     private de.smpcore.xmas.XmasManager xmas;
+    private de.smpcore.bossbar.BossbarManager bossbar;
     private SpawnerManager spawners;
     private ToolManager tools;
     private de.smpcore.web.WebApiManager webApi;
@@ -211,6 +212,8 @@ public final class SMPCore extends JavaPlugin {
         advent = new de.smpcore.advent.AdventManager(this);
         advent.load();
         xmas = new de.smpcore.xmas.XmasManager(this);
+        bossbar = new de.smpcore.bossbar.BossbarManager(this);
+        bossbar.load();
         scoreboards = new ScoreboardManager(this);
         teleports = new TeleportManager(this);
 
@@ -254,7 +257,8 @@ public final class SMPCore extends JavaPlugin {
         for (String n : new String[]{"ban", "tempban", "unban", "lookup", "banlist"}) reg(n, pcmd);
         reg("dimension", new DimensionCommand(this));
         FeatureCommands fc = new FeatureCommands(this);
-        for (String n : new String[]{"live", "announce", "farmmode", "hat", "repair", "near", "seen", "rules", "wiki"}) reg(n, fc);
+        for (String n : new String[]{"live", "announce", "farmmode", "hat", "repair", "near", "seen", "rules", "wiki", "web", "market", "discord"}) reg(n, fc);
+        reg("bossbar", new de.smpcore.commands.BossbarCommand(this));
         reg("border", new BorderCommand(this));
         reg("holo", new HoloCommand(this));
         reg("battlepass", new BattlePassCommand(this));
@@ -308,6 +312,8 @@ public final class SMPCore extends JavaPlugin {
         keyall.start();
         advent.start();
         xmas.start();
+        getServer().getPluginManager().registerEvents(bossbar, this);
+        bossbar.start();
         getServer().getPluginManager().registerEvents(xmas, this);
         afk.start();
         tab.start();
@@ -332,6 +338,7 @@ public final class SMPCore extends JavaPlugin {
         if (spoof != null) spoof.shutdown();
         if (webApi != null) webApi.stop();
         if (holograms != null) holograms.stop();
+        if (bossbar != null) bossbar.stop();
         if (scoreboards != null) scoreboards.shutdown();
         if (ranks != null) for (Player p : getServer().getOnlinePlayers()) ranks.remove(p);
         if (data != null) saveAll(false);
@@ -373,6 +380,8 @@ public final class SMPCore extends JavaPlugin {
         punish.save(async);
     }
 
+    public de.smpcore.bossbar.BossbarManager bossbar() { return bossbar; }
+
     public void reloadAll() {
         reloadConfig();
         Msg.configure(getConfig());
@@ -395,6 +404,7 @@ public final class SMPCore extends JavaPlugin {
         keyall.reset();
         advent.load();
         xmas.ensureCrate();
+        bossbar.reload();
         webApi.start();
     }
 
