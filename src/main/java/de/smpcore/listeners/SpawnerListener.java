@@ -19,6 +19,7 @@ import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.entity.SpawnerSpawnEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
 
 public final class SpawnerListener implements Listener {
     private final SMPCore plugin;
@@ -75,6 +76,18 @@ public final class SpawnerListener implements Listener {
         Player p = e.getPlayer();
         if (p.isSneaking() && !p.getInventory().getItemInMainHand().getType().isAir()) return; // Bauen erlauben
         e.setCancelled(true);
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        if (plugin.spawners().typeOf(hand) == s.type && allowed(p, s)) {            // Rechtsklick mit gleichem Spawner = stapeln
+            Msg.use("spawner");
+            try {
+                int take = Math.min(hand.getAmount(), plugin.spawners().maxStack() - s.stack);
+                if (take <= 0) { Msg.error(p, "Maximum erreicht (" + plugin.spawners().maxStack() + ")."); return; }
+                s.stack += take;
+                hand.setAmount(hand.getAmount() - take);
+                Msg.ok(p, "+" + take + " Spawner gestapelt (jetzt " + s.stack + "x).");
+            } finally { Msg.reset(); }
+            return;
+        }
         Msg.use("spawner");
         try {
             if (!allowed(p, s)) { Msg.error(p, "Das ist nicht dein Spawner!"); return; }

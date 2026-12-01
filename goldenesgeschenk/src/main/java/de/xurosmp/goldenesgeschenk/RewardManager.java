@@ -128,8 +128,13 @@ public final class RewardManager {
                 amountText = Effects.fmtMoney(money);
             }
             case SPAWNER -> {
-                ItemStack it = plugin.spawners().create(r.mob, r.display, List.of("<gray>Aus dem Goldenen Geschenk", "<dark_gray>Echt & einmalig (signiert)"));
-                full = give(p, it);
+                if (plugin.getConfig().getBoolean("spawner.use-smpcore", true) && Bukkit.getPluginManager().isPluginEnabled("SMPCore")) {
+                    // Smart-Spawner aus SMPCore (Loot ohne echte Mobs, stapelbar) - gleiches Design wie im Shop
+                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "spawner give " + p.getName() + " " + r.mob.name() + " 1");
+                } else {
+                    ItemStack it = plugin.spawners().create(r.mob, r.display, List.of("<gray>Aus dem Goldenen Geschenk", "<dark_gray>Echt & einmalig (signiert)"));
+                    full = give(p, it);
+                }
             }
             case ITEM -> {
                 ItemStack it = new ItemStack(r.material, r.amount);

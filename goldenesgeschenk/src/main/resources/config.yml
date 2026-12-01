@@ -19,6 +19,10 @@ event:
     interval-minutes: 360         # Abstand zwischen zwei Events
     duration-minutes: 30240
 
+# Spawner-Belohnungen: true = echte Smart-Spawner aus SMPCore (stapelbar, Loot ohne Mobs), sonst eigene signierte Items
+spawner:
+  use-smpcore: true
+
 # ---------------------------------------------------------------- Goldene Partikel beim Erzabbau
 # Gibt es NUR, solange das Event laeuft (/goldenesgeschenk start). Danach verschwinden sie wieder.
 mining-particles:

@@ -25,7 +25,7 @@ public final class SpawnerMenus {
         @Override
         protected void build() {
             SpawnerManager sm = plugin.spawners();
-            set(4, Items.make(Material.SPAWNER, "<yellow>" + SpawnerManager.prettyType(s.type) + " Spawner",
+            set(4, Items.make(Material.SPAWNER, SpawnerManager.title(s.type),
                     "<gray>Stapel: <white>" + s.stack + "<dark_gray>/" + sm.maxStack(),
                     "<gray>Intervall: <white>" + sm.intervalSeconds() + "s",
                     "<gray>Lager: <white>" + Num.format(s.total()) + "<dark_gray>/" + Num.format(sm.maxStorage())));

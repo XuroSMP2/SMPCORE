@@ -159,6 +159,12 @@ public final class SpawnerManager {
         return sb.toString();
     }
 
+    /** Titel wie im Vorbild: GROSS, fett, Farbverlauf Gold -> Rosa (z. B. "ZOMBIE PIGLIN SPAWNER"). */
+    public static String title(EntityType t) {
+        String n = t == EntityType.ZOMBIFIED_PIGLIN ? "Zombie Piglin" : prettyType(t);
+        return "<gradient:#FFC24D:#FF7A9C><bold>" + n.toUpperCase(Locale.ROOT) + " SPAWNER</bold></gradient>";
+    }
+
     // ---------- Items ----------
     public ItemStack createItem(EntityType t, int amount) {
         ItemStack it = new ItemStack(Material.SPAWNER, Math.max(1, amount));
@@ -169,8 +175,13 @@ public final class SpawnerManager {
                 cs.setSpawnedType(t);
                 bm.setBlockState(cs);
             }
-            bm.displayName(Msg.item("<yellow>" + prettyType(t) + " Spawner"));
-            bm.lore(List.of(Msg.item("<gray>Smart-Spawner: lagert Loot & XP"), Msg.item("<gray>Rechtsklick zum Öffnen")));
+            bm.displayName(Msg.item(title(t)));
+            bm.lore(List.of(Msg.item("<white>Erzeugt Loot ohne echte Mobs"), Msg.item(""),
+                    Msg.item("<white>Anzahl: <aqua>x1"), Msg.item(""),
+                    Msg.item("<white>Gleiche Spawner können gestapelt werden."),
+                    Msg.item("<white>Rechtsklick auf einen platzierten Spawner"),
+                    Msg.item("<white>mit gleichem Typ, um ihn zu stapeln."), Msg.item(""),
+                    Msg.item("<white>Rechtsklick zum Verwalten")));
             bm.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, t.name());
             it.setItemMeta(bm);
         }
