@@ -131,6 +131,12 @@ public final class LinkManager implements Listener {
         if (isLinked(p.getUniqueId()) && !Bukkit.isStopping()) pushNow(List.of(p)); // letzter Stand, bevor er offline ist
     }
 
+    /** Schickt den Stand eines verknuepften Spielers sofort (z. B. nachdem er die Endertruhe geschlossen hat). */
+    public void pushSoon(UUID id) {
+        if (!isLinked(id)) return;
+        Bukkit.getScheduler().runTaskLater(plugin, () -> { Player p = Bukkit.getPlayer(id); if (p != null && p.isOnline()) pushNow(List.of(p)); }, 5L);
+    }
+
     private void pushOnline() {
         List<Player> list = new ArrayList<>();
         for (Player p : Bukkit.getOnlinePlayers()) if (isLinked(p.getUniqueId())) list.add(p);

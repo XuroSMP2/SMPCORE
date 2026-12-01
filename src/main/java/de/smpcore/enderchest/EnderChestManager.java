@@ -129,5 +129,6 @@ public final class EnderChestManager {
         if (arr != null) for (int i = 0; i < h.inv.getSize(); i++) arr[i] = h.inv.getItem(i);
         open.remove(h.owner, h);
         save(true);
+        if (plugin.link() != null) plugin.link().pushSoon(h.owner);
     }
 }
