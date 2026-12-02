@@ -8,6 +8,7 @@ Paper-Plugin (1.21.4+, Java 21): zufällige Belohnungen beim Abbau **natürliche
 - Seltenheiten: Common, Rare, Epic, Legendary, Mythic – Gewichte frei einstellbar
 - Effekte: Partikel, Sounds, Titel, Chat, Broadcast, Helix-/Mythic-Animation
 - Events: zeitlich begrenzt, Bossbar-Countdown, Ansagen, Auto-Events, Event-Statistik
+- **Menü** (`/geschenk`): Profil, Rangliste (Geld, Funde, Spawner, Seltene), eigene Funde seit Start, Belohnungen mit Chancen, letzte Funde aller Spieler, Server-Bilanz, Tages-Kisten – jeweils „Gesamt“ oder „Seit Event-Start“
 - Statistiken: SQLite oder MySQL
 - Schutz: platzierte/verschobene Erze zählen nicht, Spawner sind signiert (HMAC) und einmalig (Duplikat-/Fälschungsschutz)
 
@@ -29,6 +30,9 @@ Der Standard (`eco give %player% %amount%`) passt zu **SMPCore**.
 | `/goldenesgeschenk start [Minuten]` | Event starten | goldenesgeschenk.admin |
 | `/goldenesgeschenk stop` | Event beenden | goldenesgeschenk.admin |
 | `/goldenesgeschenk reload` | Config neu laden | goldenesgeschenk.admin |
+| `/goldenesgeschenk` (oder `menu`) | Menü öffnen | goldenesgeschenk.gui (alle) |
+| `/goldenesgeschenk top` | Rangliste direkt öffnen | goldenesgeschenk.gui (alle) |
+| `/goldenesgeschenk funde` | Eigene Funde direkt öffnen | goldenesgeschenk.gui (alle) |
 | `/goldenesgeschenk info` | Status, Chance, Seltenheiten | goldenesgeschenk.info (alle) |
 | `/goldenesgeschenk give <Spieler> <Belohnung>` | Belohnung vergeben | goldenesgeschenk.admin |
 | `/goldenesgeschenk kisten` | Tages-Crates wählen (nur mit Goldenem Geschenk) | goldenesgeschenk.daily (alle) |

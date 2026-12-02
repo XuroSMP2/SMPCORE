@@ -1,5 +1,21 @@
 # Changelog – Goldenes Geschenk
 
+## Version 1.1.0 – Das Geschenk-Menü
+
+### Neu
+- **Menü mit `/geschenk`:** Alles rund ums Goldene Geschenk an einem Ort.
+  - **Dein Profil:** Funde, Geld, Spawner, bester Fund, Geld-Rang und deine Funde je Seltenheit.
+  - **Rangliste:** Wer am meisten Geld gemacht hat. Dazu Ranglisten für Funde, Spawner und Seltene (Legendary und Mythic). Du siehst immer deinen eigenen Platz und den Abstand zum Spieler vor dir.
+  - **Meine Funde:** Alle deine Belohnungen seit dem Start, die neuesten zuerst, mit Uhrzeit und Seltenheit.
+  - **Letzte Funde:** Was die anderen Spieler zuletzt gefunden haben.
+  - **Belohnungen & Chancen:** Alle möglichen Belohnungen mit ihrer Wahrscheinlichkeit. Was du schon gefunden hast, leuchtet.
+  - **Server-Bilanz:** Wie viele Funde, wie viel Geld und wie viele Goldene Geschenke es bisher gab.
+  - **Tages-Kisten:** Zeigt, ob du sie schon freigeschaltet hast und wie viele Crates heute noch offen sind.
+- **Zeitraum umschalten:** Überall wechselst du zwischen „Gesamt“ und „Seit Event-Start“.
+- Direkt öffnen: `/geschenk top` (Rangliste) und `/geschenk funde` (deine Funde).
+- Belohnungen in der Config können ein eigenes Symbol per `icon:` bekommen.
+- Neue Permission `goldenesgeschenk.gui` (Standard: alle).
+
 ## Version 1.0.0 – Erstes Release
 
 ### Neu

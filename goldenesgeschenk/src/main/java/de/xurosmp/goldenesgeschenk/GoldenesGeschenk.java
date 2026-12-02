@@ -17,6 +17,7 @@ public final class GoldenesGeschenk extends JavaPlugin {
     private PlacedBlocks placed;
     private DropListener listener;
     private DailyManager daily;
+    private GiftGui gui;
 
     @Override
     public void onEnable() {
@@ -36,6 +37,8 @@ public final class GoldenesGeschenk extends JavaPlugin {
         daily = new DailyManager(this);
         daily.load();
         getServer().getPluginManager().registerEvents(daily, this);
+        gui = new GiftGui(this);
+        getServer().getPluginManager().registerEvents(gui, this);
         events = new EventManager(this);
         events.enable();
         listener = new DropListener(this);
@@ -76,6 +79,7 @@ public final class GoldenesGeschenk extends JavaPlugin {
     }
 
     public DailyManager daily() { return daily; }
+    public GiftGui gui() { return gui; }
     public Messages messages() { return messages; }
     public RewardManager rewards() { return rewards; }
     public EconomyHook economy() { return economy; }

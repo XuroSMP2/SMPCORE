@@ -14,7 +14,7 @@ import java.util.*;
 public final class EventManager {
     private final GoldenesGeschenk plugin;
     private boolean active;
-    private long startMillis, endMillis, nextAuto;
+    private long startMillis, endMillis, nextAuto, lastStart;
     private BossBar bar;
     private BukkitTask task;
     private final Set<Integer> announced = new HashSet<>();
@@ -26,6 +26,8 @@ public final class EventManager {
     public EventManager(GoldenesGeschenk plugin) { this.plugin = plugin; }
 
     public boolean isActive() { return active; }
+    /** Startzeit des laufenden bzw. zuletzt gestarteten Events (0 = noch keins). */
+    public long since() { return startMillis > 0 ? startMillis : lastStart; }
     public long remainingSeconds() { return active ? Math.max(0, (endMillis - System.currentTimeMillis() + 999) / 1000) : 0; }
     public long secondsUntilAuto() { return plugin.getConfig().getBoolean("event.auto.enabled") && !active ? Math.max(0, (nextAuto - System.currentTimeMillis()) / 1000) : -1; }
 
@@ -37,6 +39,7 @@ public final class EventManager {
             end = y.getLong("end", 0);
             startMillis = y.getLong("start", 0);
             nextAuto = y.getLong("next-auto", 0);
+            lastStart = y.getLong("last-start", 0);
         }
         if (nextAuto <= 0) scheduleNextAuto();
         if (end > System.currentTimeMillis()) begin(end, false);
@@ -56,6 +59,7 @@ public final class EventManager {
         y.set("end", active ? endMillis : 0);
         y.set("start", active ? startMillis : 0);
         y.set("next-auto", nextAuto);
+        y.set("last-start", since());
         try { y.save(stateFile()); } catch (IOException e) { plugin.getLogger().warning("state.yml konnte nicht gespeichert werden: " + e.getMessage()); }
     }
 

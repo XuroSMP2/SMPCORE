@@ -27,6 +27,7 @@ public final class RewardManager {
     public int warnings() { return warnings; }
     public Collection<Reward> all() { return rewards.values(); }
     public Reward get(String id) { return id == null ? null : rewards.get(id.toLowerCase(Locale.ROOT)); }
+    public List<Reward> list(Rarity r) { return byRarity.getOrDefault(r, List.of()); }
     public int count(Rarity r) { return byRarity.getOrDefault(r, List.of()).size(); }
 
     private void warn(String msg) { warnings++; plugin.getLogger().warning(msg); }
@@ -45,6 +46,8 @@ public final class RewardManager {
             if (r.rarity == null) { warn("Belohnung " + id + ": unbekannte rarity"); continue; }
             r.weight = Math.max(0, c.getDouble("weight", 1));
             r.display = c.getString("name", id);
+            Material ic = Material.matchMaterial(c.getString("icon", ""));
+            if (ic != null && ic.isItem() && !ic.isAir()) r.icon = ic;
             switch (r.type) {
                 case MONEY -> {
                     r.min = c.getDouble("min", 100);

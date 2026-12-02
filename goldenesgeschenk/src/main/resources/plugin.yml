@@ -9,13 +9,16 @@ softdepend: [Vault, SMPCore]
 commands:
   goldenesgeschenk:
     description: Goldenes Geschenk verwalten
-    usage: /goldenesgeschenk <start|stop|reload|info|give|stats|kisten>
+    usage: /goldenesgeschenk [menu|top|funde|info|stats|kisten|start|stop|reload|give]
     aliases: [gg, geschenk]
 
 permissions:
   goldenesgeschenk.admin:
     description: Admin-Befehle (start, stop, reload, give, stats anderer)
     default: op
+  goldenesgeschenk.gui:
+    description: Menue mit Rangliste, eigenen Funden und Belohnungen oeffnen
+    default: true
   goldenesgeschenk.stats:
     description: Eigene Statistik ansehen
     default: true

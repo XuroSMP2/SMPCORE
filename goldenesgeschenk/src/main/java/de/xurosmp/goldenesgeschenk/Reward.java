@@ -21,6 +21,7 @@ public final class Reward {
     public EntityType mob;
     public Material material;
     public int amount = 1;
+    public Material icon;   // optional: Symbol im Menue
     public List<String> lore = new ArrayList<>();
     public List<String> commands = new ArrayList<>();
     public Map<String, Integer> enchants = new LinkedHashMap<>();

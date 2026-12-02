@@ -9,7 +9,7 @@ import org.bukkit.entity.Player;
 
 import java.util.*;
 
-/** /goldenesgeschenk start|stop|reload|info|give|stats */
+/** /goldenesgeschenk [menu|top|funde|start|stop|reload|info|give|stats|kisten] */
 public final class GiftCommand implements TabExecutor {
     private final GoldenesGeschenk plugin;
 
@@ -24,8 +24,17 @@ public final class GiftCommand implements TabExecutor {
     @Override
     public boolean onCommand(CommandSender s, Command cmd, String label, String[] a) {
         Messages m = plugin.messages();
-        String sub = a.length == 0 ? "info" : a[0].toLowerCase(Locale.ROOT);
+        String sub = a.length == 0 ? (s instanceof Player && s.hasPermission("goldenesgeschenk.gui") ? "menu" : "info") : a[0].toLowerCase(Locale.ROOT);
         switch (sub) {
+            case "menu", "gui", "top", "rangliste", "funde" -> {
+                if (!(s instanceof Player p)) { info(s); return true; }
+                if (!s.hasPermission("goldenesgeschenk.gui")) { m.send(s, "no-permission"); return true; }
+                switch (sub) {
+                    case "top", "rangliste" -> plugin.gui().openBoard(p, StatsDatabase.Metric.MONEY, GiftGui.Scope.ALL);
+                    case "funde" -> plugin.gui().openHistory(p, GiftGui.Scope.ALL, 0, true);
+                    default -> plugin.gui().openHub(p, GiftGui.Scope.ALL);
+                }
+            }
             case "start" -> {
                 if (!admin(s)) return true;
                 int min = plugin.getConfig().getInt("event.default-duration-minutes", 60);
@@ -124,7 +133,7 @@ public final class GiftCommand implements TabExecutor {
     public List<String> onTabComplete(CommandSender s, Command c, String l, String[] a) {
         List<String> out = new ArrayList<>();
         if (a.length == 1) {
-            List<String> subs = s.hasPermission("goldenesgeschenk.admin") ? List.of("start", "stop", "reload", "info", "give", "stats", "kisten", "unlock", "lock") : List.of("info", "stats", "kisten");
+            List<String> subs = s.hasPermission("goldenesgeschenk.admin") ? List.of("menu", "top", "funde", "start", "stop", "reload", "info", "give", "stats", "kisten", "unlock", "lock") : List.of("menu", "top", "funde", "info", "stats", "kisten");
             for (String x : subs) if (x.startsWith(a[0].toLowerCase(Locale.ROOT))) out.add(x);
         } else if (a.length == 2 && (a[0].equalsIgnoreCase("give") || a[0].equalsIgnoreCase("stats") || a[0].equalsIgnoreCase("unlock") || a[0].equalsIgnoreCase("lock")) && s.hasPermission("goldenesgeschenk.admin")) {
             for (Player p : Bukkit.getOnlinePlayers()) if (p.getName().toLowerCase(Locale.ROOT).startsWith(a[1].toLowerCase(Locale.ROOT))) out.add(p.getName());

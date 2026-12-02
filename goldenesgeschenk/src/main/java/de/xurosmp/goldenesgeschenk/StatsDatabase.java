@@ -103,6 +103,117 @@ public final class StatsDatabase {
         });
     }
 
+    // ------------------------------------------------------------ GUI-Abfragen
+    public enum Metric {
+        MONEY("type = 'MONEY'", "SUM(amount)"),
+        FINDS("1 = 1", "COUNT(*)"),
+        SPAWNERS("type = 'SPAWNER'", "COUNT(*)"),
+        RARE("rarity IN ('LEGENDARY','MYTHIC')", "COUNT(*)");
+        final String where, agg;
+        Metric(String where, String agg) { this.where = where; this.agg = agg; }
+    }
+    public record Find(String name, String reward, String type, Rarity rarity, double amount, long ts) { }
+    public record Row(UUID uuid, String name, double value) { }
+    /** top = beste 10, myRank 0 = nicht platziert, prev = Wert des Spielers direkt vor mir (-1 = keiner). */
+    public record Board(List<Row> top, int myRank, double myValue, double prev, int players) { }
+    public record Profile(Stats stats, long first, long last, double best, Board money, Map<String, Integer> byReward) { }
+    public record Page(List<Find> items, int total) { }
+    public record Global(int finds, double money, int players, int spawners, int gifts) { }
+
+    private interface Work<T> { T run() throws Exception; }
+
+    private <T> void async(Work<T> work, Consumer<T> done) {
+        if (!ok) { done.accept(null); return; }
+        exec.execute(() -> {
+            T r = null;
+            try { ensure(); r = work.run(); } catch (Exception e) { plugin.getLogger().warning("DB (Menue): " + e.getMessage()); }
+            T fin = r;
+            try { Bukkit.getScheduler().runTask(plugin, () -> done.accept(fin)); } catch (IllegalStateException | org.bukkit.plugin.IllegalPluginAccessException ignored) { }
+        });
+    }
+
+    public void board(Metric m, long since, UUID me, Consumer<Board> done) { async(() -> boardSync(m, since, me), done); }
+    public void profile(UUID u, long since, Consumer<Profile> done) { async(() -> profileSync(u, since), done); }
+    public void history(UUID uOrNull, long since, int offset, int limit, Consumer<Page> done) { async(() -> historySync(uOrNull, since, offset, limit), done); }
+    public void global(long since, Consumer<Global> done) { async(() -> globalSync(since), done); }
+
+    private Board boardSync(Metric m, long since, UUID me) throws SQLException {
+        List<Row> all = new ArrayList<>();
+        try (PreparedStatement ps = conn.prepareStatement("SELECT uuid, MAX(name), " + m.agg + " AS v FROM gg_finds WHERE ts >= ? AND " + m.where + " GROUP BY uuid ORDER BY v DESC LIMIT 5000")) {
+            ps.setLong(1, since);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    try { all.add(new Row(UUID.fromString(rs.getString(1)), rs.getString(2), rs.getDouble(3))); } catch (IllegalArgumentException ignored) { }
+                }
+            }
+        }
+        int rank = 0; double mine = 0, prev = -1;
+        if (me != null) for (int i = 0; i < all.size(); i++) if (all.get(i).uuid().equals(me)) { rank = i + 1; mine = all.get(i).value(); if (i > 0) prev = all.get(i - 1).value(); break; }
+        return new Board(new ArrayList<>(all.subList(0, Math.min(10, all.size()))), rank, mine, prev, all.size());
+    }
+
+    private Profile profileSync(UUID u, long since) throws SQLException {
+        Map<Rarity, Integer> map = new EnumMap<>(Rarity.class);
+        int total = 0, spawners = 0; double money = 0;
+        try (PreparedStatement ps = conn.prepareStatement("SELECT rarity, type, COUNT(*), COALESCE(SUM(amount),0) FROM gg_finds WHERE uuid = ? AND ts >= ? GROUP BY rarity, type")) {
+            ps.setString(1, u.toString()); ps.setLong(2, since);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Rarity ra = Rarity.fromId(rs.getString(1));
+                    int n = rs.getInt(3);
+                    if (ra != null) map.merge(ra, n, Integer::sum);
+                    total += n;
+                    String type = rs.getString(2);
+                    if ("MONEY".equals(type)) money += rs.getDouble(4);
+                    if ("SPAWNER".equals(type)) spawners += n;
+                }
+            }
+        }
+        long first = 0, last = 0; double best = 0;
+        try (PreparedStatement ps = conn.prepareStatement("SELECT MIN(ts), MAX(ts), COALESCE(MAX(CASE WHEN type = 'MONEY' THEN amount END), 0) FROM gg_finds WHERE uuid = ? AND ts >= ?")) {
+            ps.setString(1, u.toString()); ps.setLong(2, since);
+            try (ResultSet rs = ps.executeQuery()) { if (rs.next()) { first = rs.getLong(1); last = rs.getLong(2); best = rs.getDouble(3); } }
+        }
+        Map<String, Integer> byReward = new HashMap<>();
+        try (PreparedStatement ps = conn.prepareStatement("SELECT reward, COUNT(*) FROM gg_finds WHERE uuid = ? AND ts >= ? GROUP BY reward")) {
+            ps.setString(1, u.toString()); ps.setLong(2, since);
+            try (ResultSet rs = ps.executeQuery()) { while (rs.next()) byReward.put(rs.getString(1), rs.getInt(2)); }
+        }
+        return new Profile(new Stats(map, total, money, spawners), first, last, best, boardSync(Metric.MONEY, since, u), byReward);
+    }
+
+    private Page historySync(UUID u, long since, int offset, int limit) throws SQLException {
+        String where = "ts >= ?" + (u != null ? " AND uuid = ?" : "");
+        int total = 0;
+        try (PreparedStatement ps = conn.prepareStatement("SELECT COUNT(*) FROM gg_finds WHERE " + where)) {
+            ps.setLong(1, since); if (u != null) ps.setString(2, u.toString());
+            try (ResultSet rs = ps.executeQuery()) { if (rs.next()) total = rs.getInt(1); }
+        }
+        List<Find> list = new ArrayList<>();
+        try (PreparedStatement ps = conn.prepareStatement("SELECT name, reward, type, rarity, amount, ts FROM gg_finds WHERE " + where + " ORDER BY ts DESC, id DESC LIMIT ? OFFSET ?")) {
+            int i = 1;
+            ps.setLong(i++, since); if (u != null) ps.setString(i++, u.toString());
+            ps.setInt(i++, limit); ps.setInt(i, offset);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Rarity ra = Rarity.fromId(rs.getString(4));
+                    list.add(new Find(rs.getString(1), rs.getString(2), rs.getString(3), ra == null ? Rarity.COMMON : ra, rs.getDouble(5), rs.getLong(6)));
+                }
+            }
+        }
+        return new Page(list, total);
+    }
+
+    private Global globalSync(long since) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement("SELECT COUNT(*), COALESCE(SUM(CASE WHEN type = 'MONEY' THEN amount ELSE 0 END),0), COUNT(DISTINCT uuid), COALESCE(SUM(CASE WHEN type = 'SPAWNER' THEN 1 ELSE 0 END),0), COALESCE(SUM(CASE WHEN type = 'GIFT' THEN 1 ELSE 0 END),0) FROM gg_finds WHERE ts >= ?")) {
+            ps.setLong(1, since);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) return new Global(rs.getInt(1), rs.getDouble(2), rs.getInt(3), rs.getInt(4), rs.getInt(5));
+            }
+        }
+        return new Global(0, 0, 0, 0, 0);
+    }
+
     /** Liest die Statistik asynchron und ruft den Callback im Hauptthread auf (null bei Fehler). */
     public void stats(UUID uuid, Consumer<Stats> done) {
         if (!ok) { done.accept(null); return; }
