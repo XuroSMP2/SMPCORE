@@ -205,6 +205,8 @@ public final class SMPCore extends JavaPlugin {
         spawners = new SpawnerManager(this);
         spawners.loadConfig();
         spawners.loadData();
+        getServer().getPluginManager().registerEvents(spawners.displays(), this);
+        spawners.displays().start();
         tools = new ToolManager(this);
         tools.load();
         tools.start();
@@ -339,6 +341,7 @@ public final class SMPCore extends JavaPlugin {
         if (webApi != null) webApi.stop();
         if (holograms != null) holograms.stop();
         if (bossbar != null) bossbar.stop();
+        if (spawners != null) spawners.displays().stop();
         if (scoreboards != null) scoreboards.shutdown();
         if (ranks != null) for (Player p : getServer().getOnlinePlayers()) ranks.remove(p);
         if (data != null) saveAll(false);
@@ -392,6 +395,7 @@ public final class SMPCore extends JavaPlugin {
         crates.load();
         ranks.load();
         spawners.loadConfig();
+        spawners.displays().rebuild();
         tools.load();
         upgrades.load();
         new de.smpcore.recipe.EndCrystalRecipe(this).load();

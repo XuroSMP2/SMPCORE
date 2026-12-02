@@ -54,6 +54,7 @@ public final class SpawnerManager {
     private final Map<String, Spawner> spawners = new HashMap<>();
     private final Map<EntityType, Mob> mobs = new LinkedHashMap<>();
     private final NamespacedKey typeKey;
+    private final SpawnerDisplays displays;
     private int maxStack = 100;
     private long maxStorage = 50_000;
     private int intervalSeconds = 15;
@@ -62,6 +63,7 @@ public final class SpawnerManager {
         this.plugin = plugin;
         this.dataFile = new File(plugin.getDataFolder(), "spawners-data.yml");
         this.typeKey = new NamespacedKey(plugin, "spawner_type");
+        this.displays = new SpawnerDisplays(plugin);
     }
 
     // ---------- Laden / Speichern ----------
@@ -144,6 +146,8 @@ public final class SpawnerManager {
     public long maxStorage() { return maxStorage; }
     public int intervalSeconds() { return intervalSeconds; }
     public Collection<Mob> mobs() { return mobs.values(); }
+    public Collection<Spawner> all() { return new ArrayList<>(spawners.values()); }
+    public SpawnerDisplays displays() { return displays; }
     public Mob mob(EntityType t) { return mobs.get(t); }
 
     private static String key(Block b) { return b.getWorld().getName() + ";" + b.getX() + ";" + b.getY() + ";" + b.getZ(); }
@@ -182,6 +186,7 @@ public final class SpawnerManager {
                     Msg.item("<white>Rechtsklick auf einen platzierten Spawner"),
                     Msg.item("<white>mit gleichem Typ, um ihn zu stapeln."), Msg.item(""),
                     Msg.item("<white>Rechtsklick zum Verwalten")));
+            if (displays.itemModelEnabled() && SpawnerDisplays.hasModel(t)) bm.setItemModel(SpawnerDisplays.modelKey(t, false));
             bm.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, t.name());
             it.setItemMeta(bm);
         }
@@ -214,11 +219,13 @@ public final class SpawnerManager {
                 cs.setRequiredPlayerRange(0); // vanilla spawnt nichts
                 cs.update();
             }
+            displays.ensure(s);
         });
         save(true);
     }
 
     public void unregister(Spawner s) {
+        displays.remove(s);
         spawners.remove(s.key);
         save(true);
     }

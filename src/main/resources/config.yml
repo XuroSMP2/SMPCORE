@@ -481,3 +481,10 @@ xmas:
   bescherung-time: "18:00" # Heiligabend: alle Online-Spieler bekommen Keys + Gems
   bescherung-keys: 3
   bescherung-gems: 25
+
+# ---------------------------------------------------------------- Spawner-Optik (Resource Pack noetig)
+# Item + Block sehen aus wie ein Spawner-Kaefig mit dem Mob-Kopf auf den Seiten.
+# Ohne Resource Pack custom-model auf false stellen, dann bleibt alles Vanilla.
+spawner:
+  custom-model: true     # Spawner-Item mit Kopf-Modell (item_model)
+  head-display: true     # platzierte Spawner zeigen die Koepfe (Item-Display)
