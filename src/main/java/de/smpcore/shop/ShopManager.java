@@ -66,9 +66,14 @@ public final class ShopManager {
     public double sellPrice(Material m) {
         Double explicit = sellPrices.get(m);
         if (explicit != null) return explicit;
+        var ov = plugin.getConfig().getConfigurationSection("sell.overrides");     // feste Preise (z. B. Farm-Meta: Kaktus)
+        if (ov != null && ov.contains(m.name())) return ov.getDouble(m.name());
+        if (ov == null && DEFAULT_OVERRIDES.containsKey(m.name())) return DEFAULT_OVERRIDES.get(m.name());
         if (!plugin.getConfig().getBoolean("sell.all-items", true)) return 0;
         return autoPrice(m);
     }
+
+    private static final Map<String, Double> DEFAULT_OVERRIDES = Map.of("CACTUS", 21.0, "GREEN_DYE", 42.0);
 
     private static final Set<String> NO_SELL = Set.of("BEDROCK", "BARRIER", "COMMAND_BLOCK", "CHAIN_COMMAND_BLOCK", "REPEATING_COMMAND_BLOCK",
             "STRUCTURE_BLOCK", "STRUCTURE_VOID", "JIGSAW", "DEBUG_STICK", "LIGHT", "SPAWNER", "KNOWLEDGE_BOOK");

@@ -273,8 +273,11 @@ scoreboard:
 # Items ohne festen Preis in shop.yml bekommen automatisch einen Preis (nach Art des Items).
 sell:
   all-items: true
-  multiplier: 1.0          # alle Auto-Preise x Faktor
-  default-price: 1.0       # Preis für alles, was keine Regel trifft
+  multiplier: 3.0          # alle Auto-Preise x Faktor (Items sind dreimal so viel wert)
+  default-price: 1.0       # Preis für alles, was keine Regel trifft (wird ebenfalls mit multiplier malgenommen)
+  overrides:               # feste Preise pro Stück, gelten vor allen Auto-Preisen (Farm-Meta)
+    CACTUS: 21             # Kaktusfarm-Meta
+    GREEN_DYE: 42          # Kaktus im Ofen geschmolzen = doppelter Erlös
   blacklist: []            # Items, die nie verkaufbar sind, z.B. [ENDER_CHEST]
 
 # ===== /live =====
