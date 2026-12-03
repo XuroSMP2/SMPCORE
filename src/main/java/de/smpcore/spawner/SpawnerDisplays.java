@@ -38,6 +38,20 @@ public final class SpawnerDisplays implements Listener {
     public boolean itemModelEnabled() { return plugin.getConfig().getBoolean("spawner.custom-model", true); }
     public boolean displayEnabled() { return itemModelEnabled() && plugin.getConfig().getBoolean("spawner.head-display", true); }
 
+    /** Menue-/Shop-Symbole: heisst ein Spawner-Item "<Mob> SPAWNER", bekommt es dasselbe Kaefig-Modell wie das echte Item. */
+    public static void decorate(ItemMeta meta, String name) {
+        SMPCore pl = SMPCore.get();
+        if (meta == null || name == null || pl == null || !pl.getConfig().getBoolean("spawner.custom-model", true)) return;
+        String n = name.replaceAll("<[^>]+>", "").trim().toUpperCase(Locale.ROOT);
+        if (!n.endsWith(" SPAWNER")) return;
+        n = n.substring(0, n.length() - 8).trim().replace(' ', '_');
+        if (n.equals("ZOMBIE_PIGLIN")) n = "ZOMBIFIED_PIGLIN";
+        try {
+            EntityType t = EntityType.valueOf(n);
+            if (hasModel(t)) meta.setItemModel(modelKey(t, false));
+        } catch (IllegalArgumentException ignored) { }
+    }
+
     public static NamespacedKey modelKey(EntityType t, boolean headsOnly) {
         return new NamespacedKey("xurosmp", "spawner/" + t.name().toLowerCase(Locale.ROOT) + (headsOnly ? "_heads" : ""));
     }

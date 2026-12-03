@@ -24,6 +24,7 @@ public final class Items {
             if (name != null) meta.displayName(Msg.item(name));
             if (lore != null && !lore.isEmpty()) meta.lore(lore.stream().map(Msg::item).toList());
             meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
+            if (m == Material.SPAWNER) de.smpcore.spawner.SpawnerDisplays.decorate(meta, name);
             it.setItemMeta(meta);
         }
         return it;
