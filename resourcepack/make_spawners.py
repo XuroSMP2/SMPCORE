@@ -52,6 +52,7 @@ SPECS = {
                           (E + 'slime/slime', (64, 32), (32, 8), (1, 1, 1), (0, 21, -3.5), 'front'),
                           (E + 'slime/slime', (64, 32), (0, 0), (8, 8, 8), (-4, 16, -4))], 1.1),
 }
+HEAD_SIZE = 9.0       # alle Koepfe sind gleich gross: die laengere Kante des Gesichts misst genau so viele Pixel
 MAX_FRONT = 15.6      # weiteste Stelle (Z), die ein Teil nach vorn ragen darf
 
 
@@ -104,8 +105,10 @@ def head_model(mob):
         if p[0] not in keys:
             keys[p[0]] = f't{len(keys)}'
             textures[keys[p[0]]] = p[0]
-    main = parts[0]
-    # Hauptkopf: Mitte bei (8, 8), Vorderkante so, dass der am weitesten vorragende Teil bei MAX_FRONT endet
+    # einheitliche Groesse: das groesste Teil (der Kopf bzw. beim Schleim die Huelle) ist ueberall gleich gross:
+    # laengere Kante = HEAD_SIZE, Mitte bei (8, 8). Nase, Schnabel usw. kommen dazu.
+    main = max(parts, key=lambda p: p[3][0] * p[3][1])
+    k = HEAD_SIZE / max(main[3][0], main[3][1])
     ez_front_min = min(p[4][2] for p in parts)            # kleinstes ez = weiteste Vorderkante
     prot = (main[4][2] - ez_front_min) * k                 # wie weit ragt es ueber den Hauptkopf
     z_front_main = MAX_FRONT - max(prot, 0)
