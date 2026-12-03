@@ -5,206 +5,147 @@ Schreibt in XuroSMP-Pack.zip und XuroSMP-Weihnachten.zip:
   assets/xurosmp/items/spawner/<mob>.json           Item-Definition   (Plugin setzt item_model "xurosmp:spawner/<mob>")
   assets/xurosmp/items/spawner/<mob>_heads.json     nur die Koepfe    (Plugin zeigt das als Item-Display auf dem platzierten Block)
   assets/xurosmp/models/item/spawner/<mob>.json / <mob>_heads.json
-  assets/xurosmp/textures/item/spawner_head/<mob>.png   (selbst gezeichnete Gesichter, 16x16)
+  assets/minecraft/atlases/blocks.json + items.json    (gibt die Entity-Texturen des Spiels fuer die Modelle frei)
+Die Gesichter sind die Original-Mobs aus Minecraft: es werden KEINE Mojang-Texturen mitgeliefert, die Modelle
+verweisen auf die Entity-Texturen des Clients (z. B. minecraft:entity/zombie/zombie).
 Aufruf:  python3 make_spawners.py   ->  schreibt beide ZIPs neu + SHA1.txt / SHA1-Weihnachten.txt
 """
-import hashlib, io, json, os, random, zipfile
-from PIL import Image
+import hashlib, json, os, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOBS = ['zombie', 'skeleton', 'spider', 'creeper', 'blaze', 'zombified_piglin', 'iron_golem',
         'cow', 'pig', 'chicken', 'enderman', 'wither_skeleton', 'slime']
 
 
-def hexc(h):
-    h = h.lstrip('#')
-    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
-
-
-def render(grid, pal, seed):
-    """8x8-Gesicht aus ASCII-Raster + Palette (Buchstabe -> Farbe oder Liste von Varianten), 2x auf 16x16,
-    mit Texel-Rauschen wie bei Vanilla und leichter Kantenabstufung (oben/links heller, unten/rechts dunkler)."""
-    rnd = random.Random(seed)
-    cols = [[None] * 8 for _ in range(8)]
-    for y, row in enumerate(grid):
-        for x, ch in enumerate(row):
-            c = pal[ch]
-            cols[y][x] = hexc(rnd.choice(c) if isinstance(c, list) else c)
-    im = Image.new('RGBA', (16, 16))
-    for by in range(8):
-        for bx in range(8):
-            r, g, b, _ = cols[by][bx]
-            n = rnd.randint(-5, 5)
-            for dy in range(2):
-                for dx in range(2):
-                    i, j = bx * 2 + dx, by * 2 + dy
-                    k = n + rnd.randint(-2, 2)
-                    if j == 0: k += 10
-                    if i == 0: k += 6
-                    if j == 15: k -= 16
-                    if i == 15: k -= 12
-                    im.putpixel((i, j), tuple(max(0, min(255, c + k)) for c in (r, g, b)) + (255,))
-    return im
-
-
-FACES = {
-    'zombie': ([
-        "HhHHHhHH",
-        "HSSSSSSH",
-        "SSSSSSSS",
-        "SEeSSeES",
-        "SSSnnSSS",
-        "SSSSSSSS",
-        "SSmmmmSS",
-        "SSSSSSSS"],
-        {'H': ['#2E5A2B', '#33622F'], 'h': '#254A24', 'S': ['#6C9E50', '#689A4C', '#72A456'], 'E': '#20284F', 'e': '#3B4C8C', 'n': '#4D7B3A', 'm': '#2B4A25'}),
-    'skeleton': ([
-        "BBbBBBbB",
-        "BbBBBBBB",
-        "BKKBBKKB",
-        "BKKBBKKB",
-        "BBBnnBBB",
-        "BBBBBBBB",
-        "BtKtKtKB",
-        "BBBBBBBB"],
-        {'B': ['#CFCFCF', '#C8C8C8', '#D6D6D6'], 'b': '#A9A9A9', 'K': '#161616', 'n': '#7A7A7A', 't': '#BDBDBD'}),
-    'spider': ([
-        "DDDDDDDD",
-        "DdDDDDdD",
-        "DRRDDRRD",
-        "DRrDDrRD",
-        "DDDkkDDD",
-        "DkDDDDkD",
-        "DDFDDFDD",
-        "DDDDDDDD"],
-        {'D': ['#4B3B33', '#43342D', '#51403A'], 'd': '#2A201C', 'R': '#C81E1E', 'r': '#FF5A4A', 'k': '#1D1511', 'F': '#CFC8B8'}),
-    'creeper': ([
-        "gGggGggg",
-        "gggGgGgg",
-        "gKKggKKg",
-        "gKKggKKg",
-        "gggKKggg",
-        "ggKKKKgg",
-        "ggKKKKgg",
-        "ggKggKgg"],
-        {'g': ['#5CAF47', '#55A641', '#64B94E', '#4C9A3A'], 'G': ['#3F8A32', '#47922F'], 'K': '#0F170F'}),
-    'blaze': ([
-        "OOOOOOOO",
-        "OYYYYYYO",
-        "YYYYYYYY",
-        "YKKYYKKY",
-        "YYYYYYYY",
-        "YYYmmYYY",
-        "YYYYYYYY",
-        "OYYYYYYO"],
-        {'O': ['#E58A00', '#DB8000'], 'Y': ['#F7B800', '#FFC21A', '#F2AE00'], 'K': '#4A2A00', 'm': '#B86A00'}),
-    'zombified_piglin': ([
-        "SSSSSSSS",
-        "SgSSSSgS",
-        "SKwSSwKS",
-        "SSSSSSSS",
-        "SPPPPPPS",
-        "SPnPPnPS",
-        "STPPPPTS",
-        "SSSSSSSS"],
-        {'S': ['#9B6B58', '#966654', '#A27260'], 'g': '#6E7F4A', 'K': '#201410', 'w': '#E4D6B8', 'P': ['#C99278', '#C28C72'], 'n': '#6B3F2E', 'T': '#F1EAD6'}),
-    'iron_golem': ([
-        "LLLLLLLL",
-        "LDDLLDDL",
-        "LLKLLKLL",
-        "LLLNNLLL",
-        "LLLNNLLL",
-        "LLLNNLLL",
-        "LLLLLLLL",
-        "LGGLLLGL"],
-        {'L': ['#D8D0C0', '#D1C9B8', '#DDD6C8'], 'D': '#6D6254', 'K': '#1A1A1A', 'N': ['#A78C74', '#9F846C'], 'G': '#6F9A4E'}),
-    'cow': ([
-        "BBBBBBBB",
-        "BBBwwBBB",
-        "BBBwwBBB",
-        "BWKBBKWB",
-        "BBBBBBBB",
-        "BBPPPPBB",
-        "BBPnnPBB",
-        "BBPPPPBB"],
-        {'B': ['#5A3C2B', '#52362A', '#614230'], 'w': '#E6DED0', 'W': '#F2EEE6', 'K': '#141414', 'P': ['#CDA99B', '#C6A294'], 'n': '#5A3A30'}),
-    'pig': ([
-        "PPPPPPPP",
-        "PPPPPPPP",
-        "PWKPPKWP",
-        "PPPPPPPP",
-        "PPSSSSPP",
-        "PPSnnSPP",
-        "PPSSSSPP",
-        "PPPPPPPP"],
-        {'P': ['#F1A7A4', '#EDA09D', '#F5B0AD'], 'W': '#F4F4F4', 'K': '#2A1A3A', 'S': ['#DD8B89', '#D58381'], 'n': '#8E4A4A'}),
-    'chicken': ([
-        "WWWrrWWW",
-        "WWWrrWWW",
-        "WWWWWWWW",
-        "WKWWWWKW",
-        "WWYYYYWW",
-        "WWYyyYWW",
-        "WWWrrWWW",
-        "WWWrrWWW"],
-        {'W': ['#F6F6F6', '#EFEFEF'], 'r': ['#C82828', '#B82222'], 'K': '#141414', 'Y': '#F2B01E', 'y': '#D8920F'}),
-    'enderman': ([
-        "NNNNNNNN",
-        "NNNNNNNN",
-        "NNNNNNNN",
-        "DDDDDDDD",
-        "PPwNNwPP",
-        "NNNNNNNN",
-        "NNNNNNNN",
-        "NNNNNNNN"],
-        {'N': ['#16111C', '#130F18', '#1A1420'], 'D': '#0A0710', 'P': ['#C95BFF', '#D26CFF'], 'w': '#F1C6FF'}),
-    'wither_skeleton': ([
-        "BBbBBBbB",
-        "BbBBBBBB",
-        "BKKBBKKB",
-        "BKKBBKKB",
-        "BBBnnBBB",
-        "BBBBBBBB",
-        "BtKtKtKB",
-        "BBBBBBBB"],
-        {'B': ['#34353A', '#303136', '#3A3B40'], 'b': '#4B4D54', 'K': '#070707', 'n': '#1C1D20', 't': '#45464B'}),
-    'slime': ([
-        "LLLLLLLL",
-        "LlLLLLLL",
-        "LLDDDDLL",
-        "LDKDDKDL",
-        "LDDDDDDL",
-        "LDDDmDDL",
-        "LLDDDDLL",
-        "LLLLLLLL"],
-        {'L': ['#85C873', '#7EBF6E', '#8DD07B'], 'l': '#B8EEA8', 'D': ['#5EA351', '#589B4B'], 'K': '#1F3A18', 'm': '#27481F'}),
+# ----------------------------------------------------------------------------------------------
+# Die Koepfe sind die ORIGINAL-Mobs: das Pack enthaelt keine Mojang-Texturen, sondern verweist per
+# Atlas ("single") auf die Entity-Texturen des Spiels und schneidet im Modell nur das Gesicht aus.
+# Teile: (Textur, (tex_w, tex_h), (u, v), (w, h, d), (x, y, z)) = Box im Entity-Modell (y nach unten, Front = -z),
+# Texturfeld wie beim Vanilla-Box-Mapping.  FRONT = Eintauchtiefe (Vorderkante des Hauptkopfes).
+# ----------------------------------------------------------------------------------------------
+E = 'minecraft:entity/'
+SPECS = {
+    # mob: (Teile, Skalierung)
+    'zombie':           ([(E + 'zombie/zombie', (64, 64), (0, 0), (8, 8, 8), (-4, -8, -4))], 1.125),
+    'skeleton':         ([(E + 'skeleton/skeleton', (64, 32), (0, 0), (8, 8, 8), (-4, -8, -4))], 1.125),
+    'wither_skeleton':  ([(E + 'skeleton/wither_skeleton', (64, 32), (0, 0), (8, 8, 8), (-4, -8, -4))], 1.125),
+    'creeper':          ([(E + 'creeper/creeper', (64, 32), (0, 0), (8, 8, 8), (-4, -8, -4))], 1.125),
+    'blaze':            ([(E + 'blaze/blaze', (64, 32), (0, 0), (8, 8, 8), (-4, -8, -4))], 1.125),
+    'enderman':         ([(E + 'enderman/enderman', (64, 32), (0, 0), (8, 8, 8), (-4, -8, -4)),
+                          (E + 'enderman/enderman_eyes', (64, 32), (0, 0), (8, 8, 8), (-4, -8, -4.02))], 1.125),
+    'spider':           ([(E + 'spider/spider', (64, 32), (32, 4), (8, 8, 8), (-4, -4, -4)),
+                          (E + 'spider/spider_eyes', (64, 32), (32, 4), (8, 8, 8), (-4, -4, -4.02))], 1.125),
+    'zombified_piglin': ([(E + 'piglin/zombified_piglin', (64, 64), (0, 0), (10, 8, 8), (-5, -8, -4)),
+                          (E + 'piglin/zombified_piglin', (64, 64), (31, 1), (4, 4, 1), (-2, -4, -5), 'front')], 1.0),
+    'iron_golem':       ([(E + 'iron_golem/iron_golem', (128, 128), (0, 0), (8, 10, 8), (-4, -12, -5.5)),
+                          (E + 'iron_golem/iron_golem', (128, 128), (24, 0), (2, 4, 2), (-1, -5, -7.5), 'front')], 0.9),
+    'cow':              ([(E + 'cow/cow_temperate', (64, 64), (0, 0), (8, 8, 6), (-4, -4, -6)),
+                          (E + 'cow/cow_temperate', (64, 64), (1, 33), (6, 3, 1), (-3, 1, -7), 'front')], 1.125),
+    'pig':              ([(E + 'pig/pig_temperate', (64, 64), (0, 0), (8, 8, 8), (-4, -4, -8)),
+                          (E + 'pig/pig_temperate', (64, 64), (16, 16), (4, 3, 1), (-2, 0, -9), 'front')], 1.125),
+    'chicken':          ([(E + 'chicken/chicken_temperate', (64, 32), (0, 0), (4, 6, 3), (-2, -6, -2)),
+                          (E + 'chicken/chicken_temperate', (64, 32), (14, 0), (4, 2, 2), (-2, -4, -4), 'front'),
+                          (E + 'chicken/chicken_temperate', (64, 32), (14, 4), (2, 2, 2), (-1, -2, -3), 'front')], 1.5),
+    'slime':            ([(E + 'slime/slime', (64, 32), (0, 16), (6, 6, 6), (-3, 17, -3)),
+                          (E + 'slime/slime', (64, 32), (32, 0), (2, 2, 2), (-3.25, 18, -3.5), 'front'),
+                          (E + 'slime/slime', (64, 32), (32, 4), (2, 2, 2), (1.25, 18, -3.5), 'front'),
+                          (E + 'slime/slime', (64, 32), (32, 8), (1, 1, 1), (0, 21, -3.5), 'front'),
+                          (E + 'slime/slime', (64, 32), (0, 0), (8, 8, 8), (-4, 16, -4))], 1.1),
 }
+MAX_FRONT = 15.6      # weiteste Stelle (Z), die ein Teil nach vorn ragen darf
 
 
-def make_faces():
-    return {name: render(g, pal, i + 1) for i, (name, (g, pal)) in enumerate(FACES.items())}
+def uv_box(tex, uvd, whd):
+    """UV-Felder eines Entity-Box-Mappings (in Pixeln). front=Gesicht; links/rechts aus Sicht des Betrachters."""
+    (u, v), (w, h, d) = uvd, whd
+    return {
+        'south': (u + d, v + d, u + d + w, v + d + h),            # Vorderseite
+        'west':  (u, v + d, u + d, v + d + h),                    # rechte Seite des Mobs
+        'east':  (u + d + w, v + d, u + 2 * d + w, v + d + h),    # linke Seite des Mobs
+        'north': (u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h),
+        'up':    (u + d, v, u + d + w, v + d),
+        'down':  (u + d + w, v, u + d + 2 * w, v + d),
+    }
 
 
-def head_elements(tex='#head'):
-    def box(frm, to, facing):
-        faces = {d: {"uv": [0, 0, 16, 16], "texture": tex} for d in ('north', 'south', 'east', 'west', 'up', 'down')}
-        return {"from": frm, "to": to, "faces": faces}
-    return [box([3.5, 3.5, 7], [12.5, 12.5, 15.5], 'south'), box([3.5, 3.5, 0.5], [12.5, 12.5, 9], 'north'),
-            box([7, 3.5, 3.5], [15.5, 12.5, 12.5], 'east'), box([0.5, 3.5, 3.5], [9, 12.5, 12.5], 'west')]
+def part_element(part, k, ox, oy, oz, tex_key):
+    tex, (tw, th), uvd, whd, (ex, ey, ez) = part[:5]
+    front_only = len(part) > 5
+    w, h, d = whd
+    # Entity -> Block: x gleich, y gespiegelt (y nach unten), z gespiegelt (Front = +z)
+    x0, x1 = ox + ex * k, ox + (ex + w) * k
+    y0, y1 = oy - (ey + h) * k, oy - ey * k
+    z0, z1 = oz - (ez + d) * k, oz - ez * k
+    faces = {}
+    for dire, (a, b, c, e) in uv_box(tex, uvd, whd).items():
+        if front_only and dire != 'south': continue
+        faces[dire] = {"uv": [round(a / tw * 16, 4), round(b / th * 16, 4), round(c / tw * 16, 4), round(e / th * 16, 4)], "texture": f"#{tex_key}"}
+    if 'down' in faces:   # unten wird das Feld gespiegelt gelesen
+        u = faces['down']['uv']; faces['down']['uv'] = [u[0], u[3], u[2], u[1]]
+    return {"from": [round(x0, 4), round(y0, 4), round(z0, 4)], "to": [round(x1, 4), round(y1, 4), round(z1, 4)], "faces": faces}, z1
+
+
+ROT = {'south': 'west', 'west': 'north', 'north': 'east', 'east': 'south', 'up': 'up', 'down': 'down'}
+
+
+def rotate(el):
+    """90 Grad um die Y-Achse (Block-Mitte 8,8): south->west->north->east."""
+    (x0, y0, z0), (x1, y1, z1) = el['from'], el['to']
+    nx0, nx1 = 16 - z1, 16 - z0
+    nz0, nz1 = x0, x1
+    faces = {ROT[d]: f for d, f in el['faces'].items()}
+    return {"from": [nx0, y0, nz0], "to": [nx1, y1, nz1], "faces": faces}
+
+
+def head_model(mob):
+    parts, k = SPECS[mob]
+    keys, textures = {}, {}
+    for p in parts:
+        if p[0] not in keys:
+            keys[p[0]] = f't{len(keys)}'
+            textures[keys[p[0]]] = p[0]
+    main = parts[0]
+    # Hauptkopf: Mitte bei (8, 8), Vorderkante so, dass der am weitesten vorragende Teil bei MAX_FRONT endet
+    ez_front_min = min(p[4][2] for p in parts)            # kleinstes ez = weiteste Vorderkante
+    prot = (main[4][2] - ez_front_min) * k                 # wie weit ragt es ueber den Hauptkopf
+    z_front_main = MAX_FRONT - max(prot, 0)
+    ox = 8 - (main[4][0] + main[3][0] / 2) * k
+    oy = 8 + (main[4][1] + main[3][1] / 2) * k
+    oz = z_front_main + main[4][2] * k                     # so liegt die Vorderkante des Hauptkopfes bei z_front_main
+    els = []
+    for p in parts:
+        el, _ = part_element(p, k, ox, oy, oz, keys[p[0]])
+        els.append(el)
+    sides = []
+    cur = els
+    for _ in range(4):
+        sides += cur
+        cur = [rotate(e) for e in cur]
+    return textures, sides
 
 
 def models(mob):
-    tex = {"head": f"xurosmp:item/spawner_head/{mob}", "cage": "minecraft:block/spawner", "particle": "minecraft:block/spawner"}
-    cage = {"from": [0, 0, 0], "to": [16, 16, 16],
-            "faces": {d: {"texture": "#cage"} for d in ('north', 'south', 'east', 'west', 'up', 'down')}}
-    full = {"parent": "minecraft:block/block", "textures": tex, "elements": [cage] + head_elements()}
-    heads = {"parent": "minecraft:block/block", "textures": tex, "elements": head_elements()}
+    textures, sides = head_model(mob)
+    tex = dict(textures); tex.update({"cage": "minecraft:block/spawner", "particle": "minecraft:block/spawner"})
+    cage = {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {d: {"texture": "#cage"} for d in ('north', 'south', 'east', 'west', 'up', 'down')}}
+    full = {"parent": "minecraft:block/block", "textures": tex, "elements": [cage] + sides}
+    heads = {"parent": "minecraft:block/block", "textures": tex, "elements": sides}
     return full, heads
+
+
+def atlas_sources():
+    res = []
+    for mob in MOBS:
+        for p in SPECS[mob][0]:
+            if p[0] not in res: res.append(p[0])
+    return [{"type": "minecraft:single", "resource": r, "sprite": r} for r in res]
+
+
+OLD = {f'assets/xurosmp/textures/item/spawner_head/{m}.png' for m in MOBS}
 
 
 def collect():
     files = {}
-    faces = make_faces()
     for mob in MOBS:
         full, heads = models(mob)
         files[f'assets/xurosmp/models/item/spawner/{mob}.json'] = json.dumps(full, indent=2).encode()
@@ -212,14 +153,15 @@ def collect():
         for suf in ('', '_heads'):
             files[f'assets/xurosmp/items/spawner/{mob}{suf}.json'] = json.dumps(
                 {"model": {"type": "minecraft:model", "model": f"xurosmp:item/spawner/{mob}{suf}"}}, indent=2).encode()
-        buf = io.BytesIO(); faces[mob].save(buf, 'PNG')
-        files[f'assets/xurosmp/textures/item/spawner_head/{mob}.png'] = buf.getvalue()
+    # Atlas: Entity-Texturen des Spiels fuer Item-/Block-Modelle freigeben (wird mit Vanilla zusammengefuehrt)
+    for name in ('blocks', 'items'):
+        files[f'assets/minecraft/atlases/{name}.json'] = json.dumps({"sources": atlas_sources()}, indent=2).encode()
     return files
 
 
 def patch(path, sha_name, extra):
     src = zipfile.ZipFile(path)
-    files = {n: src.read(n) for n in src.namelist()}
+    files = {n: src.read(n) for n in src.namelist() if n not in OLD}
     src.close()
     files.update(extra)
     with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
