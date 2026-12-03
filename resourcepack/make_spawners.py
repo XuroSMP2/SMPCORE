@@ -21,72 +21,168 @@ def hexc(h):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 
 
-class Face:
-    """8x8-Gesicht, spaeter 2x vergroessert auf 16x16 mit leichtem Rauschen und dunklem Rand."""
-    def __init__(self, base, seed):
-        self.px = [[hexc(base)] * 8 for _ in range(8)]
-        self.rnd = random.Random(seed)
+def render(grid, pal, seed):
+    """8x8-Gesicht aus ASCII-Raster + Palette (Buchstabe -> Farbe oder Liste von Varianten), 2x auf 16x16,
+    mit Texel-Rauschen wie bei Vanilla und leichter Kantenabstufung (oben/links heller, unten/rechts dunkler)."""
+    rnd = random.Random(seed)
+    cols = [[None] * 8 for _ in range(8)]
+    for y, row in enumerate(grid):
+        for x, ch in enumerate(row):
+            c = pal[ch]
+            cols[y][x] = hexc(rnd.choice(c) if isinstance(c, list) else c)
+    im = Image.new('RGBA', (16, 16))
+    for by in range(8):
+        for bx in range(8):
+            r, g, b, _ = cols[by][bx]
+            n = rnd.randint(-5, 5)
+            for dy in range(2):
+                for dx in range(2):
+                    i, j = bx * 2 + dx, by * 2 + dy
+                    k = n + rnd.randint(-2, 2)
+                    if j == 0: k += 10
+                    if i == 0: k += 6
+                    if j == 15: k -= 16
+                    if i == 15: k -= 12
+                    im.putpixel((i, j), tuple(max(0, min(255, c + k)) for c in (r, g, b)) + (255,))
+    return im
 
-    def rect(self, x, y, w, h, col):
-        for j in range(y, y + h):
-            for i in range(x, x + w):
-                if 0 <= i < 8 and 0 <= j < 8: self.px[j][i] = hexc(col)
 
-    def image(self, noise=10, edge=0.78):
-        im = Image.new('RGBA', (16, 16))
-        for j in range(16):
-            for i in range(16):
-                r, g, b, a = self.px[j // 2][i // 2]
-                n = self.rnd.randint(-noise, noise)
-                f = edge if i in (0, 15) or j in (0, 15) else 1.0
-                im.putpixel((i, j), tuple(max(0, min(255, int((c + n) * f))) for c in (r, g, b)) + (255,))
-        return im
+FACES = {
+    'zombie': ([
+        "HhHHHhHH",
+        "HSSSSSSH",
+        "SSSSSSSS",
+        "SEeSSeES",
+        "SSSnnSSS",
+        "SSSSSSSS",
+        "SSmmmmSS",
+        "SSSSSSSS"],
+        {'H': ['#2E5A2B', '#33622F'], 'h': '#254A24', 'S': ['#6C9E50', '#689A4C', '#72A456'], 'E': '#20284F', 'e': '#3B4C8C', 'n': '#4D7B3A', 'm': '#2B4A25'}),
+    'skeleton': ([
+        "BBbBBBbB",
+        "BbBBBBBB",
+        "BKKBBKKB",
+        "BKKBBKKB",
+        "BBBnnBBB",
+        "BBBBBBBB",
+        "BtKtKtKB",
+        "BBBBBBBB"],
+        {'B': ['#CFCFCF', '#C8C8C8', '#D6D6D6'], 'b': '#A9A9A9', 'K': '#161616', 'n': '#7A7A7A', 't': '#BDBDBD'}),
+    'spider': ([
+        "DDDDDDDD",
+        "DdDDDDdD",
+        "DRRDDRRD",
+        "DRrDDrRD",
+        "DDDkkDDD",
+        "DkDDDDkD",
+        "DDFDDFDD",
+        "DDDDDDDD"],
+        {'D': ['#4B3B33', '#43342D', '#51403A'], 'd': '#2A201C', 'R': '#C81E1E', 'r': '#FF5A4A', 'k': '#1D1511', 'F': '#CFC8B8'}),
+    'creeper': ([
+        "gGggGggg",
+        "gggGgGgg",
+        "gKKggKKg",
+        "gKKggKKg",
+        "gggKKggg",
+        "ggKKKKgg",
+        "ggKKKKgg",
+        "ggKggKgg"],
+        {'g': ['#5CAF47', '#55A641', '#64B94E', '#4C9A3A'], 'G': ['#3F8A32', '#47922F'], 'K': '#0F170F'}),
+    'blaze': ([
+        "OOOOOOOO",
+        "OYYYYYYO",
+        "YYYYYYYY",
+        "YKKYYKKY",
+        "YYYYYYYY",
+        "YYYmmYYY",
+        "YYYYYYYY",
+        "OYYYYYYO"],
+        {'O': ['#E58A00', '#DB8000'], 'Y': ['#F7B800', '#FFC21A', '#F2AE00'], 'K': '#4A2A00', 'm': '#B86A00'}),
+    'zombified_piglin': ([
+        "SSSSSSSS",
+        "SgSSSSgS",
+        "SKwSSwKS",
+        "SSSSSSSS",
+        "SPPPPPPS",
+        "SPnPPnPS",
+        "STPPPPTS",
+        "SSSSSSSS"],
+        {'S': ['#9B6B58', '#966654', '#A27260'], 'g': '#6E7F4A', 'K': '#201410', 'w': '#E4D6B8', 'P': ['#C99278', '#C28C72'], 'n': '#6B3F2E', 'T': '#F1EAD6'}),
+    'iron_golem': ([
+        "LLLLLLLL",
+        "LDDLLDDL",
+        "LLKLLKLL",
+        "LLLNNLLL",
+        "LLLNNLLL",
+        "LLLNNLLL",
+        "LLLLLLLL",
+        "LGGLLLGL"],
+        {'L': ['#D8D0C0', '#D1C9B8', '#DDD6C8'], 'D': '#6D6254', 'K': '#1A1A1A', 'N': ['#A78C74', '#9F846C'], 'G': '#6F9A4E'}),
+    'cow': ([
+        "BBBBBBBB",
+        "BBBwwBBB",
+        "BBBwwBBB",
+        "BWKBBKWB",
+        "BBBBBBBB",
+        "BBPPPPBB",
+        "BBPnnPBB",
+        "BBPPPPBB"],
+        {'B': ['#5A3C2B', '#52362A', '#614230'], 'w': '#E6DED0', 'W': '#F2EEE6', 'K': '#141414', 'P': ['#CDA99B', '#C6A294'], 'n': '#5A3A30'}),
+    'pig': ([
+        "PPPPPPPP",
+        "PPPPPPPP",
+        "PWKPPKWP",
+        "PPPPPPPP",
+        "PPSSSSPP",
+        "PPSnnSPP",
+        "PPSSSSPP",
+        "PPPPPPPP"],
+        {'P': ['#F1A7A4', '#EDA09D', '#F5B0AD'], 'W': '#F4F4F4', 'K': '#2A1A3A', 'S': ['#DD8B89', '#D58381'], 'n': '#8E4A4A'}),
+    'chicken': ([
+        "WWWrrWWW",
+        "WWWrrWWW",
+        "WWWWWWWW",
+        "WKWWWWKW",
+        "WWYYYYWW",
+        "WWYyyYWW",
+        "WWWrrWWW",
+        "WWWrrWWW"],
+        {'W': ['#F6F6F6', '#EFEFEF'], 'r': ['#C82828', '#B82222'], 'K': '#141414', 'Y': '#F2B01E', 'y': '#D8920F'}),
+    'enderman': ([
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "DDDDDDDD",
+        "PPwNNwPP",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"],
+        {'N': ['#16111C', '#130F18', '#1A1420'], 'D': '#0A0710', 'P': ['#C95BFF', '#D26CFF'], 'w': '#F1C6FF'}),
+    'wither_skeleton': ([
+        "BBbBBBbB",
+        "BbBBBBBB",
+        "BKKBBKKB",
+        "BKKBBKKB",
+        "BBBnnBBB",
+        "BBBBBBBB",
+        "BtKtKtKB",
+        "BBBBBBBB"],
+        {'B': ['#34353A', '#303136', '#3A3B40'], 'b': '#4B4D54', 'K': '#070707', 'n': '#1C1D20', 't': '#45464B'}),
+    'slime': ([
+        "LLLLLLLL",
+        "LlLLLLLL",
+        "LLDDDDLL",
+        "LDKDDKDL",
+        "LDDDDDDL",
+        "LDDDmDDL",
+        "LLDDDDLL",
+        "LLLLLLLL"],
+        {'L': ['#85C873', '#7EBF6E', '#8DD07B'], 'l': '#B8EEA8', 'D': ['#5EA351', '#589B4B'], 'K': '#1F3A18', 'm': '#27481F'}),
+}
 
 
 def make_faces():
-    out = {}
-    # ZOMBIE
-    f = Face('#6A9B4F', 1); f.rect(0, 0, 8, 2, '#3F6B35'); f.rect(1, 3, 2, 1, '#1F2A5A'); f.rect(5, 3, 2, 1, '#1F2A5A')
-    f.rect(3, 4, 2, 1, '#4A7A3A'); f.rect(2, 6, 4, 1, '#2F4F28'); out['zombie'] = f
-    # SKELETON
-    f = Face('#CDCDCD', 2); f.rect(1, 3, 2, 2, '#1A1A1A'); f.rect(5, 3, 2, 2, '#1A1A1A'); f.rect(3, 5, 2, 1, '#8A8A8A')
-    f.rect(2, 6, 4, 1, '#2A2A2A'); f.rect(3, 6, 1, 1, '#CDCDCD'); f.rect(5, 6, 1, 1, '#CDCDCD'); out['skeleton'] = f
-    # SPIDER
-    f = Face('#3D312B', 3); f.rect(1, 2, 2, 2, '#C21A1A'); f.rect(5, 2, 2, 2, '#C21A1A'); f.rect(3, 3, 2, 1, '#8E1212')
-    f.rect(2, 5, 4, 2, '#241B17'); f.rect(3, 6, 1, 2, '#E8E8E8'); f.rect(5, 6, 1, 2, '#E8E8E8'); out['spider'] = f
-    # CREEPER
-    f = Face('#5BAE48', 4)
-    for x, y, w, h in [(1, 2, 2, 2), (5, 2, 2, 2), (3, 4, 2, 2), (2, 5, 1, 2), (5, 5, 1, 2)]: f.rect(x, y, w, h, '#101810')
-    f.rect(0, 0, 2, 1, '#3E8A33'); f.rect(6, 5, 2, 1, '#3E8A33'); out['creeper'] = f
-    # BLAZE
-    f = Face('#F2B500', 5); f.rect(0, 0, 8, 1, '#E08A00'); f.rect(1, 3, 2, 1, '#3A2A00'); f.rect(5, 3, 2, 1, '#3A2A00')
-    f.rect(3, 5, 2, 1, '#C77700'); f.rect(0, 7, 8, 1, '#E08A00'); out['blaze'] = f
-    # ZOMBIFIED PIGLIN
-    f = Face('#B9795A', 6); f.rect(0, 0, 8, 2, '#4F6F3A'); f.rect(1, 3, 2, 1, '#2A1A12'); f.rect(5, 3, 2, 1, '#2A1A12')
-    f.rect(2, 4, 4, 3, '#D29A7A'); f.rect(3, 5, 1, 1, '#6B3F2A'); f.rect(4, 5, 1, 1, '#6B3F2A')
-    f.rect(1, 6, 1, 2, '#F0E8D8'); f.rect(6, 6, 1, 2, '#F0E8D8'); out['zombified_piglin'] = f
-    # IRON GOLEM
-    f = Face('#D5CCBC', 7); f.rect(1, 2, 2, 1, '#1A1A1A'); f.rect(5, 2, 2, 1, '#1A1A1A'); f.rect(0, 1, 8, 1, '#B8AE9C')
-    f.rect(3, 3, 2, 4, '#9A7B67'); f.rect(2, 7, 4, 1, '#6E8E54'); out['iron_golem'] = f
-    # COW
-    f = Face('#5A3C2B', 8); f.rect(0, 0, 1, 2, '#E8E0D0'); f.rect(7, 0, 1, 2, '#E8E0D0'); f.rect(1, 3, 1, 1, '#101010'); f.rect(6, 3, 1, 1, '#101010')
-    f.rect(2, 5, 4, 3, '#C9A79A'); f.rect(2, 6, 1, 1, '#4A3025'); f.rect(5, 6, 1, 1, '#4A3025'); f.rect(3, 2, 2, 2, '#EDE6D8'); out['cow'] = f
-    # PIG
-    f = Face('#F0A5A2', 9); f.rect(1, 2, 1, 1, '#1A1A1A'); f.rect(6, 2, 1, 1, '#1A1A1A'); f.rect(2, 4, 4, 3, '#DC8A88')
-    f.rect(3, 5, 1, 1, '#8E4A4A'); f.rect(4, 5, 1, 1, '#8E4A4A'); out['pig'] = f
-    # CHICKEN
-    f = Face('#F4F4F4', 10); f.rect(1, 2, 1, 2, '#1A1A1A'); f.rect(6, 2, 1, 2, '#1A1A1A'); f.rect(2, 4, 4, 2, '#F2B01E')
-    f.rect(3, 6, 2, 2, '#C42A2A'); f.rect(3, 0, 2, 1, '#C42A2A'); out['chicken'] = f
-    # ENDERMAN
-    f = Face('#14101A', 11, ); f.rect(0, 4, 8, 1, '#0A0810'); f.rect(0, 3, 3, 1, '#C45BFF'); f.rect(5, 3, 3, 1, '#C45BFF')
-    f.rect(1, 3, 1, 1, '#F0C8FF'); f.rect(6, 3, 1, 1, '#F0C8FF'); out['enderman'] = f
-    # WITHER SKELETON
-    f = Face('#34353A', 12); f.rect(1, 3, 2, 2, '#0A0A0A'); f.rect(5, 3, 2, 2, '#0A0A0A'); f.rect(3, 5, 2, 1, '#202124')
-    f.rect(2, 6, 4, 1, '#121212'); f.rect(0, 0, 8, 1, '#4A4B50'); out['wither_skeleton'] = f
-    # SLIME
-    f = Face('#7DC26B', 13); f.rect(1, 2, 2, 2, '#244A1C'); f.rect(5, 2, 2, 2, '#244A1C'); f.rect(4, 5, 1, 1, '#244A1C')
-    f.rect(1, 1, 1, 1, '#B6EBA6'); out['slime'] = f
-    return out
+    return {name: render(g, pal, i + 1) for i, (name, (g, pal)) in enumerate(FACES.items())}
 
 
 def head_elements(tex='#head'):
@@ -116,7 +212,7 @@ def collect():
         for suf in ('', '_heads'):
             files[f'assets/xurosmp/items/spawner/{mob}{suf}.json'] = json.dumps(
                 {"model": {"type": "minecraft:model", "model": f"xurosmp:item/spawner/{mob}{suf}"}}, indent=2).encode()
-        buf = io.BytesIO(); faces[mob].image().save(buf, 'PNG')
+        buf = io.BytesIO(); faces[mob].save(buf, 'PNG')
         files[f'assets/xurosmp/textures/item/spawner_head/{mob}.png'] = buf.getvalue()
     return files
 
