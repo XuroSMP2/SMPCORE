@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Ueberarbeitet die Tool-Optik in XuroSMP-Pack.zip und XuroSMP-Weihnachten.zip:
-  * SUPER TOOLS (Hammer, Mega-Hammer, Excavator, Holzfaeller-Axt) = komplett GOLD (Vanilla-Gold-Texturen)
+  * SUPER TOOLS (Hammer, Mega-Hammer, Excavator, Holzfaeller-Axt) = komplett GOLD (eigene funkelnde Gold-Texturen, siehe make_goldtools.py)
   * CRYSTAL TOOLS/RUESTUNG = LILANES NETHERITE (Vanilla-Netherite-Texturen, lila eingefaerbt; Ruestung am Koerper ebenfalls)
     Der Silence-Trim in Amethyst wird vom Plugin (tools.yml: trim-pattern / trim-material) auf die Ruestung gesetzt.
 Aufruf:  python3 make_tools.py   ->  schreibt beide ZIPs neu + SHA1.txt / SHA1-Weihnachten.txt
@@ -34,8 +34,7 @@ def patch(path, sha_name):
     files = {n: src.read(n) for n in src.namelist() if n not in OLD_TEXTURES}
     src.close()
     # Modelle
-    for cmd, (base, name, vanilla) in GOLD.items():
-        files[f'assets/xurosmp/models/item/{name}.json'] = model('handheld', f'minecraft:item/{vanilla}')
+    # Gold-Modelle + Texturen (animiert, funkelnd) kommen aus make_goldtools.py
     for cmd, (base, name, parent) in CRYSTAL.items():
         files[f'assets/xurosmp/models/item/{name}.json'] = model(parent, f'minecraft:item/{base}')
     # Item-Definitionen (Eintraege pro Basis-Item neu aufbauen, alles andere bleibt)
