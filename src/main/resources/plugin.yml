@@ -221,6 +221,13 @@ commands:
   spawner:
     description: Smart-Spawner geben (Admin)
     permission: smpcore.admin
+  meta:
+    description: Aktuelle Meta (beste Geld-Methoden) ansehen
+  changelog:
+    description: Letzte Server-Updates ansehen
+    aliases: [updates]
+  report:
+    description: Spieler melden
   autosell:
     description: Autosell-Kiste geben (Admin)
     permission: smpcore.admin
@@ -354,6 +361,9 @@ permissions:
     default: op
   smpcore.cmd.smptools:
     description: /smptools
+    default: op
+  smpcore.report.view:
+    description: Reports sehen und schliessen
     default: op
   smpcore.battlepass.premium:
     description: Premium-Battle-Pass ohne Kauf

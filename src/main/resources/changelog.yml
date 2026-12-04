@@ -1,0 +1,19 @@
+# /changelog - neueste Version zuerst. Nach Aenderungen /smpcore reload.
+entries:
+  - version: "1.4"
+    date: "04.12.2026"
+    title: "Sell-Axt, Autosell-Kiste, neue Befehle"
+    sections:
+      - name: "Neu"
+        items:
+          - "Sell-Axt: Rechtsklick auf eine Kiste verkauft den Inhalt"
+          - "Autosell-Kiste: verkauft alles automatisch, auch per Trichter"
+          - "/meta zeigt die aktuelle Meta"
+          - "/changelog und /report"
+          - "/gems: Gems mit Ingame-Geld kaufen (1 Mio = 1 Gem)"
+      - name: "Verbessert"
+        items:
+          - "Neue Gold-Tools im neuen Design"
+          - "Spawner mit Mob-Kopf auf allen Seiten"
+          - "Weihnachts-Crate mit besseren Belohnungen"
+          - "Goldenes Geschenk: neues Menue mit /geschenk"

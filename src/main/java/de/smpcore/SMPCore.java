@@ -140,7 +140,7 @@ public final class SMPCore extends JavaPlugin {
     public void onEnable() {
         instance = this;
         saveDefaultConfig();
-        for (String f : new String[]{"shop.yml", "crates.yml", "crystalshop.yml", "ranks.yml", "spawners.yml", "tools.yml", "gemshop.yml", "kits.yml", "battlepass.yml", "upgrades.yml", "advent.yml"}) {
+        for (String f : new String[]{"shop.yml", "crates.yml", "crystalshop.yml", "ranks.yml", "spawners.yml", "tools.yml", "gemshop.yml", "kits.yml", "battlepass.yml", "upgrades.yml", "advent.yml", "meta.yml", "changelog.yml"}) {
             if (!new File(getDataFolder(), f).exists()) saveResource(f, false);
         }
         Msg.configure(getConfig());
@@ -280,6 +280,10 @@ public final class SMPCore extends JavaPlugin {
         SpawnerCommand spc = new SpawnerCommand(this);
         reg("spawner", spc);
         reg("tool", spc);
+        de.smpcore.commands.InfoCommands ic = new de.smpcore.commands.InfoCommands(this);
+        reg("meta", ic);
+        reg("changelog", ic);
+        reg("report", new de.smpcore.commands.ReportCommand(this));
         reg("autosell", new de.smpcore.commands.AutosellCommand(this));
         TeleportCommands tc = new TeleportCommands(this);
         for (String n : new String[]{"spawn", "setspawn", "sethome", "home", "delhome", "homes", "tpa", "tpaccept", "tpdeny", "tpahere", "rtp"}) reg(n, tc);

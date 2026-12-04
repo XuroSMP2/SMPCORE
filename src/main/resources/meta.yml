@@ -1,0 +1,34 @@
+# /meta - aktuelle Meta. Einfach hier bearbeiten, danach /smpcore reload (oder Server-Neustart).
+# icon = Material, rating = frei (z.B. Sterne), lore = Beschreibung (MiniMessage). Max. 14 Eintraege.
+menu-title: "<gold><bold>Aktuelle Meta"
+title: "<gold><bold>Aktuelle Meta"
+updated: "04.12.2026"
+entries:
+  - icon: CACTUS
+    name: "<green><bold>Kaktus-Farm"
+    rating: "<yellow>★★★★★"
+    lore: ["<gray>Automatische Kaktusfarm + Trichter in", "<gray>eine <green>Autosell-Kiste<gray>: Geld ohne Aufwand."]
+  - icon: CHEST
+    name: "<green><bold>Autosell-Kiste"
+    rating: "<yellow>★★★★★"
+    lore: ["<gray>Farm direkt in die Kiste leiten,", "<gray>alles wird sofort verkauft.", "<dark_gray>Kaufbar mit Stars oder in /upgrades"]
+  - icon: SPAWNER
+    name: "<gold><bold>Smart-Spawner"
+    rating: "<yellow>★★★★☆"
+    lore: ["<gray>Spawner stapeln und mit der", "<gray>Sell-Axt den Loot verkaufen."]
+  - icon: NETHERITE_AXE
+    name: "<green><bold>Sell-Axt"
+    rating: "<yellow>★★★★☆"
+    lore: ["<gray>Rechtsklick auf Kiste = Inhalt verkauft.", "<dark_gray>250 Nutzungen · Stars-Shop"]
+  - icon: NETHERITE_PICKAXE
+    name: "<red><bold>Hammer & Excavator"
+    rating: "<yellow>★★★☆☆"
+    lore: ["<gray>3x3 abbauen spart Zeit beim Minen", "<gray>und Graben."]
+  - icon: AMETHYST_SHARD
+    name: "<light_purple><bold>AFK-Zone"
+    rating: "<yellow>★★★☆☆"
+    lore: ["<gray>Stars verdienen, waehrend du AFK bist.", "<gray>Stars kaufen Tools, Spawner und mehr."]
+  - icon: AMETHYST_CLUSTER
+    name: "<light_purple><bold>Gems kaufen"
+    rating: "<yellow>★★☆☆☆"
+    lore: ["<gray>1 Million Coins = 1 Gem.", "<gray>Mit <white>/gems <gray>direkt umtauschen."]

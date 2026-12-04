@@ -98,6 +98,17 @@ public final class EconomyCommands implements TabExecutor {
     }
 
     private void gems(CommandSender s, String[] a) {
+        if (a.length == 0 && s instanceof Player pl) { new de.smpcore.gui.GemsMenu(pl).open(); return; }
+        if (a.length > 0 && a[0].equalsIgnoreCase("shop") && s instanceof Player pl) { new de.smpcore.gui.CrystalShopMenu(pl, true).open(); return; }
+        if (a.length > 0 && a[0].equalsIgnoreCase("buy")) {
+            if (!(s instanceof Player pl)) { Msg.error(s, "Nur für Spieler."); return; }
+            if (a.length < 2) { Msg.error(s, "Nutzung: /gems buy <Anzahl|max>  (1 Gem = " + EconomyManager.fmt(de.smpcore.gui.GemsMenu.price()) + ")"); return; }
+            long n;
+            if (a[1].equalsIgnoreCase("max")) n = de.smpcore.gui.GemsMenu.maxAffordable(pl);
+            else { try { n = (long) Num.parse(a[1]); } catch (NumberFormatException ex) { Msg.error(s, "Ungültige Anzahl."); return; } }
+            de.smpcore.gui.GemsMenu.buy(pl, n);
+            return;
+        }
         if (a.length > 0 && List.of("give", "take", "set").contains(a[0].toLowerCase(Locale.ROOT))) {
             if (!s.hasPermission("smpcore.admin")) { Msg.error(s, "Keine Rechte."); return; }
             if (a.length < 3) { Msg.error(s, "Nutzung: /gems <give|take|set> <Spieler> <Menge>"); return; }
@@ -205,9 +216,11 @@ public final class EconomyCommands implements TabExecutor {
         if (n.equals("gems")) {
             if (a.length == 1) {
                 List<String> all = new java.util.ArrayList<>(s.hasPermission("smpcore.admin") ? List.of("give", "take", "set") : List.<String>of());
+                all.addAll(List.of("buy", "shop"));
                 all.addAll(Players.names(""));
                 return Players.complete(a[0], all);
             }
+            if (a.length == 2 && a[0].equalsIgnoreCase("buy")) return Players.complete(a[1], List.of("1", "5", "10", "25", "max"));
             if (a.length == 2) return Players.names(a[1]);
         }
         if (n.equals("crystals")) {

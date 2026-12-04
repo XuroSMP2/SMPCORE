@@ -11,6 +11,9 @@ prefixes:
   advent: "ADVNT"
   xmas: "XMAS"
   gift: "GIFT"
+  meta: "META"
+  changelog: "NEWS"
+  report: "REPORT"
   balance: "MONEY"
   pay: "PAY"
   eco: "ECO"
@@ -491,3 +494,16 @@ spawner:
 
 autosell:
   interval-seconds: 5    # wie oft Autosell-Kisten (z.B. per Trichter befuellt) verkaufen
+
+# ---------------------------------------------------------------- Gems kaufen (/gems)
+gems:
+  buy-enabled: true
+  price-money: 1000000     # 1 Gem kostet so viel Ingame-Geld (1m = 1 Gem)
+  max-per-purchase: 1000
+  packs: [1, 5, 10, 25, 50, 100]
+
+report:
+  cooldown-seconds: 60
+
+changelog:
+  website: "https://xurosmp.netlify.app/changelog"
