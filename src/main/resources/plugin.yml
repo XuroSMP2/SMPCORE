@@ -221,6 +221,9 @@ commands:
   spawner:
     description: Smart-Spawner geben (Admin)
     permission: smpcore.admin
+  autosell:
+    description: Autosell-Kiste geben (Admin)
+    permission: smpcore.admin
   tool:
     description: Spezial-Tools geben (Admin)
     permission: smpcore.admin

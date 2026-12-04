@@ -78,6 +78,7 @@ public final class SMPCore extends JavaPlugin {
     private de.smpcore.xmas.XmasManager xmas;
     private de.smpcore.bossbar.BossbarManager bossbar;
     private SpawnerManager spawners;
+    private de.smpcore.autosell.AutosellManager autosell;
     private ToolManager tools;
     private de.smpcore.web.WebApiManager webApi;
     private de.smpcore.market.MarketManager market;
@@ -94,6 +95,7 @@ public final class SMPCore extends JavaPlugin {
     public DataManager data() { return data; }
     public EconomyManager economy() { return economy; }
     public ShopManager shop() { return shop; }
+    public de.smpcore.autosell.AutosellManager autosell() { return autosell; }
     public CrystalShopManager crystalShop() { return crystalShop; }
     public CrystalShopManager gemShop() { return gemShop; }
     public ClanManager clans() { return clans; }
@@ -207,6 +209,10 @@ public final class SMPCore extends JavaPlugin {
         spawners.loadData();
         getServer().getPluginManager().registerEvents(spawners.displays(), this);
         spawners.displays().start();
+        autosell = new de.smpcore.autosell.AutosellManager(this);
+        autosell.load();
+        getServer().getPluginManager().registerEvents(autosell, this);
+        autosell.start();
         tools = new ToolManager(this);
         tools.load();
         tools.start();
@@ -274,6 +280,7 @@ public final class SMPCore extends JavaPlugin {
         SpawnerCommand spc = new SpawnerCommand(this);
         reg("spawner", spc);
         reg("tool", spc);
+        reg("autosell", new de.smpcore.commands.AutosellCommand(this));
         TeleportCommands tc = new TeleportCommands(this);
         for (String n : new String[]{"spawn", "setspawn", "sethome", "home", "delhome", "homes", "tpa", "tpaccept", "tpdeny", "tpahere", "rtp"}) reg(n, tc);
         MiscCommands mc = new MiscCommands(this);
@@ -342,6 +349,7 @@ public final class SMPCore extends JavaPlugin {
         if (holograms != null) holograms.stop();
         if (bossbar != null) bossbar.stop();
         if (spawners != null) spawners.displays().stop();
+        if (autosell != null) autosell.stop();
         if (scoreboards != null) scoreboards.shutdown();
         if (ranks != null) for (Player p : getServer().getOnlinePlayers()) ranks.remove(p);
         if (data != null) saveAll(false);
@@ -372,6 +380,7 @@ public final class SMPCore extends JavaPlugin {
         auctions.save(async);
         bounties.save(async);
         spawners.save(async);
+        autosell.save(async);
         clans.save(async);
         orders.save(async);
         battlePass.save(async);
@@ -396,6 +405,7 @@ public final class SMPCore extends JavaPlugin {
         ranks.load();
         spawners.loadConfig();
         spawners.displays().rebuild();
+        autosell.start();
         tools.load();
         upgrades.load();
         new de.smpcore.recipe.EndCrystalRecipe(this).load();

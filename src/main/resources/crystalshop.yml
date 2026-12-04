@@ -27,3 +27,4 @@ items:
   - {slot: 33, icon: SPAWNER, name: "<gradient:#FFC24D:#FF7A9C><bold>HUHN SPAWNER</bold></gradient>", cost: 150, type: COMMAND, value: "spawner give %player% CHICKEN 1", amount: 1, lore: ["<gray>Smart-Spawner: lagert Loot & XP"]}
 # --- Reihe 5: Sell-Axt (Definition in tools.yml; Slot 40 bleibt fuer "Zurueck" frei) ---
   - {slot: 38, icon: NETHERITE_AXE, name: "<green><bold>Sell-Axt", cost: 1200, type: COMMAND, value: "smptools give %player% sellaxe perm 1", amount: 1, lore: ["<gray>Rechtsklick auf eine Kiste verkauft den Inhalt", "<gray>250 Nutzungen"]}
+  - {slot: 39, icon: CHEST, name: "<green><bold>Autosell-Kiste", cost: 800, type: COMMAND, value: "autosell give %player% 1", amount: 1, lore: ["<gray>Items hineinlegen = automatisch verkauft", "<gray>Funktioniert auch mit Trichtern"]}

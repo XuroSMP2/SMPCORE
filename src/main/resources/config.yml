@@ -488,3 +488,6 @@ xmas:
 spawner:
   custom-model: true     # Spawner-Item mit Kopf-Modell (item_model)
   head-display: true     # platzierte Spawner zeigen die Koepfe (Item-Display)
+
+autosell:
+  interval-seconds: 5    # wie oft Autosell-Kisten (z.B. per Trichter befuellt) verkaufen
