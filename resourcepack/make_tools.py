@@ -15,7 +15,8 @@ TINT = TINT - (1 << 32)                # signed ARGB, wie in Vanilla (z.B. Leder
 
 # CustomModelData -> (Basis-Item, Modellname)
 GOLD = {9: ('netherite_pickaxe', 'hammer', 'golden_pickaxe'), 11: ('netherite_pickaxe', 'mega_hammer', 'golden_pickaxe'),
-        10: ('netherite_shovel', 'excavator', 'golden_shovel'), 8: ('netherite_axe', 'lumberaxe', 'golden_axe')}
+        10: ('netherite_shovel', 'excavator', 'golden_shovel'), 8: ('netherite_axe', 'lumberaxe', 'golden_axe'),
+        14: ('netherite_axe', 'sell_axe', 'golden_axe')}      # Sell-Axt (gruen-gold)
 CRYSTAL = {1: ('netherite_pickaxe', 'crystal_pickaxe', 'handheld'), 2: ('netherite_axe', 'crystal_axe', 'handheld'), 3: ('netherite_sword', 'crystal_sword', 'handheld'),
            4: ('netherite_helmet', 'crystal_helmet', 'generated'), 5: ('netherite_chestplate', 'crystal_chestplate', 'generated'),
            6: ('netherite_leggings', 'crystal_leggings', 'generated'), 7: ('netherite_boots', 'crystal_boots', 'generated')}

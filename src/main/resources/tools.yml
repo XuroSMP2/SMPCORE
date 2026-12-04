@@ -38,6 +38,17 @@ tools:
     require-leaves: true   # nur echte Bäume fällen (ohne Blätter = normaler Abbau, schützt Holzbauten)
     size: 1
     enchants: {EFFICIENCY: 5, UNBREAKING: 3, MENDING: 1}
+  # --- Sell-Axt (Stars Shop): Rechtsklick auf Kiste/Fass/Shulker verkauft den Inhalt zu den /sell-Preisen ---
+  # uses = wie oft man sie benutzen kann (0 = unbegrenzt). Ruestung, Werkzeug und Verzaubertes bleiben in der Kiste.
+  sellaxe:
+    material: NETHERITE_AXE
+    name: "<green><bold>Sell-Axt"
+    lore: ["<gray>Verkauft Kisten auf Rechtsklick"]
+    mode: sell
+    uses: 250
+    size: 1
+    model: 14              # Resource-Pack: gruen-goldene Axt
+    enchants: {UNBREAKING: 3}
   # --- Crystal-Ausrüstung (Stars Shop, size 1 = normales Item mit Namen und Verzauberungen) ---
   crystal_helmet:
     material: NETHERITE_HELMET

@@ -180,13 +180,14 @@ public final class StaffCommands implements TabExecutor {
         var tool = plugin.tools().get(a[2]);
         if (tool == null) { Msg.error(s, "Unbekanntes Tool. Verfügbar: " + String.join(", ", plugin.tools().all().stream().map(x -> x.id()).toList())); return; }
         long ms = plugin.tools().defaultDurationMs();
-        if (a.length > 3) {
+        boolean amountOnly = a.length == 4 && a[3].matches("[1-9]\\d*");   // alte Schreibweise: /smptools give <Spieler> <Tool> <Anzahl>
+        if (a.length > 3 && !amountOnly) {
             ms = de.smpcore.tools.ToolManager.parseDuration(a[3]);
             if (ms < 0) { Msg.error(s, "Ungültige Zeit. Beispiele: 3d, 12h, 1d12h, 30m oder perm. " + usage); return; }
         }
         int amount = 1;
-        if (a.length > 4) {
-            try { amount = Math.max(1, Math.min(64, Integer.parseInt(a[4]))); } catch (NumberFormatException ex) { Msg.error(s, "Ungültige Anzahl."); return; }
+        if (a.length > 4 || amountOnly) {
+            try { amount = Math.max(1, Math.min(64, Integer.parseInt(a[amountOnly ? 3 : 4]))); } catch (NumberFormatException ex) { Msg.error(s, "Ungültige Anzahl."); return; }
         }
         long exp = ms > 0 ? System.currentTimeMillis() + ms : 0L;
         for (int i = 0; i < amount; i++) {

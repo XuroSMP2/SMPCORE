@@ -20,7 +20,8 @@ import java.util.*;
 /** Spezial-Tools (Hammer, Excavator ...), die NxN Blöcke auf einmal abbauen. */
 public final class ToolManager {
     public record Tool(String id, Material material, String name, List<String> lore, int size, Map<String, Integer> enchants, int model,
-                       String mode, int maxBlocks, boolean leaves, boolean requireLeaves, String equipment, String trimPattern, String trimMaterial) {
+                       String mode, int maxBlocks, boolean leaves, boolean requireLeaves, String equipment, String trimPattern, String trimMaterial, int uses) {
+        public boolean sell() { return "sell".equals(mode); }
         public boolean tree() { return "tree".equals(mode); }
         public boolean infinite() { return "infinite".equals(mode); }
     }
@@ -29,11 +30,13 @@ public final class ToolManager {
     private final Map<String, Tool> tools = new LinkedHashMap<>();
     private final NamespacedKey key;
     private final NamespacedKey expKey;
+    private final NamespacedKey usesKey;
 
     public ToolManager(SMPCore plugin) {
         this.plugin = plugin;
         this.key = new NamespacedKey(plugin, "tool_id");
         this.expKey = new NamespacedKey(plugin, "tool_expires");
+        this.usesKey = new NamespacedKey(plugin, "tool_uses");
     }
 
     public void load() {
@@ -56,7 +59,7 @@ public final class ToolManager {
                     c.getStringList("lore"), size, ench, c.getInt("model", 0),
                     c.getString("mode", "area").toLowerCase(Locale.ROOT), Math.max(1, Math.min(500, c.getInt("max-blocks", 200))),
                     c.getBoolean("leaves", true), c.getBoolean("require-leaves", true), c.getString("equipment", ""),
-                    c.getString("trim-pattern", ""), c.getString("trim-material", "")));
+                    c.getString("trim-pattern", ""), c.getString("trim-material", ""), Math.max(0, c.getInt("uses", 0))));
         }
     }
 
@@ -70,15 +73,9 @@ public final class ToolManager {
         ItemStack it = new ItemStack(t.material(), Math.max(1, amount));
         ItemMeta meta = it.getItemMeta();
         meta.displayName(Msg.item(t.name()));
-        List<net.kyori.adventure.text.Component> lore = new ArrayList<>();
-        for (String l : t.lore()) lore.add(Msg.item(l));
-        if (t.tree()) lore.add(Msg.item("<dark_gray>Sneaken = nur 1 Block"));
-        else if (t.infinite()) lore.add(Msg.item("<dark_gray>Unendlich - wird nie leer"));
-        else if (t.size() > 1) lore.add(Msg.item("<gray>Abbaufläche: <white>" + t.size() + "x" + t.size()));
-        if (expiresAt > 0) {
-            lore.add(Msg.item("<red>Läuft ab: <white>" + new java.text.SimpleDateFormat("dd.MM.yyyy HH:mm").format(new Date(expiresAt))));
-            meta.getPersistentDataContainer().set(expKey, PersistentDataType.LONG, expiresAt);
-        }
+        if (expiresAt > 0) meta.getPersistentDataContainer().set(expKey, PersistentDataType.LONG, expiresAt);
+        if (t.sell() && t.uses() > 0) meta.getPersistentDataContainer().set(usesKey, PersistentDataType.INTEGER, t.uses());
+        List<net.kyori.adventure.text.Component> lore = loreFor(t, expiresAt, t.uses());
         meta.lore(lore);
         for (Map.Entry<String, Integer> e : t.enchants().entrySet()) {
             Enchantment en = Registry.ENCHANTMENT.get(NamespacedKey.minecraft(e.getKey().toLowerCase(Locale.ROOT)));
@@ -108,6 +105,37 @@ public final class ToolManager {
         meta.getPersistentDataContainer().set(key, PersistentDataType.STRING, t.id());
         it.setItemMeta(meta);
         return it;
+    }
+
+
+    /** Lore eines Tools (Basis-Lore, Hinweise, Rest-Nutzungen beim Sell-Tool, Ablaufdatum). */
+    private List<net.kyori.adventure.text.Component> loreFor(Tool t, long expiresAt, int usesLeft) {
+        List<net.kyori.adventure.text.Component> lore = new ArrayList<>();
+        for (String l : t.lore()) lore.add(Msg.item(l));
+        if (t.sell()) {
+            lore.add(Msg.item("<gray>Rechtsklick auf eine Kiste: verkauft den Inhalt"));
+            lore.add(Msg.item("<dark_gray>Rüstung, Werkzeug und Verzaubertes bleiben drin"));
+            if (t.uses() > 0) lore.add(Msg.item("<gray>Nutzungen übrig: <green>" + usesLeft + "<dark_gray>/" + t.uses()));
+            else lore.add(Msg.item("<dark_gray>Unbegrenzt nutzbar"));
+        } else if (t.tree()) lore.add(Msg.item("<dark_gray>Sneaken = nur 1 Block"));
+        else if (t.infinite()) lore.add(Msg.item("<dark_gray>Unendlich - wird nie leer"));
+        else if (t.size() > 1) lore.add(Msg.item("<gray>Abbaufläche: <white>" + t.size() + "x" + t.size()));
+        if (expiresAt > 0) lore.add(Msg.item("<red>Läuft ab: <white>" + new java.text.SimpleDateFormat("dd.MM.yyyy HH:mm").format(new Date(expiresAt))));
+        return lore;
+    }
+
+    /** Verbleibende Nutzungen eines Sell-Tools (uses des Tools, wenn noch nicht benutzt). */
+    public int usesLeft(ItemStack it, Tool t) {
+        if (it == null || !it.hasItemMeta()) return t.uses();
+        Integer v = it.getItemMeta().getPersistentDataContainer().get(usesKey, PersistentDataType.INTEGER);
+        return v == null ? t.uses() : v;
+    }
+
+    public void setUses(ItemStack it, Tool t, int left) {
+        ItemMeta meta = it.getItemMeta();
+        meta.getPersistentDataContainer().set(usesKey, PersistentDataType.INTEGER, left);
+        meta.lore(loreFor(t, expiresAt(it), left));
+        it.setItemMeta(meta);
     }
 
     public Tool of(ItemStack it) {

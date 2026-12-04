@@ -16,6 +16,12 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.block.Action;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.Inventory;
+import de.smpcore.economy.EconomyManager;
+import de.smpcore.util.Msg;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -32,6 +38,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class ToolListener implements Listener {
     private final SMPCore plugin;
     private final Set<UUID> processing = new HashSet<>();
+    private final java.util.Map<UUID, Long> sellCooldown = new java.util.HashMap<>();
 
     public ToolListener(SMPCore plugin) { this.plugin = plugin; }
 
@@ -65,6 +72,55 @@ public final class ToolListener implements Listener {
             processing.remove(p.getUniqueId());
         }
         if (extra > 0) damage(p, hand, extra);
+    }
+
+
+    /** Sell-Axt (mode: sell): Rechtsklick auf eine Kiste/Fass/Shulker verkauft den Inhalt (ohne Ausrüstung und Verzaubertes). Sneaken = Kiste normal öffnen. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onSellAxe(PlayerInteractEvent e) {
+        if (e.getAction() != Action.RIGHT_CLICK_BLOCK || e.getHand() != EquipmentSlot.HAND || e.getClickedBlock() == null) return;
+        Player p = e.getPlayer();
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        ToolManager.Tool tool = plugin.tools().of(hand);
+        if (tool == null || !tool.sell() || p.isSneaking()) return;
+        org.bukkit.block.BlockState st = e.getClickedBlock().getState();
+        if (!(st instanceof org.bukkit.block.Chest) && !(st instanceof org.bukkit.block.Barrel) && !(st instanceof org.bukkit.block.ShulkerBox)) return;
+        e.setCancelled(true);
+        long now = System.currentTimeMillis();
+        if (now - sellCooldown.getOrDefault(p.getUniqueId(), 0L) < 700) return;
+        sellCooldown.put(p.getUniqueId(), now);
+        Inventory inv = ((org.bukkit.block.Container) st).getInventory();
+        double total = 0;
+        int count = 0;
+        for (int i = 0; i < inv.getSize(); i++) {
+            ItemStack it = inv.getItem(i);
+            if (it == null || it.getType().isAir() || !plugin.shop().canSell(it) || plugin.shop().isGear(it)) continue;
+            total += plugin.shop().priceOf(it) * it.getAmount();
+            count += it.getAmount();
+            inv.setItem(i, null);
+        }
+        total = Math.round(total * 100) / 100.0;
+        String prev = Msg.current();
+        Msg.use("sell");
+        try {
+            if (total <= 0) { Msg.send(p, "<red>In dieser Kiste ist nichts Verkaufbares."); return; }
+            plugin.economy().add(p.getUniqueId(), total);
+            plugin.battlePass().addProgress(p, "SELL", null, (long) total);
+            Msg.send(p, "Sell-Axt: <white>" + count + " Items <gray>für <gold>" + EconomyManager.fmt(total) + " <gray>verkauft");
+            p.playSound(p.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.8f, 1.1f);
+            if (tool.uses() > 0) {
+                int left = plugin.tools().usesLeft(hand, tool) - 1;
+                if (left <= 0) {
+                    p.getInventory().setItemInMainHand(null);
+                    Msg.send(p, "<red>Deine Sell-Axt ist verbraucht.");
+                    p.playSound(p.getLocation(), Sound.ENTITY_ITEM_BREAK, 0.8f, 1f);
+                } else {
+                    ItemStack upd = hand.clone();
+                    plugin.tools().setUses(upd, tool, left);
+                    p.getInventory().setItemInMainHand(upd);
+                }
+            }
+        } finally { Msg.use(prev); }
     }
 
     /** Crystal-Eimer (mode: infinite): wird beim Platzieren von Wasser/Lava nie leer. */

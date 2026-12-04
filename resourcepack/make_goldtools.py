@@ -8,7 +8,7 @@ Aufruf: python3 make_goldtools.py  -> patcht beide ZIPs (nach make_tools.py / ma
 import hashlib, json, os, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TOOLS = {'hammer': 'pickaxe', 'mega_hammer': 'pickaxe', 'excavator': 'shovel', 'lumberaxe': 'axe'}
+TOOLS = {'hammer': 'pickaxe', 'mega_hammer': 'pickaxe', 'excavator': 'shovel', 'lumberaxe': 'axe', 'sell_axe': 'sell_axe'}
 OLD = {f'assets/xurosmp/textures/item/gold_{n}.png.mcmeta' for n in TOOLS}
 
 HAND = {"rotation": [0, -90, 55], "translation": [0, 4, 0.5], "scale": [0.85, 0.85, 0.85]}
