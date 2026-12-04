@@ -3,6 +3,7 @@
 #           HOMES    = zusätzliche Homes
 #           LISTINGS = zusätzliche AH-Angebote
 #           AFK_BLOCK = platzierbarer Block, auf dem man als AFK zählt (Stars), auch ausserhalb der AFK-Zone (Block: config afk.block-material)
+#           AUTOSELL_CHEST = pro Stufe eine Autosell-Kiste (verkauft Inhalt automatisch)
 # currency: MONEY (Bargeld) | STARS | GEMS
 # per-level = Bonus pro Stufe, costs = Preis je Stufe (letzter Wert gilt für alle weiteren Stufen)
 # Admin: /upgrades set <Spieler> <id> <Stufe>
@@ -43,3 +44,12 @@ upgrades:
     per-level: 1
     costs: [50000000]
     lore: ["<gray>Ein Block, auf dem du als AFK zählst –", "<gray>auch außerhalb der AFK-Zone (Stars)."]
+  autosell-chest:
+    name: "<green><bold>Autosell-Kiste"
+    icon: CHEST
+    effect: AUTOSELL_CHEST
+    currency: STARS
+    max-level: 3
+    per-level: 1
+    costs: [800, 1200, 1600]
+    lore: ["<gray>Items hineinlegen = automatisch verkauft.", "<gray>Jede Stufe gibt dir eine weitere Kiste."]
