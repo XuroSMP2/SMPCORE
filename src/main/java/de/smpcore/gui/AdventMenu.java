@@ -47,8 +47,15 @@ public final class AdventMenu extends Menu {
                 ItemMeta m = it.getItemMeta();
                 if (m != null) { m.setEnchantmentGlintOverride(true); it.setItemMeta(m); }
             } else if (ph == AdventManager.Phase.BEFORE || d > today) {
-                it = Items.make(Material.PURPLE_STAINED_GLASS_PANE, d, "<light_purple>Türchen " + d,
-                        List.of("<gray>Öffnet sich am <white>" + d + ". Dezember<gray>.", "<dark_gray>Inhalt: ???"));
+                boolean next = ph == AdventManager.Phase.RUNNING && d == today + 1;
+                boolean eve = d == 24;
+                List<String> lore = new ArrayList<>();
+                lore.add("<gray>Öffnet sich am <white>" + d + ". Dezember<gray>.");
+                if (next) lore.add("<yellow>Morgen ist es soweit!");
+                if (eve) { lore.add("<gold>Heiligabend: das große Geschenk!"); lore.add("<dark_gray>Dazu gibt es um 18 Uhr die Bescherung."); }
+                lore.add("<dark_gray>Inhalt: ???");
+                it = Items.make(eve ? Material.ENDER_CHEST : Material.PURPLE_STAINED_GLASS_PANE, d, (eve ? "<gold><bold>Türchen " : "<light_purple>Türchen ") + d, lore);
+                if (eve || next) { ItemMeta m = it.getItemMeta(); if (m != null) { m.setEnchantmentGlintOverride(true); it.setItemMeta(m); } }
             } else {
                 it = Items.make(Material.GRAY_STAINED_GLASS_PANE, d, "<dark_gray>Türchen " + d,
                         List.of("<red>✘ Verpasst", "<dark_gray>Türchen gehen nur am jeweiligen Tag auf."));
@@ -66,6 +73,10 @@ public final class AdventMenu extends Menu {
             case RUNNING -> {
                 info.add("<gray>Heute: <white>Türchen " + today);
                 info.add("<gray>Geöffnet: <green>" + got.size() + "<gray>/24");
+                java.time.ZonedDateTime now = java.time.ZonedDateTime.now(a.zone());
+                java.time.Duration left = java.time.Duration.between(now, now.toLocalDate().plusDays(1).atStartOfDay(a.zone()));
+                info.add("<gray>Nächstes Türchen in: <white>" + left.toHours() + "h " + left.toMinutesPart() + "m");
+                if (!got.contains(today)) info.add("<yellow>Dein Türchen von heute ist noch zu!");
             }
             default -> info.add("<gray>Für dieses Jahr beendet. Frohes Fest!");
         }
@@ -77,6 +88,8 @@ public final class AdventMenu extends Menu {
         List<String> bonus = new ArrayList<>();
         bonus.add("<gray>Öffne <white>alle 24 Türchen<gray> – jedes an seinem Tag –");
         bonus.add("<gray>und erhalte am 24. Dezember:");
+        boolean alive = ph != AdventManager.Phase.RUNNING || java.util.stream.IntStream.range(1, today).allMatch(got::contains);
+        if (ph == AdventManager.Phase.RUNNING) bonus.add(alive ? "<green>✔ Du bist noch im Rennen!" : "<red>✘ Du hast ein Türchen verpasst.");
         for (AdventManager.Reward r : a.perfectRewards()) bonus.add("<dark_gray>• " + r.label());
         set(49, Items.make(Material.GOLDEN_APPLE, 1, "<gold><bold>Treue-Bonus", bonus));
         set(45, Items.make(Material.BARRIER, "<red>Schließen"), e -> closeLater());
