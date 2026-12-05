@@ -105,6 +105,36 @@ crates:
       - {type: COMMAND, command: "tool give %player% lumberaxe 1", icon: NETHERITE_AXE, name: "<gold>Lumberaxe", chance: 6}
       - {type: CRYSTALS, amount: 25, chance: 12}
       - {type: COMMAND, command: "spawner give %player% WITHER_SKELETON 1", icon: SPAWNER, name: "<dark_gray>Wither-Skeleton Spawner", chance: 1}
+  weihnachten:
+    name: "<gradient:#ff2a2a:#2bd35b><bold>❄ Weihnachts-Crate ❄</bold></gradient>"
+    key-name: "<gradient:#ff2a2a:#2bd35b>Weihnachts-Key"
+    icon: CHEST
+    mode: RANDOM
+    rewards:
+      - {type: MONEY, amount: 25000, chance: 22}
+      - {type: MONEY, amount: 100000, chance: 10}
+      - {type: MONEY, amount: 500000, chance: 3}
+      - {type: MONEY, amount: 2000000, chance: 0.6}
+      - {type: CRYSTALS, amount: 10, chance: 14}
+      - {type: CRYSTALS, amount: 40, chance: 5}
+      - {type: CRYSTALS, amount: 150, chance: 1}
+      - {type: ITEM, material: COOKIE, amount: 64, name: "<gold>Weihnachtsplätzchen", chance: 8}
+      - {type: ITEM, material: GOLDEN_APPLE, amount: 16, chance: 7}
+      - {type: ITEM, material: DIAMOND_BLOCK, amount: 4, chance: 6}
+      - {type: ITEM, material: EMERALD_BLOCK, amount: 4, chance: 5}
+      - {type: ITEM, material: TOTEM_OF_UNDYING, amount: 2, chance: 4}
+      - {type: ITEM, material: NETHERITE_INGOT, amount: 4, chance: 4}
+      - {type: ITEM, material: ENCHANTED_GOLDEN_APPLE, amount: 4, chance: 3}
+      - {type: ITEM, material: NETHERITE_BLOCK, amount: 1, chance: 1.5}
+      - {type: COMMAND, command: "tool give %player% hammer 1", icon: NETHERITE_PICKAXE, name: "<red>Hammer (3x3)", chance: 3}
+      - {type: COMMAND, command: "tool give %player% excavator 1", icon: NETHERITE_SHOVEL, name: "<yellow>Excavator (3x3)", chance: 3}
+      - {type: COMMAND, command: "tool give %player% sellaxe 1", icon: NETHERITE_AXE, name: "<green>Sell-Axt", chance: 2.5}
+      - {type: COMMAND, command: "spawner give %player% BLAZE 1", icon: SPAWNER, name: "<gold>Blaze Spawner", chance: 2}
+      - {type: COMMAND, command: "spawner give %player% IRON_GOLEM 1", icon: SPAWNER, name: "<white>Iron Golem Spawner", chance: 1.5}
+      - {type: COMMAND, command: "autosell give %player% 1", icon: CHEST, name: "<green>Autosell-Kiste", chance: 1.5}
+      - {type: COMMAND, command: "tool give %player% megahammer 1", icon: NETHERITE_PICKAXE, name: "<dark_red>Mega-Hammer (5x5)", chance: 1}
+      - {type: COMMAND, command: "tool give %player% crystal_pickaxe 1", icon: DIAMOND_PICKAXE, name: "<aqua>Crystal-Spitzhacke", chance: 0.6}
+      - {type: COMMAND, command: "tool give %player% crystal_sword 1", icon: DIAMOND_SWORD, name: "<aqua>Crystal-Schwert", chance: 0.6}
   choose:
     name: "<yellow><bold>Wahl-Crate"
     key-name: "<yellow>Wahl-Key"
