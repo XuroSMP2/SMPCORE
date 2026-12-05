@@ -126,15 +126,15 @@ crates:
       - {type: ITEM, material: NETHERITE_INGOT, amount: 4, chance: 4}
       - {type: ITEM, material: ENCHANTED_GOLDEN_APPLE, amount: 4, chance: 3}
       - {type: ITEM, material: NETHERITE_BLOCK, amount: 1, chance: 1.5}
-      - {type: COMMAND, command: "tool give %player% hammer 1", icon: NETHERITE_PICKAXE, name: "<red>Hammer (3x3)", chance: 3}
-      - {type: COMMAND, command: "tool give %player% excavator 1", icon: NETHERITE_SHOVEL, name: "<yellow>Excavator (3x3)", chance: 3}
-      - {type: COMMAND, command: "tool give %player% sellaxe 1", icon: NETHERITE_AXE, name: "<green>Sell-Axt", chance: 2.5}
+      - {type: COMMAND, command: "smptools give %player% hammer", icon: NETHERITE_PICKAXE, name: "<red>Hammer (3x3)", chance: 3}
+      - {type: COMMAND, command: "smptools give %player% excavator", icon: NETHERITE_SHOVEL, name: "<yellow>Excavator (3x3)", chance: 3}
+      - {type: COMMAND, command: "smptools give %player% sellaxe", icon: NETHERITE_AXE, name: "<green>Sell-Axt", chance: 2.5}
       - {type: COMMAND, command: "spawner give %player% BLAZE 1", icon: SPAWNER, name: "<gold>Blaze Spawner", chance: 2}
       - {type: COMMAND, command: "spawner give %player% IRON_GOLEM 1", icon: SPAWNER, name: "<white>Iron Golem Spawner", chance: 1.5}
       - {type: COMMAND, command: "autosell give %player% 1", icon: CHEST, name: "<green>Autosell-Kiste", chance: 1.5}
-      - {type: COMMAND, command: "tool give %player% megahammer 1", icon: NETHERITE_PICKAXE, name: "<dark_red>Mega-Hammer (5x5)", chance: 1}
-      - {type: COMMAND, command: "tool give %player% crystal_pickaxe 1", icon: DIAMOND_PICKAXE, name: "<aqua>Crystal-Spitzhacke", chance: 0.6}
-      - {type: COMMAND, command: "tool give %player% crystal_sword 1", icon: DIAMOND_SWORD, name: "<aqua>Crystal-Schwert", chance: 0.6}
+      - {type: COMMAND, command: "smptools give %player% megahammer", icon: NETHERITE_PICKAXE, name: "<dark_red>Mega-Hammer (5x5)", chance: 1}
+      - {type: COMMAND, command: "smptools give %player% crystal_pickaxe", icon: DIAMOND_PICKAXE, name: "<aqua>Crystal-Spitzhacke", chance: 0.6}
+      - {type: COMMAND, command: "smptools give %player% crystal_sword", icon: DIAMOND_SWORD, name: "<aqua>Crystal-Schwert", chance: 0.6}
   choose:
     name: "<yellow><bold>Wahl-Crate"
     key-name: "<yellow>Wahl-Key"
