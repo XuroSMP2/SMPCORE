@@ -54,7 +54,7 @@ crates:
       - {type: ITEM, material: GOLDEN_APPLE, amount: 16, chance: 12}
       - {type: ITEM, material: NETHERITE_INGOT, amount: 2, chance: 8}
       - {type: ITEM, material: TOTEM_OF_UNDYING, amount: 2, chance: 4}
-      - {type: COMMAND, command: "tool give %player% hammer 1", icon: NETHERITE_PICKAXE, name: "<red>Hammer (3x3)", chance: 2}
+      - {type: COMMAND, command: "smptools give %player% hammer", icon: NETHERITE_PICKAXE, name: "<red>Hammer (3x3)", chance: 2}
       - {type: COMMAND, command: "spawner give %player% SKELETON 1", icon: SPAWNER, name: "<white>Skeleton Spawner", chance: 2}
   legendary:
     name: "<gold><bold>Legendary Crate"
@@ -70,7 +70,7 @@ crates:
       - {type: ITEM, material: ENCHANTED_GOLDEN_APPLE, amount: 4, chance: 12}
       - {type: ITEM, material: TOTEM_OF_UNDYING, amount: 3, chance: 8}
       - {type: COMMAND, command: "spawner give %player% BLAZE 1", icon: SPAWNER, name: "<gold>Blaze Spawner", chance: 2}
-      - {type: COMMAND, command: "tool give %player% excavator 1", icon: NETHERITE_SHOVEL, name: "<yellow>Excavator (3x3)", chance: 3}
+      - {type: COMMAND, command: "smptools give %player% excavator", icon: NETHERITE_SHOVEL, name: "<yellow>Excavator (3x3)", chance: 3}
       - {type: COMMAND, command: "give %player% nether_star 1", icon: NETHER_STAR, name: "<light_purple>Nether Star", chance: 1}
   mythic:
     name: "<red><bold>Mythic Crate"
@@ -84,9 +84,9 @@ crates:
       - {type: CRYSTALS, amount: 120, chance: 16}
       - {type: ITEM, material: NETHERITE_BLOCK, amount: 2, chance: 12}
       - {type: ITEM, material: ENCHANTED_GOLDEN_APPLE, amount: 16, chance: 12}
-      - {type: COMMAND, command: "tool give %player% megahammer 1", icon: NETHERITE_PICKAXE, name: "<dark_red>Mega-Hammer (5x5)", chance: 4}
-      - {type: COMMAND, command: "tool give %player% crystal_pickaxe 1", icon: DIAMOND_PICKAXE, name: "<aqua>Crystal-Spitzhacke", chance: 3}
-      - {type: COMMAND, command: "tool give %player% crystal_sword 1", icon: DIAMOND_SWORD, name: "<aqua>Crystal-Schwert", chance: 3}
+      - {type: COMMAND, command: "smptools give %player% megahammer", icon: NETHERITE_PICKAXE, name: "<dark_red>Mega-Hammer (5x5)", chance: 4}
+      - {type: COMMAND, command: "smptools give %player% crystal_pickaxe", icon: DIAMOND_PICKAXE, name: "<aqua>Crystal-Spitzhacke", chance: 3}
+      - {type: COMMAND, command: "smptools give %player% crystal_sword", icon: DIAMOND_SWORD, name: "<aqua>Crystal-Schwert", chance: 3}
       - {type: COMMAND, command: "spawner give %player% IRON_GOLEM 1", icon: SPAWNER, name: "<white>Iron Golem Spawner", chance: 3}
   special:
     name: "<light_purple><bold>Special Crate"
@@ -100,9 +100,9 @@ crates:
       - {type: COMMAND, command: "spawner give %player% CREEPER 1", icon: SPAWNER, name: "<green>Creeper Spawner", chance: 10}
       - {type: COMMAND, command: "spawner give %player% BLAZE 1", icon: SPAWNER, name: "<gold>Blaze Spawner", chance: 6}
       - {type: COMMAND, command: "spawner give %player% ENDERMAN 1", icon: SPAWNER, name: "<dark_purple>Enderman Spawner", chance: 4}
-      - {type: COMMAND, command: "tool give %player% hammer 1", icon: NETHERITE_PICKAXE, name: "<red>Hammer (3x3)", chance: 8}
-      - {type: COMMAND, command: "tool give %player% excavator 1", icon: NETHERITE_SHOVEL, name: "<yellow>Excavator (3x3)", chance: 8}
-      - {type: COMMAND, command: "tool give %player% lumberaxe 1", icon: NETHERITE_AXE, name: "<gold>Lumberaxe", chance: 6}
+      - {type: COMMAND, command: "smptools give %player% hammer", icon: NETHERITE_PICKAXE, name: "<red>Hammer (3x3)", chance: 8}
+      - {type: COMMAND, command: "smptools give %player% excavator", icon: NETHERITE_SHOVEL, name: "<yellow>Excavator (3x3)", chance: 8}
+      - {type: COMMAND, command: "smptools give %player% lumberaxe", icon: NETHERITE_AXE, name: "<gold>Lumberaxe", chance: 6}
       - {type: CRYSTALS, amount: 25, chance: 12}
       - {type: COMMAND, command: "spawner give %player% WITHER_SKELETON 1", icon: SPAWNER, name: "<dark_gray>Wither-Skeleton Spawner", chance: 1}
   weihnachten:
@@ -147,4 +147,4 @@ crates:
       - {type: ITEM, material: TOTEM_OF_UNDYING, amount: 3, chance: 1}
       - {type: ITEM, material: NETHERITE_INGOT, amount: 4, chance: 1}
       - {type: COMMAND, command: "spawner give %player% IRON_GOLEM 1", icon: SPAWNER, name: "<white>Iron Golem Spawner", chance: 1}
-      - {type: COMMAND, command: "tool give %player% hammer 1", icon: NETHERITE_PICKAXE, name: "<red>Hammer (3x3)", chance: 1}
+      - {type: COMMAND, command: "smptools give %player% hammer", icon: NETHERITE_PICKAXE, name: "<red>Hammer (3x3)", chance: 1}
