@@ -137,7 +137,7 @@ def models(mob):
 
 
 def atlas_sources():
-    res = []
+    res = ['minecraft:block/spawner']   # Kaefig-Textur auch im Items-Atlas, sonst zeigt das Item "Missing Texture" (lila/schwarz)
     for mob in MOBS:
         for p in SPECS[mob][0]:
             if p[0] not in res: res.append(p[0])
