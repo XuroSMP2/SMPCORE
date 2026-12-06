@@ -64,11 +64,11 @@ public final class ShopManager {
 
     /** Verkaufspreis pro Stück: fester Preis aus shop.yml, sonst automatisch (jedes Item ist verkaufbar). */
     public double sellPrice(Material m) {
-        Double explicit = sellPrices.get(m);
-        if (explicit != null) return explicit;
-        var ov = plugin.getConfig().getConfigurationSection("sell.overrides");     // feste Preise (z. B. Farm-Meta: Kaktus)
+        var ov = plugin.getConfig().getConfigurationSection("sell.overrides");     // feste Preise (Meta, Erze ...): gelten vor shop.yml und Auto-Preisen
         if (ov != null && ov.contains(m.name())) return ov.getDouble(m.name());
         if (ov == null && DEFAULT_OVERRIDES.containsKey(m.name())) return DEFAULT_OVERRIDES.get(m.name());
+        Double explicit = sellPrices.get(m);
+        if (explicit != null) return explicit;
         if (!plugin.getConfig().getBoolean("sell.all-items", true)) return 0;
         return autoPrice(m);
     }

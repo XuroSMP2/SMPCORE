@@ -278,9 +278,77 @@ sell:
   all-items: true
   multiplier: 3.0          # alle Auto-Preise x Faktor (Items sind dreimal so viel wert)
   default-price: 1.0       # Preis für alles, was keine Regel trifft (wird ebenfalls mit multiplier malgenommen)
-  overrides:               # feste Preise pro Stück, gelten vor allen Auto-Preisen (Farm-Meta)
+  overrides:               # feste Preise pro Stück (ohne multiplier). Gelten vor shop.yml und den Auto-Preisen.
+    # --- Farm-Meta ---
     CACTUS: 21             # Kaktusfarm-Meta
     GREEN_DYE: 42          # Kaktus im Ofen geschmolzen = doppelter Erlös
+    SUGAR_CANE: 4
+    WHEAT: 3
+    CARROT: 4
+    POTATO: 4
+    BEETROOT: 3
+    MELON_SLICE: 2.5
+    PUMPKIN: 8
+    NETHER_WART: 7
+    COCOA_BEANS: 4
+    SWEET_BERRIES: 3
+    BAMBOO: 1
+    KELP: 1.5
+    HONEY_BOTTLE: 20
+    HAY_BLOCK: 27
+    # --- Erze & Mineralien ---
+    COAL: 10
+    COAL_BLOCK: 90
+    CHARCOAL: 6
+    RAW_COPPER: 7
+    COPPER_INGOT: 9
+    COPPER_BLOCK: 81
+    RAW_IRON: 28
+    IRON_INGOT: 32
+    IRON_NUGGET: 3.5
+    IRON_BLOCK: 288
+    RAW_GOLD: 55
+    GOLD_INGOT: 65
+    GOLD_NUGGET: 7
+    GOLD_BLOCK: 585
+    REDSTONE: 6
+    REDSTONE_BLOCK: 54
+    LAPIS_LAZULI: 8
+    LAPIS_BLOCK: 72
+    QUARTZ: 10
+    QUARTZ_BLOCK: 40
+    AMETHYST_SHARD: 12
+    DIAMOND: 220
+    DIAMOND_BLOCK: 1980
+    EMERALD: 160
+    EMERALD_BLOCK: 1440
+    ANCIENT_DEBRIS: 1500
+    NETHERITE_SCRAP: 1250
+    NETHERITE_INGOT: 5500
+    NETHERITE_BLOCK: 49500
+    OBSIDIAN: 12
+    CRYING_OBSIDIAN: 40
+    GLOWSTONE_DUST: 8
+    GLOWSTONE: 32
+    # --- Mob-Drops ---
+    BONE: 5
+    GUNPOWDER: 18
+    STRING: 6
+    SPIDER_EYE: 6
+    ROTTEN_FLESH: 2
+    SLIME_BALL: 12
+    MAGMA_CREAM: 18
+    ENDER_PEARL: 60
+    BLAZE_ROD: 45
+    GHAST_TEAR: 120
+    PHANTOM_MEMBRANE: 45
+    PRISMARINE_SHARD: 10
+    PRISMARINE_CRYSTALS: 14
+    SHULKER_SHELL: 550
+    ECHO_SHARD: 220
+    WITHER_SKELETON_SKULL: 2200
+    NETHER_STAR: 3500
+    EXPERIENCE_BOTTLE: 35
   blacklist: []            # Items, die nie verkaufbar sind, z.B. [ENDER_CHEST]
 
 # ===== /live =====
