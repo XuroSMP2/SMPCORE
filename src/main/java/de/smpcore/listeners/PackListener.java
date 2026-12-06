@@ -23,6 +23,8 @@ public final class PackListener implements Listener {
     @EventHandler
     public void onStatus(PlayerResourcePackStatusEvent e) {
         PlayerResourcePackStatusEvent.Status st = e.getStatus();
+        plugin.getLogger().info("[Pack] " + e.getPlayer().getName() + ": " + st
+                + (st == PlayerResourcePackStatusEvent.Status.SUCCESSFULLY_LOADED ? " (Icons als Pack-Glyphen)" : ""));
         if (st == PlayerResourcePackStatusEvent.Status.SUCCESSFULLY_LOADED) plugin.packs().mark(e.getPlayer(), true);
         else if (st == PlayerResourcePackStatusEvent.Status.DECLINED || st == PlayerResourcePackStatusEvent.Status.FAILED_DOWNLOAD
                 || st == PlayerResourcePackStatusEvent.Status.FAILED_RELOAD) plugin.packs().mark(e.getPlayer(), false);
