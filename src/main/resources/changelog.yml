@@ -1,5 +1,23 @@
 # /changelog - neueste Version zuerst. Nach Aenderungen /smpcore reload.
 entries:
+  - version: "1.5"
+    date: "06.12.2026"
+    title: "Weihnachts-Crate, Advent, Staff-Login"
+    sections:
+      - name: "Neu"
+        items:
+          - "/gems: Gems mit Ingame-Geld kaufen (1 Mio = 1 Gem)"
+          - "/meta, /changelog und /report"
+          - "StaffLogin: Mods, Admins und Owner melden sich mit /login an"
+          - "Über 60 neue feste Verkaufspreise (Erze, Farmen, Mob-Drops)"
+      - name: "Verbessert"
+        items:
+          - "Weihnachts-Crate mit deutlich besseren Belohnungen"
+          - "Adventskalender: mehr Belohnungen, Countdown und Treue-Status im Menü"
+          - "Tool-Belohnungen der Crates per smptools give"
+      - name: "Fixes"
+        items:
+          - "Spawner-Items zeigten ein lila-schwarzes Muster"
   - version: "1.4"
     date: "04.12.2026"
     title: "Sell-Axt, Autosell-Kiste, neue Befehle"
