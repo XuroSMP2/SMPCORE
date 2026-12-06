@@ -127,8 +127,13 @@ def head_model(mob):
     return textures, sides
 
 
+TEX_SRC = '/tmp/mcassets/repo/assets/minecraft/textures/'
+def flat(r): return 'spawner_head/' + r.replace('minecraft:entity/', '').replace('/', '_')
+
+
 def models(mob):
     textures, sides = head_model(mob)
+    textures = {k: 'xurosmp:item/' + flat(v) for k, v in textures.items()}
     tex = dict(textures); tex.update({"cage": "minecraft:block/spawner", "particle": "minecraft:block/spawner"})
     cage = {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {d: {"texture": "#cage"} for d in ('north', 'south', 'east', 'west', 'up', 'down')}}
     full = {"parent": "minecraft:block/block", "textures": tex, "elements": [cage] + sides}
@@ -137,6 +142,7 @@ def models(mob):
 
 
 def atlas_sources():
+    return [{"type": "minecraft:single", "resource": "minecraft:block/spawner", "sprite": "minecraft:block/spawner"}]
     res = ['minecraft:block/spawner']   # Kaefig-Textur auch im Items-Atlas, sonst zeigt das Item "Missing Texture" (lila/schwarz)
     for mob in MOBS:
         for p in SPECS[mob][0]:
@@ -157,6 +163,15 @@ def collect():
             files[f'assets/xurosmp/items/spawner/{mob}{suf}.json'] = json.dumps(
                 {"model": {"type": "minecraft:model", "model": f"xurosmp:item/spawner/{mob}{suf}"}}, indent=2).encode()
     # Atlas: Entity-Texturen des Spiels fuer Item-/Block-Modelle freigeben (wird mit Vanilla zusammengefuehrt)
+    done = set()
+    for mob in MOBS:
+        for p in SPECS[mob][0]:
+            r = p[0]
+            if r in done: continue
+            done.add(r)
+            data = open(TEX_SRC + r.replace('minecraft:', '') + '.png', 'rb').read()
+            for d in ('item', 'block'):   # in beiden Atlanten, egal welchen der Client fuer Item-Displays nutzt
+                files[f'assets/xurosmp/textures/{d}/{flat(r)}.png'] = data
     for name in ('blocks', 'items'):
         files[f'assets/minecraft/atlases/{name}.json'] = json.dumps({"sources": atlas_sources()}, indent=2).encode()
     return files
