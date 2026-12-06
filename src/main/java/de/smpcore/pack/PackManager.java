@@ -77,8 +77,28 @@ public final class PackManager {
         }
     }
 
+    private static final java.util.Map<String, String> DEFAULT_GLYPHS = java.util.Map.ofEntries(
+            java.util.Map.entry("logo", "\uE100"), java.util.Map.entry("sblogo", "\uE101"),
+            java.util.Map.entry("money", "\uE000"), java.util.Map.entry("gems", "\uE001"), java.util.Map.entry("stars", "\uE002"),
+            java.util.Map.entry("kills", "\uE003"), java.util.Map.entry("deaths", "\uE004"), java.util.Map.entry("clan", "\uE005"),
+            java.util.Map.entry("ping", "\uE006"), java.util.Map.entry("keyall", "\uE007"), java.util.Map.entry("time", "\uE008"));
+
+    /** Glyph aus der Config. Leer (z. B. weil der Editor das Zeichen verschluckt hat) -> eingebauter Standard; "\\uE000" als Text wird umgewandelt. */
+    private String glyph(String path) {
+        String g = plugin.getConfig().getString(path + ".glyph", "");
+        if (g != null && g.contains("\\u")) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\\\u([0-9a-fA-F]{4})").matcher(g);
+            StringBuilder sb = new StringBuilder();
+            while (m.find()) m.appendReplacement(sb, java.util.regex.Matcher.quoteReplacement(String.valueOf((char) Integer.parseInt(m.group(1), 16))));
+            m.appendTail(sb);
+            g = sb.toString();
+        }
+        if (g == null || g.isBlank()) g = DEFAULT_GLYPHS.getOrDefault(path.substring(path.lastIndexOf('.') + 1), "");
+        return g.trim();
+    }
+
     private String pick(Player p, String path) {
-        String glyph = plugin.getConfig().getString(path + ".glyph", "");
+        String glyph = glyph(path);
         String fallback = plugin.getConfig().getString(path + ".fallback", "");
         return has(p) && !glyph.isEmpty() ? "<white>" + glyph + "</white>" : fallback;
     }
