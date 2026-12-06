@@ -410,6 +410,7 @@ public final class SMPCore extends JavaPlugin {
         spawners.loadConfig();
         spawners.displays().rebuild();
         autosell.start();
+        packs().onReload();
         tools.load();
         upgrades.load();
         new de.smpcore.recipe.EndCrystalRecipe(this).load();

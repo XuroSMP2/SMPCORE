@@ -17,7 +17,25 @@ public final class PackManager {
     private final SMPCore plugin;
     private final Set<UUID> loaded = new HashSet<>();
 
+    private String lastSig = "";
+
     public PackManager(SMPCore plugin) { this.plugin = plugin; }
+
+    private String signature() { return enabled() ? plugin.getConfig().getString(key("url"), "") + "|" + plugin.getConfig().getString(key("sha1"), "") : ""; }
+
+    /** Nach /smpcore reload: Hat sich Pack-URL oder SHA-1 geaendert, bekommen alle Online-Spieler das neue Pack sofort. */
+    public void onReload() {
+        String sig = signature();
+        if (!lastSig.isEmpty() && !sig.equals(lastSig) && !sig.isEmpty()) {
+            loaded.clear();
+            plugin.getLogger().info("[Pack] Pack geaendert - schicke es allen Online-Spielern neu.");
+            for (Player p : plugin.getServer().getOnlinePlayers()) send(p);
+        }
+        lastSig = sig;
+    }
+
+    /** Beim Beitritt merken, welches Pack gerade aktiv ist. */
+    public void remember() { if (lastSig.isEmpty()) lastSig = signature(); }
 
     /** In der Weihnachtssaison (27.11.-06.01.) wird – falls eingetragen – das Weihnachts-Pack statt des normalen geschickt. */
     private boolean xmasPack() {
@@ -56,6 +74,7 @@ public final class PackManager {
 
     public void send(Player p) {
         if (!enabled() || isBedrock(p)) return;
+        remember();
         try {
             p.setResourcePack(plugin.getConfig().getString(key("url"), ""),
                     hex(plugin.getConfig().getString(key("sha1"), "")),
@@ -100,7 +119,8 @@ public final class PackManager {
     private String pick(Player p, String path) {
         String glyph = glyph(path);
         String fallback = plugin.getConfig().getString(path + ".fallback", "");
-        return has(p) && !glyph.isEmpty() ? "<white>" + glyph + "</white>" : fallback;
+        boolean use = plugin.getConfig().getBoolean("resourcepack.use-glyphs", true);
+        return use && has(p) && !glyph.isEmpty() ? "<white>" + glyph + "</white>" : fallback;
     }
 
     public String logo(Player p) { return pick(p, "resourcepack.logo"); }
