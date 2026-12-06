@@ -1,5 +1,16 @@
 # /changelog - neueste Version zuerst. Nach Aenderungen /smpcore reload.
 entries:
+  - version: "1.5.1"
+    date: "06.12.2026"
+    title: "Kleine Verbesserungen"
+    sections:
+      - name: "Verbessert"
+        items:
+          - "Resource-Pack: Pack-Status pro Spieler in der Konsole (Fehlersuche)"
+          - "Feste Verkaufspreise gelten vor den Shop-Preisen"
+      - name: "Fixes"
+        items:
+          - "Spawner-Items zeigen den Käfig mit dem richtigen Mob-Kopf"
   - version: "1.5"
     date: "06.12.2026"
     title: "Weihnachts-Crate, Advent, Staff-Login"
