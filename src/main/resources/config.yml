@@ -234,7 +234,7 @@ tab:
   name-color: "<white>"
   header:
   - ""
-  - "<#B132E7>⚔ <#BC36EB>X<#C239ED>U<#C73BEF>R<#CD3DF1>O<#D33FF2>S<#D841F4>M<#DE44F6>P <#E948FA>⚔"
+  - "%logo%"
   - ""
   - "<green>%online% Spieler <gray>(%ping%ms)"
   - ""
@@ -258,7 +258,7 @@ announcer:
 # Platzhalter: %player% %money% %gems% %crystals% %kills% %deaths% %playtime% %online% %max% %bounty% %ping% %rank% %keyall% %clan% %server% %ip% %IP%
 # Stars = %crystals% (AFK-Währung).
 scoreboard:
-  title: "<#B132E7>X<#BA36EA>U<#C439ED>R<#CD3DF1>O<#D641F4>S<#E044F7>M<#E948FA>P"
+  title: "%i_sblogo%"
   lines:
   - "%i_money% <white>Geld <green>%money%"
   - "%i_gems% <white>Gems <light_purple>%gems%"
@@ -427,8 +427,9 @@ resourcepack:
   # Weihnachts-Pack: wird in der Saison (27.11.-06.01.) statt des normalen Packs geschickt. XuroSMP-Weihnachten.zip hosten, Link + SHA-1 eintragen.
   xmas: {enabled: false, url: "", sha1: ""}
   prompt: "<yellow>XuroSMP Resource-Pack: schönere Tools, Scoreboard und TAB-Liste!"
-  logo: {glyph: "\uE100", fallback: "<aqua><bold>⚔ %server% ⚔"}
+  logo: {glyph: "\uE100", fallback: "<#B132E7>⚔ <#BC36EB>X<#C239ED>U<#C73BEF>R<#CD3DF1>O<#D33FF2>S<#D841F4>M<#DE44F6>P <#E948FA>⚔"}
   icons:
+    sblogo: {glyph: "\uE101", fallback: "<#B132E7>X<#BA36EA>U<#C439ED>R<#CD3DF1>O<#D641F4>S<#E044F7>M<#E948FA>P"}
     money: {glyph: "\uE000", fallback: "<green>$"}
     gems: {glyph: "\uE001", fallback: "<light_purple>♦"}
     stars: {glyph: "\uE002", fallback: "<yellow>★"}
