@@ -38,6 +38,18 @@ public final class PackManager {
         return !pre.isEmpty() && p.getName().startsWith(pre);
     }
 
+    /** Diagnose fuer /smpcore packinfo. */
+    public void info(Player p) {
+        boolean x = xmasPack();
+        Msg.send(p, "<gold>Pack-Info <gray>(Variante: <white>" + (x ? "Weihnachten" : "Normal") + "<gray>, aktiv: <white>" + enabled() + "<gray>)");
+        p.sendMessage(Msg.c("<gray> URL: <white>" + plugin.getConfig().getString(key("url"), "-")));
+        p.sendMessage(Msg.c("<gray> SHA-1: <white>" + plugin.getConfig().getString(key("sha1"), "-")));
+        p.sendMessage(Msg.c("<gray> Server sieht dein Pack als geladen: " + (has(p) ? "<green>ja" : "<red>nein") + (isBedrock(p) ? " <dark_gray>(Bedrock-Name)" : "")));
+        p.sendMessage(Msg.c("<gray> Test-Zeichen: <white>\uE000 \uE001 \uE002 \uE003 \uE100 \uE101"));
+        p.sendMessage(Msg.c("<dark_gray> Siehst du bei den Test-Zeichen Kästchen, kennt dein Client die Schrift des Packs nicht."));
+        p.sendMessage(Msg.c("<dark_gray> Mit /smpcore packsend wird das Pack erneut geschickt."));
+    }
+
     public boolean has(Player p) { return loaded.contains(p.getUniqueId()); }
     public void mark(Player p, boolean ok) { if (ok) loaded.add(p.getUniqueId()); else loaded.remove(p.getUniqueId()); }
     public void forget(Player p) { loaded.remove(p.getUniqueId()); }

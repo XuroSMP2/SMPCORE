@@ -53,6 +53,11 @@ public final class AdminCommand implements TabExecutor {
             if (!s.hasPermission("smpcore.admin")) { Msg.error(s, "Keine Rechte."); return true; }
             plugin.reloadAll();
             Msg.ok(s, "SMPCore neu geladen.");
+        } else if (a.length > 0 && (a[0].equalsIgnoreCase("packinfo") || a[0].equalsIgnoreCase("packsend"))) {
+            if (!(s instanceof Player pl)) { Msg.error(s, "Nur für Spieler."); return true; }
+            if (!s.hasPermission("smpcore.admin")) { Msg.error(s, "Keine Rechte."); return true; }
+            if (a[0].equalsIgnoreCase("packsend")) { plugin.packs().send(pl); Msg.ok(s, "Pack wird erneut geschickt."); }
+            else plugin.packs().info(pl);
         } else if (a.length > 0 && a[0].equalsIgnoreCase("save")) {
             if (!s.hasPermission("smpcore.admin")) { Msg.error(s, "Keine Rechte."); return true; }
             plugin.saveAll(true);
@@ -65,7 +70,7 @@ public final class AdminCommand implements TabExecutor {
 
     @Override
     public List<String> onTabComplete(CommandSender s, Command c, String label, String[] a) {
-        if (c.getName().equalsIgnoreCase("smpcore") && a.length == 1) return Players.complete(a[0], List.of("reload", "save"));
+        if (c.getName().equalsIgnoreCase("smpcore") && a.length == 1) return Players.complete(a[0], List.of("reload", "save", "packinfo", "packsend"));
         if (c.getName().equalsIgnoreCase("adminpanel") && a.length == 1) return Players.names(a[0]);
         if (c.getName().equalsIgnoreCase("keyall") && a.length == 1) return Players.complete(a[0], List.of("now", "set"));
         return List.of();
