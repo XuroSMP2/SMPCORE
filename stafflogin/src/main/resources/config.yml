@@ -1,0 +1,25 @@
+# ===== StaffLogin =====
+# Wer sich einloggen MUSS:
+#  - Spieler mit einem dieser SMPCore-Raenge (ranks.yml):
+required-ranks: [mod, srmod, admin, sradmin, owner]
+#  - alle OPs
+require-for-ops: true
+#  - alle mit der Permission stafflogin.required
+
+# Sekunden, bis jemand ohne Login gekickt wird (0 = nie)
+timeout-seconds: 60
+# Falsche Passwoerter bis zum Kick + Sperre
+max-attempts: 5
+lockout-minutes: 5
+# Gleiche IP wie beim letzten Login und innerhalb dieser Minuten wieder da = automatisch angemeldet (0 = aus)
+session-minutes: 10
+min-password-length: 8
+# Bis zum Login: Blindheit + unverwundbar + eingefroren
+blindness: true
+# Online-Team (stafflogin.notify) informieren
+notify-staff: true
+# Passwoerter aus der Server-Konsole/latest.log heraushalten
+hide-passwords-in-log: true
+
+messages:
+  prefix: "<gradient:#ffc24d:#ff7a9c><bold>LOGIN</bold></gradient> <dark_gray>▸ <gray>"

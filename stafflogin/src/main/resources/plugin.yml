@@ -1,0 +1,42 @@
+name: StaffLogin
+version: '${project.version}'
+main: de.xurosmp.stafflogin.StaffLogin
+api-version: '1.21'
+description: Login-Pflicht fuer Mods, Admins und Owner (arbeitet mit SMPCore zusammen)
+authors: [XuroSMP]
+softdepend: [SMPCore]
+
+commands:
+  login:
+    description: Als Staff anmelden
+    usage: /login <Passwort>
+    aliases: [l]
+  register:
+    description: Staff-Passwort festlegen (beim ersten Mal)
+    usage: /register <Passwort> <Passwort>
+    aliases: [reg]
+  changepassword:
+    description: Staff-Passwort aendern
+    usage: /changepassword <altes> <neues>
+    aliases: [cpw]
+  logout:
+    description: Abmelden (sperrt dich bis zum naechsten /login)
+    usage: /logout
+  stafflogin:
+    description: StaffLogin verwalten
+    usage: /stafflogin <status|reset|reload|list>
+    aliases: [slogin]
+
+permissions:
+  stafflogin.required:
+    description: Diese Person muss sich einloggen (zusaetzlich zu den Raengen aus der config.yml)
+    default: false
+  stafflogin.notify:
+    description: Bekommt Meldungen, wenn sich Staff an-/abmeldet oder falsche Passwoerter eintippt
+    default: op
+  stafflogin.reset:
+    description: Passwoerter anderer zuruecksetzen (/stafflogin reset)
+    default: false
+  stafflogin.admin:
+    description: /stafflogin status, list, reload
+    default: op
