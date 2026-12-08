@@ -19,6 +19,10 @@ entries:
           - "Begrüßungs- und Abschiedsnachrichten pro Region"
           - "Prioritäten und globale Region pro Welt (/rg define __global__)"
           - "Kolben, Explosionen und Feuer können keine Regionen überwinden"
+      - name: "Neu: NPC-System (Team)"
+        items:
+          - "/npc create: NPCs mit eigenem Namen, Typ, Item in der Hand und Größe"
+          - "NPCs schauen Spieler an und führen beim Klick Befehle, Nachrichten oder Sounds aus"
       - name: "Verbessert"
         items:
           - "Das Edit-System respektiert geschützte Regionen"

@@ -81,6 +81,7 @@ public final class SMPCore extends JavaPlugin {
     private de.smpcore.autosell.AutosellManager autosell;
     private de.smpcore.edit.EditManager edit;
     private de.smpcore.guard.GuardManager guard;
+    private de.smpcore.npc.NpcManager npcs;
     private ToolManager tools;
     private de.smpcore.web.WebApiManager webApi;
     private de.smpcore.market.MarketManager market;
@@ -100,6 +101,7 @@ public final class SMPCore extends JavaPlugin {
     public de.smpcore.autosell.AutosellManager autosell() { return autosell; }
     public de.smpcore.edit.EditManager edit() { return edit; }
     public de.smpcore.guard.GuardManager guard() { return guard; }
+    public de.smpcore.npc.NpcManager npcs() { return npcs; }
     public CrystalShopManager crystalShop() { return crystalShop; }
     public CrystalShopManager gemShop() { return gemShop; }
     public ClanManager clans() { return clans; }
@@ -222,6 +224,10 @@ public final class SMPCore extends JavaPlugin {
         edit.start();
         guard = new de.smpcore.guard.GuardManager(this);
         guard.load();
+        npcs = new de.smpcore.npc.NpcManager(this);
+        npcs.load();
+        getServer().getPluginManager().registerEvents(npcs, this);
+        npcs.start();
         getServer().getPluginManager().registerEvents(new de.smpcore.guard.GuardListener(guard), this);
         tools = new ToolManager(this);
         tools.load();
@@ -296,6 +302,7 @@ public final class SMPCore extends JavaPlugin {
         reg("report", new de.smpcore.commands.ReportCommand(this));
         reg("autosell", new de.smpcore.commands.AutosellCommand(this));
         de.smpcore.commands.EditCommand editCmd = new de.smpcore.commands.EditCommand(this, edit);
+        reg("npc", new de.smpcore.commands.NpcCommand(this, npcs));
         reg("rg", new de.smpcore.commands.GuardCommand(this, guard));
         reg("we", editCmd);
         for (String n : de.smpcore.commands.EditCommand.NAMES) reg("/" + n, editCmd);
@@ -369,6 +376,7 @@ public final class SMPCore extends JavaPlugin {
         if (spawners != null) spawners.displays().stop();
         if (autosell != null) autosell.stop();
         if (edit != null) edit.stop();
+        if (npcs != null) npcs.shutdown();
         if (scoreboards != null) scoreboards.shutdown();
         if (ranks != null) for (Player p : getServer().getOnlinePlayers()) ranks.remove(p);
         if (data != null) saveAll(false);

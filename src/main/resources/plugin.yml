@@ -231,6 +231,8 @@ commands:
   autosell:
     description: Autosell-Kiste geben (Admin)
     permission: smpcore.admin
+  npc:
+    description: NPCs anlegen und verwalten, Hilfe mit /npc
   rg:
     description: Regionen-Schutz (WorldGuard-Ersatz), Hilfe mit /rg
     aliases: [region, regions]
@@ -343,6 +345,9 @@ commands:
     aliases: [geschenk]
 
 permissions:
+  smpcore.npc:
+    description: NPCs verwalten (/npc)
+    default: op
   smpcore.guard:
     description: Regionen anlegen und verwalten (/rg)
     default: op
@@ -367,6 +372,7 @@ permissions:
       smpcore.tp.bypass: true
       smpcore.edit: true
       smpcore.guard: true
+      smpcore.npc: true
       smpcore.guard.bypass: true
       smpcore.edit.unlimited: true
   smpcore.tp.bypass:

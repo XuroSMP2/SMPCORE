@@ -627,3 +627,7 @@ guard:
         fire-spread: deny
         fall-damage: deny
         hunger: deny
+
+# ---------------------------------------------------------------- NPCs (/npc)
+npc:
+  look-range: 6      # NPCs drehen sich zum naechsten Spieler in diesem Umkreis
