@@ -23,6 +23,7 @@ public final class Placeholders {
         String ip = pl.getConfig().getString("server-ip", "localhost");
         return line
                 .replace("%player%", Msg.esc(p.getName()))
+                .replace("%season%", String.valueOf(pl.season() == null ? 1 : pl.season().current()))
                 .replace("%money%", EconomyManager.fmt(d.money))
                 .replace("%bank%", EconomyManager.fmt(d.bank))
                 .replace("%gems%", Num.format(d.gems))

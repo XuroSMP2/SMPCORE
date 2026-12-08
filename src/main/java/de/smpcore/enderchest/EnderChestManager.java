@@ -79,6 +79,10 @@ public final class EnderChestManager {
 
     private UUID k(UUID id) { return plugin.spoof() == null ? id : plugin.spoof().resolve(id); }
 
+    /** Season-Reset: Endertruhe(n) leeren. */
+    public void clear(UUID id) { data.remove(k(id)); }
+    public void clearAll() { data.clear(); }
+
     public boolean has(UUID id) { return data.containsKey(k(id)); }
 
     /** Gespeicherter Inhalt (kann null sein, wenn noch keine Daten vorhanden sind). */

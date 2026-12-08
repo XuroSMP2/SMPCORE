@@ -231,6 +231,11 @@ commands:
   autosell:
     description: Autosell-Kiste geben (Admin)
     permission: smpcore.admin
+  season:
+    description: Zeigt die aktuelle Season
+  seasonnew:
+    description: Neue Season starten (setzt alle zurück) /seasonnew <Zahl>
+    permission: smpcore.season
   npc:
     description: NPCs anlegen und verwalten, Hilfe mit /npc
   rg:
@@ -345,6 +350,9 @@ commands:
     aliases: [geschenk]
 
 permissions:
+  smpcore.season:
+    description: Neue Season starten (/seasonnew)
+    default: op
   smpcore.npc:
     description: NPCs verwalten (/npc)
     default: op
@@ -373,6 +381,7 @@ permissions:
       smpcore.edit: true
       smpcore.guard: true
       smpcore.npc: true
+      smpcore.season: true
       smpcore.guard.bypass: true
       smpcore.edit.unlimited: true
   smpcore.tp.bypass:

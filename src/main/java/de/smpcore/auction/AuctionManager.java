@@ -78,6 +78,9 @@ public final class AuctionManager {
         Persist.write(plugin, file, y.saveToString(), async);
     }
 
+    /** Season-Reset: alle Angebote loeschen. */
+    public void clearAll() { listings.clear(); }
+
     public boolean isActive(Listing l) { return l.expires > System.currentTimeMillis(); }
 
     public Listing get(UUID id) { return listings.get(id); }

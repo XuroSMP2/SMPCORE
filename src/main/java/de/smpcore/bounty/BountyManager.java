@@ -39,6 +39,9 @@ public final class BountyManager {
         Persist.write(plugin, file, y.saveToString(), async);
     }
 
+    /** Season-Reset: alle Kopfgelder loeschen. */
+    public void clearAll() { bounties.clear(); }
+
     public Map<UUID, Double> all() { return Collections.unmodifiableMap(bounties); }
     public double get(UUID id) { return bounties.getOrDefault(id, 0.0); }
 

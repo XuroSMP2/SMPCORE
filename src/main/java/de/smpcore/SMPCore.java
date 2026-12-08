@@ -82,6 +82,7 @@ public final class SMPCore extends JavaPlugin {
     private de.smpcore.edit.EditManager edit;
     private de.smpcore.guard.GuardManager guard;
     private de.smpcore.npc.NpcManager npcs;
+    private de.smpcore.season.SeasonManager season;
     private ToolManager tools;
     private de.smpcore.web.WebApiManager webApi;
     private de.smpcore.market.MarketManager market;
@@ -102,6 +103,7 @@ public final class SMPCore extends JavaPlugin {
     public de.smpcore.edit.EditManager edit() { return edit; }
     public de.smpcore.guard.GuardManager guard() { return guard; }
     public de.smpcore.npc.NpcManager npcs() { return npcs; }
+    public de.smpcore.season.SeasonManager season() { return season; }
     public CrystalShopManager crystalShop() { return crystalShop; }
     public CrystalShopManager gemShop() { return gemShop; }
     public ClanManager clans() { return clans; }
@@ -228,6 +230,9 @@ public final class SMPCore extends JavaPlugin {
         npcs.load();
         getServer().getPluginManager().registerEvents(npcs, this);
         npcs.start();
+        season = new de.smpcore.season.SeasonManager(this);
+        season.load();
+        getServer().getPluginManager().registerEvents(season, this);
         getServer().getPluginManager().registerEvents(new de.smpcore.guard.GuardListener(guard), this);
         tools = new ToolManager(this);
         tools.load();
@@ -302,6 +307,9 @@ public final class SMPCore extends JavaPlugin {
         reg("report", new de.smpcore.commands.ReportCommand(this));
         reg("autosell", new de.smpcore.commands.AutosellCommand(this));
         de.smpcore.commands.EditCommand editCmd = new de.smpcore.commands.EditCommand(this, edit);
+        de.smpcore.commands.SeasonCommand seasonCmd = new de.smpcore.commands.SeasonCommand(this);
+        reg("season", seasonCmd);
+        reg("seasonnew", seasonCmd);
         reg("npc", new de.smpcore.commands.NpcCommand(this, npcs));
         reg("rg", new de.smpcore.commands.GuardCommand(this, guard));
         reg("we", editCmd);

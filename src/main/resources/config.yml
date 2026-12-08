@@ -631,3 +631,31 @@ guard:
 # ---------------------------------------------------------------- NPCs (/npc)
 npc:
   look-range: 6      # NPCs drehen sich zum naechsten Spieler in diesem Umkreis
+
+# ---------------------------------------------------------------- Seasons (/seasonnew <Zahl>)
+# /seasonnew 5 zeigt, was passiert; /seasonnew 5 confirm startet Season 5 (Backup in plugins/SMPCore/backups/).
+# Platzhalter %season% fuer Scoreboard/TAB.
+season:
+  start-number: 1          # Nummer der ersten Season (nur beim allerersten Start)
+  start-money: 1000        # Geld nach dem Reset (leer lassen = economy.starting-money)
+  start-stars: 0
+  start-gems: 0            # nur wenn reset.gems: true
+  start-commands: []       # Befehle (Konsole) pro Spieler nach dem Reset, %player% = Name. Offline-Spieler bekommen sie beim naechsten Login
+  # Beispiel: start-commands: ["crate key give %player% weihnachten 1"]
+  reset:
+    money: true
+    bank: true
+    stars: true
+    gems: false            # Gems sind gekauft: standardmaessig behalten
+    kills: true
+    deaths: true
+    playtime: true
+    daily: true            # Daily-Serie
+    keys: true
+    kits: true             # Kit-Cooldowns
+    upgrades: true
+    homes: false
+    bounties: true
+    auction: true          # Auktionshaus-Angebote (Items gehen verloren, Backup bleibt)
+    wipe-enderchests: false
+    wipe-inventories: false   # Achtung: loescht Inventar + XP (Offline-Spieler beim naechsten Login)
