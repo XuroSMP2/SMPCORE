@@ -2,15 +2,25 @@
 entries:
   - version: "1.6"
     date: "08.12.2026"
-    title: "Edit-System und Regionen-Schutz"
+    title: "Edit-System & Regionen-Schutz"
     sections:
-      - name: "Neu (Team)"
+      - name: "Neu: Edit-System (Team)"
         items:
-          - "Eigenes Edit-System: //wand, //set, //replace, //sphere, //cyl, //copy, //paste, //undo und mehr"
-          - "Regionen-Schutz mit /rg: Regionen, Besitzer, Mitglieder und über 25 Flags (PvP, Explosionen, Mobs, Betreten ...)"
+          - "//wand: Holzaxt, Linksklick = Pos 1, Rechtsklick = Pos 2"
+          - "Bauen: //set, //replace, //walls, //faces, //hollow, //sphere, //cyl, //stack, //move"
+          - "Muster mit Prozenten, z. B. 50%stone,50%dirt oder hand"
+          - "Zwischenablage: //copy, //cut, //paste, //rotate, //flip"
+          - "//undo und //redo, auch für Kisten-Inhalte"
+          - "Läuft in Zeitscheiben: auch riesige Bereiche verursachen keinen Lag"
+      - name: "Neu: Regionen-Schutz (Team)"
+        items:
+          - "/rg define: Regionen aus der Wand-Auswahl, mit Besitzern und Mitgliedern"
+          - "Über 25 Flags: PvP, Explosionen, Mobs, Feuer, Fallschaden, Hunger, Betreten/Verlassen"
+          - "Begrüßungs- und Abschiedsnachrichten pro Region"
+          - "Prioritäten und globale Region pro Welt (/rg define __global__)"
+          - "Kolben, Explosionen und Feuer können keine Regionen überwinden"
       - name: "Verbessert"
         items:
-          - "Edit-Aktionen laufen ohne Lag und lassen sich mit //undo zurücknehmen"
           - "Das Edit-System respektiert geschützte Regionen"
   - version: "1.5.1"
     date: "06.12.2026"
