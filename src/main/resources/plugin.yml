@@ -231,6 +231,99 @@ commands:
   autosell:
     description: Autosell-Kiste geben (Admin)
     permission: smpcore.admin
+  we:
+    description: Edit-System (WorldEdit-Ersatz), Hilfe mit /we
+    permission: smpcore.edit
+  "/wand":
+    description: Edit-System /wand
+    permission: smpcore.edit
+  "/pos1":
+    description: Edit-System /pos1
+    permission: smpcore.edit
+  "/pos2":
+    description: Edit-System /pos2
+    permission: smpcore.edit
+  "/sel":
+    description: Edit-System /sel
+    permission: smpcore.edit
+  "/size":
+    description: Edit-System /size
+    permission: smpcore.edit
+  "/count":
+    description: Edit-System /count
+    permission: smpcore.edit
+  "/expand":
+    description: Edit-System /expand
+    permission: smpcore.edit
+  "/contract":
+    description: Edit-System /contract
+    permission: smpcore.edit
+  "/shift":
+    description: Edit-System /shift
+    permission: smpcore.edit
+  "/set":
+    description: Edit-System /set
+    permission: smpcore.edit
+  "/replace":
+    description: Edit-System /replace
+    permission: smpcore.edit
+  "/walls":
+    description: Edit-System /walls
+    permission: smpcore.edit
+  "/faces":
+    description: Edit-System /faces
+    permission: smpcore.edit
+  "/hollow":
+    description: Edit-System /hollow
+    permission: smpcore.edit
+  "/sphere":
+    description: Edit-System /sphere
+    permission: smpcore.edit
+  "/hsphere":
+    description: Edit-System /hsphere
+    permission: smpcore.edit
+  "/cyl":
+    description: Edit-System /cyl
+    permission: smpcore.edit
+  "/hcyl":
+    description: Edit-System /hcyl
+    permission: smpcore.edit
+  "/copy":
+    description: Edit-System /copy
+    permission: smpcore.edit
+  "/cut":
+    description: Edit-System /cut
+    permission: smpcore.edit
+  "/paste":
+    description: Edit-System /paste
+    permission: smpcore.edit
+  "/rotate":
+    description: Edit-System /rotate
+    permission: smpcore.edit
+  "/flip":
+    description: Edit-System /flip
+    permission: smpcore.edit
+  "/clearclipboard":
+    description: Edit-System /clearclipboard
+    permission: smpcore.edit
+  "/stack":
+    description: Edit-System /stack
+    permission: smpcore.edit
+  "/move":
+    description: Edit-System /move
+    permission: smpcore.edit
+  "/undo":
+    description: Edit-System /undo
+    permission: smpcore.edit
+  "/redo":
+    description: Edit-System /redo
+    permission: smpcore.edit
+  "/jumpto":
+    description: Edit-System /jumpto
+    permission: smpcore.edit
+  "/up":
+    description: Edit-System /up
+    permission: smpcore.edit
   tool:
     description: Spezial-Tools geben (Admin)
     permission: smpcore.admin
@@ -247,6 +340,12 @@ commands:
     aliases: [geschenk]
 
 permissions:
+  smpcore.edit:
+    description: Edit-System (//wand, //set ...) nutzen
+    default: op
+  smpcore.edit.unlimited:
+    description: Edit-System ohne Groessenlimit
+    default: op
   smpcore.settings.nightvision:
     description: Nachtsicht in /settings nutzen
     default: op
@@ -257,6 +356,8 @@ permissions:
       smpcore.cmd.*: true
       smpcore.kit.*: true
       smpcore.tp.bypass: true
+      smpcore.edit: true
+      smpcore.edit.unlimited: true
   smpcore.tp.bypass:
     description: Teleport ohne Wartezeit
     default: op

@@ -576,3 +576,13 @@ report:
 
 changelog:
   website: "https://xurosmp.netlify.app/changelog"
+
+# ---------------------------------------------------------------- Edit-System (//wand, //set, //copy ...)
+edit:
+  enabled: true
+  wand: WOODEN_AXE          # Item der Edit-Wand
+  max-blocks: 500000        # max. Bloecke pro Aktion (smpcore.edit.unlimited ignoriert das)
+  max-radius: 64            # max. Radius fuer Kugel/Zylinder
+  history: 20               # so viele Aktionen koennen mit //undo zurueckgenommen werden
+  budget-ms: 25             # Millisekunden pro Tick, die das Setzen von Bloecken nutzen darf
+  disabled-worlds: []       # Welten, in denen Edit gesperrt ist

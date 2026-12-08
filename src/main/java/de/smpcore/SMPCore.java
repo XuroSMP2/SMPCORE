@@ -79,6 +79,7 @@ public final class SMPCore extends JavaPlugin {
     private de.smpcore.bossbar.BossbarManager bossbar;
     private SpawnerManager spawners;
     private de.smpcore.autosell.AutosellManager autosell;
+    private de.smpcore.edit.EditManager edit;
     private ToolManager tools;
     private de.smpcore.web.WebApiManager webApi;
     private de.smpcore.market.MarketManager market;
@@ -96,6 +97,7 @@ public final class SMPCore extends JavaPlugin {
     public EconomyManager economy() { return economy; }
     public ShopManager shop() { return shop; }
     public de.smpcore.autosell.AutosellManager autosell() { return autosell; }
+    public de.smpcore.edit.EditManager edit() { return edit; }
     public CrystalShopManager crystalShop() { return crystalShop; }
     public CrystalShopManager gemShop() { return gemShop; }
     public ClanManager clans() { return clans; }
@@ -213,6 +215,9 @@ public final class SMPCore extends JavaPlugin {
         autosell.load();
         getServer().getPluginManager().registerEvents(autosell, this);
         autosell.start();
+        edit = new de.smpcore.edit.EditManager(this);
+        getServer().getPluginManager().registerEvents(new de.smpcore.edit.EditListener(edit), this);
+        edit.start();
         tools = new ToolManager(this);
         tools.load();
         tools.start();
@@ -285,6 +290,9 @@ public final class SMPCore extends JavaPlugin {
         reg("changelog", ic);
         reg("report", new de.smpcore.commands.ReportCommand(this));
         reg("autosell", new de.smpcore.commands.AutosellCommand(this));
+        de.smpcore.commands.EditCommand editCmd = new de.smpcore.commands.EditCommand(this, edit);
+        reg("we", editCmd);
+        for (String n : de.smpcore.commands.EditCommand.NAMES) reg("/" + n, editCmd);
         TeleportCommands tc = new TeleportCommands(this);
         for (String n : new String[]{"spawn", "setspawn", "sethome", "home", "delhome", "homes", "tpa", "tpaccept", "tpdeny", "tpahere", "rtp"}) reg(n, tc);
         MiscCommands mc = new MiscCommands(this);
@@ -354,6 +362,7 @@ public final class SMPCore extends JavaPlugin {
         if (bossbar != null) bossbar.stop();
         if (spawners != null) spawners.displays().stop();
         if (autosell != null) autosell.stop();
+        if (edit != null) edit.stop();
         if (scoreboards != null) scoreboards.shutdown();
         if (ranks != null) for (Player p : getServer().getOnlinePlayers()) ranks.remove(p);
         if (data != null) saveAll(false);
