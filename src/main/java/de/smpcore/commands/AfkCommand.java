@@ -25,9 +25,9 @@ public final class AfkCommand implements TabExecutor {
         if (!sub.isEmpty()) {
             if (!p.hasPermission("smpcore.admin")) { Msg.error(p, "Keine Rechte."); return true; }
             switch (sub) {
-                case "pos1" -> { plugin.data().setAfk(1, p.getLocation()); plugin.data().save(true); Msg.ok(p, "AFK-Zone: Position 1 gesetzt."); }
-                case "pos2" -> { plugin.data().setAfk(2, p.getLocation()); plugin.data().save(true); Msg.ok(p, "AFK-Zone: Position 2 gesetzt."); }
-                case "setspawn" -> { plugin.data().setAfk(3, p.getLocation()); plugin.data().save(true); Msg.ok(p, "AFK-Spawn gesetzt."); }
+                case "pos1" -> { plugin.data().setAfk(1, p.getLocation()); plugin.data().save(true); if (plugin.guard() != null) plugin.guard().refreshZones(); Msg.ok(p, "AFK-Zone: Position 1 gesetzt."); }
+                case "pos2" -> { plugin.data().setAfk(2, p.getLocation()); plugin.data().save(true); if (plugin.guard() != null) plugin.guard().refreshZones(); Msg.ok(p, "AFK-Zone: Position 2 gesetzt."); }
+                case "setspawn" -> { plugin.data().setAfk(3, p.getLocation()); plugin.data().save(true); if (plugin.guard() != null) plugin.guard().refreshZones(); Msg.ok(p, "AFK-Spawn gesetzt."); }
                 case "info" -> Msg.send(p, "pos1: " + (plugin.data().afk(1) != null ? "<green>ok" : "<red>fehlt")
                         + " <gray>pos2: " + (plugin.data().afk(2) != null ? "<green>ok" : "<red>fehlt")
                         + " <gray>spawn: " + (plugin.data().afk(3) != null ? "<green>ok" : "<red>fehlt")

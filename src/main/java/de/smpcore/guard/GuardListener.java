@@ -269,8 +269,9 @@ public final class GuardListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onSpawn(CreatureSpawnEvent e) {
         switch (e.getSpawnReason()) {
-            case CUSTOM, COMMAND, SPAWNER_EGG, DISPENSE_EGG -> { return; }
-            default -> { }
+            // nur natuerliches Spawnen sperren: Spawner, Zucht, Eier, Befehle und Plugins bleiben unberuehrt
+            case NATURAL, CHUNK_GEN, REINFORCEMENTS, VILLAGE_INVASION, PATROL, RAID, TRAP -> { }
+            default -> { return; }
         }
         if (!g.allowed(e.getLocation(), "mob-spawning")) e.setCancelled(true);
     }

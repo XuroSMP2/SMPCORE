@@ -37,6 +37,7 @@ public final class TeleportCommands implements TabExecutor {
             case "setspawn" -> {
                 plugin.data().setSpawn(p.getLocation());
                 plugin.data().save(true);
+                if (plugin.guard() != null) plugin.guard().refreshZones();
                 Msg.ok(p, "Spawn gesetzt.");
             }
             case "sethome" -> {

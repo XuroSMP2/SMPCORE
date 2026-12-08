@@ -30,6 +30,7 @@ public final class GuardManager {
     private final SMPCore plugin;
     private final File file;
     private final Map<String, Region> regions = new LinkedHashMap<>();
+    private final Map<String, Region> zones = new LinkedHashMap<>();   // automatische Zonen (Spawn/AFK), nicht gespeichert
     private final Map<String, Map<Long, List<Region>>> index = new HashMap<>();
     private final Map<String, List<Region>> globals = new HashMap<>();
     private final Set<UUID> bypassOff = new HashSet<>();
@@ -95,7 +96,40 @@ public final class GuardManager {
 
     // ------------------------------------------------------------------ Regionen verwalten
 
-    public Region get(String name) { return name == null ? null : regions.get(name.toLowerCase(Locale.ROOT)); }
+    public Region get(String name) {
+        if (name == null) return null;
+        String k = name.toLowerCase(Locale.ROOT);
+        Region r = regions.get(k);
+        return r != null ? r : zones.get(k);
+    }
+
+    /** Spawn-/AFK-Zonen neu berechnen (nach /setspawn, /afk setspawn, Reload). */
+    public void refreshZones() { rebuild(); }
+
+    private static final Map<String, String> ZONE_FLAGS = new LinkedHashMap<>();
+    static {
+        for (String f : new String[]{"pvp", "mob-damage", "mob-spawning", "mob-grief", "creeper-explosion", "tnt",
+                "explosions", "fire-spread", "fall-damage", "hunger"}) ZONE_FLAGS.put(f, "deny");
+    }
+
+    private void buildZone(String id, org.bukkit.Location center, int defRadius) {
+        String base = "guard.zones." + id + ".";
+        org.bukkit.configuration.file.FileConfiguration c = plugin.getConfig();
+        if (center == null || center.getWorld() == null || !c.getBoolean(base + "enabled", true)) return;
+        Region r = new Region("zone-" + id, center.getWorld().getName());
+        r.radius = Math.max(1, c.getInt(base + "radius", defRadius));
+        r.cx = center.getBlockX(); r.cz = center.getBlockZ();
+        r.minX = r.cx - r.radius; r.maxX = r.cx + r.radius; r.minZ = r.cz - r.radius; r.maxZ = r.cz + r.radius;
+        r.minY = center.getWorld().getMinHeight(); r.maxY = center.getWorld().getMaxHeight();
+        r.priority = c.getInt(base + "priority", -10);
+        r.passive = !c.getBoolean(base + "build-protection", false);
+        ConfigurationSection f = c.getConfigurationSection(base + "flags");
+        if (f != null) for (String k : f.getKeys(false)) {
+            if (Flags.ALL.containsKey(k)) r.flags.put(k, f.getString(k, "deny"));
+        } else r.flags.putAll(ZONE_FLAGS);
+        zones.put(r.name, r);
+    }
+
     public java.util.Collection<Region> all() { return regions.values(); }
 
     public Region create(String name, String world) {
@@ -117,7 +151,20 @@ public final class GuardManager {
     private void rebuild() {
         index.clear();
         globals.clear();
-        for (Region r : regions.values()) {
+        zones.clear();
+        if (plugin.data() != null) {
+            buildZone("spawn", plugin.data().spawn(), 1000);
+            org.bukkit.Location afk = plugin.data().afk(3);
+            if (afk == null) {
+                org.bukkit.Location a1 = plugin.data().afk(1), a2 = plugin.data().afk(2);
+                if (a1 != null && a2 != null && a1.getWorld() != null && a1.getWorld().equals(a2.getWorld()))
+                    afk = new org.bukkit.Location(a1.getWorld(), (a1.getX() + a2.getX()) / 2, a1.getY(), (a1.getZ() + a2.getZ()) / 2);
+            }
+            buildZone("afk", afk, 2500);
+        }
+        java.util.List<Region> all = new ArrayList<>(regions.values());
+        all.addAll(zones.values());
+        for (Region r : all) {
             if (r.global()) { globals.computeIfAbsent(r.world, k -> new ArrayList<>()).add(r); continue; }
             Map<Long, List<Region>> m = index.computeIfAbsent(r.world, k -> new HashMap<>());
             for (int cx = r.minX >> CELL; cx <= r.maxX >> CELL; cx++)
@@ -187,7 +234,7 @@ public final class GuardManager {
         for (String f : chain) { Boolean e = explicit(rs, f); if (e != null) return e; }
         boolean any = false;
         for (Region r : rs) {
-            if (r.global()) continue;
+            if (r.global() || r.passive) continue;
             any = true;
             if (p == null || !r.isMember(p.getUniqueId())) return false;
         }

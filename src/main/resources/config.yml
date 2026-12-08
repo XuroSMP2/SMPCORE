@@ -590,3 +590,40 @@ edit:
 # ---------------------------------------------------------------- Regionen-Schutz (/rg)
 guard:
   enabled: true
+  # Automatische Zonen rund um /spawn und /afk (der Spawn bzw. AFK-Spawn muss gesetzt sein).
+  # Gelten ueberall im Umkreis (alle Hoehen). Eigene Regionen (/rg) haben Vorrang (priority hoeher als -10).
+  # build-protection: true = nur Team darf im Umkreis bauen/abbauen/Kisten oeffnen. false = nur die Flags unten gelten.
+  # flags: deny/allow, alle Flags siehe /rg flags
+  zones:
+    spawn:
+      enabled: true
+      radius: 1000
+      priority: -10
+      build-protection: false
+      flags:
+        pvp: deny
+        mob-damage: deny
+        mob-spawning: deny
+        mob-grief: deny
+        creeper-explosion: deny
+        tnt: deny
+        explosions: deny
+        fire-spread: deny
+        fall-damage: deny
+        hunger: deny
+    afk:
+      enabled: true
+      radius: 2500
+      priority: -10
+      build-protection: false
+      flags:
+        pvp: deny
+        mob-damage: deny
+        mob-spawning: deny
+        mob-grief: deny
+        creeper-explosion: deny
+        tnt: deny
+        explosions: deny
+        fire-spread: deny
+        fall-damage: deny
+        hunger: deny

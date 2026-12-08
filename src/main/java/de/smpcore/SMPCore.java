@@ -426,6 +426,7 @@ public final class SMPCore extends JavaPlugin {
         spawners.loadConfig();
         spawners.displays().rebuild();
         autosell.start();
+        if (guard != null) guard.refreshZones();
         packs().onReload();
         tools.load();
         upgrades.load();

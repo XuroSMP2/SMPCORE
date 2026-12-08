@@ -14,6 +14,9 @@ public final class Region {
     public String world;
     public int minX, minY, minZ, maxX, maxY, maxZ;
     public int priority;
+    public int radius;          // > 0: runde Zone um (cx, cz) statt Quader (nur automatische Zonen)
+    public int cx, cz;
+    public boolean passive;     // nur Flags, keine Mitglieder-Regel (Bauschutz)
     public final Set<UUID> owners = new HashSet<>();
     public final Set<UUID> members = new HashSet<>();
     public final Map<String, String> flags = new LinkedHashMap<>();
@@ -28,6 +31,10 @@ public final class Region {
 
     public boolean contains(int x, int y, int z) {
         if (global()) return true;
+        if (radius > 0) {
+            long dx = x - cx, dz = z - cz;
+            return dx * dx + dz * dz <= (long) radius * radius && y >= minY && y <= maxY;
+        }
         return x >= minX && x <= maxX && y >= minY && y <= maxY && z >= minZ && z <= maxZ;
     }
 
