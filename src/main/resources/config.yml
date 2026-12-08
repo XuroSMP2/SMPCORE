@@ -586,3 +586,7 @@ edit:
   history: 20               # so viele Aktionen koennen mit //undo zurueckgenommen werden
   budget-ms: 25             # Millisekunden pro Tick, die das Setzen von Bloecken nutzen darf
   disabled-worlds: []       # Welten, in denen Edit gesperrt ist
+
+# ---------------------------------------------------------------- Regionen-Schutz (/rg)
+guard:
+  enabled: true

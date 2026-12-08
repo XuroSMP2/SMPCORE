@@ -231,6 +231,9 @@ commands:
   autosell:
     description: Autosell-Kiste geben (Admin)
     permission: smpcore.admin
+  rg:
+    description: Regionen-Schutz (WorldGuard-Ersatz), Hilfe mit /rg
+    aliases: [region, regions]
   we:
     description: Edit-System (WorldEdit-Ersatz), Hilfe mit /we
     permission: smpcore.edit
@@ -340,6 +343,12 @@ commands:
     aliases: [geschenk]
 
 permissions:
+  smpcore.guard:
+    description: Regionen anlegen und verwalten (/rg)
+    default: op
+  smpcore.guard.bypass:
+    description: Regionen-Schutz ignorieren
+    default: op
   smpcore.edit:
     description: Edit-System (//wand, //set ...) nutzen
     default: op
@@ -357,6 +366,8 @@ permissions:
       smpcore.kit.*: true
       smpcore.tp.bypass: true
       smpcore.edit: true
+      smpcore.guard: true
+      smpcore.guard.bypass: true
       smpcore.edit.unlimited: true
   smpcore.tp.bypass:
     description: Teleport ohne Wartezeit

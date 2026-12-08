@@ -80,6 +80,7 @@ public final class SMPCore extends JavaPlugin {
     private SpawnerManager spawners;
     private de.smpcore.autosell.AutosellManager autosell;
     private de.smpcore.edit.EditManager edit;
+    private de.smpcore.guard.GuardManager guard;
     private ToolManager tools;
     private de.smpcore.web.WebApiManager webApi;
     private de.smpcore.market.MarketManager market;
@@ -98,6 +99,7 @@ public final class SMPCore extends JavaPlugin {
     public ShopManager shop() { return shop; }
     public de.smpcore.autosell.AutosellManager autosell() { return autosell; }
     public de.smpcore.edit.EditManager edit() { return edit; }
+    public de.smpcore.guard.GuardManager guard() { return guard; }
     public CrystalShopManager crystalShop() { return crystalShop; }
     public CrystalShopManager gemShop() { return gemShop; }
     public ClanManager clans() { return clans; }
@@ -218,6 +220,9 @@ public final class SMPCore extends JavaPlugin {
         edit = new de.smpcore.edit.EditManager(this);
         getServer().getPluginManager().registerEvents(new de.smpcore.edit.EditListener(edit), this);
         edit.start();
+        guard = new de.smpcore.guard.GuardManager(this);
+        guard.load();
+        getServer().getPluginManager().registerEvents(new de.smpcore.guard.GuardListener(guard), this);
         tools = new ToolManager(this);
         tools.load();
         tools.start();
@@ -291,6 +296,7 @@ public final class SMPCore extends JavaPlugin {
         reg("report", new de.smpcore.commands.ReportCommand(this));
         reg("autosell", new de.smpcore.commands.AutosellCommand(this));
         de.smpcore.commands.EditCommand editCmd = new de.smpcore.commands.EditCommand(this, edit);
+        reg("rg", new de.smpcore.commands.GuardCommand(this, guard));
         reg("we", editCmd);
         for (String n : de.smpcore.commands.EditCommand.NAMES) reg("/" + n, editCmd);
         TeleportCommands tc = new TeleportCommands(this);
@@ -394,6 +400,7 @@ public final class SMPCore extends JavaPlugin {
         bounties.save(async);
         spawners.save(async);
         autosell.save(async);
+        if (guard != null) guard.save(async);
         clans.save(async);
         orders.save(async);
         battlePass.save(async);

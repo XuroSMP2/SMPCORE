@@ -163,7 +163,7 @@ public final class EditManager {
     private static final class Job {
         final UUID owner; final World world; final Positions pos;
         final IntFunction<BlockData> target; final IntFunction<BlockState> states;
-        final int kind; final Change change; final String label; int idx;
+        final int kind; final Change change; final String label; int idx; Player who;
 
         Job(UUID owner, World world, Positions pos, IntFunction<BlockData> target, IntFunction<BlockState> states,
             int kind, String label) {
@@ -194,6 +194,7 @@ public final class EditManager {
         if (j == null) return;
         long end = System.nanoTime() + budgetNanos();
         int minH = j.world.getMinHeight(), maxH = j.world.getMaxHeight();
+        j.who = Bukkit.getPlayer(j.owner);
         try {
             while (j.idx < j.pos.size) {
                 for (int k = 0; k < 128 && j.idx < j.pos.size; k++) step(j, minH, maxH);
@@ -213,6 +214,7 @@ public final class EditManager {
         if (y < minH || y >= maxH) return;
         BlockData nd = j.target.apply(i);
         if (nd == null) return;
+        if (j.kind == NORMAL && plugin.guard() != null && !plugin.guard().canEdit(j.who, j.world, x, y, z)) return;
         Block b = j.world.getBlockAt(x, y, z);
         BlockData od = b.getBlockData();
         BlockState st = j.states == null ? null : j.states.apply(i);

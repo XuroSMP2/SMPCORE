@@ -1,5 +1,17 @@
 # /changelog - neueste Version zuerst. Nach Aenderungen /smpcore reload.
 entries:
+  - version: "1.6"
+    date: "08.12.2026"
+    title: "Edit-System und Regionen-Schutz"
+    sections:
+      - name: "Neu (Team)"
+        items:
+          - "Eigenes Edit-System: //wand, //set, //replace, //sphere, //cyl, //copy, //paste, //undo und mehr"
+          - "Regionen-Schutz mit /rg: Regionen, Besitzer, Mitglieder und über 25 Flags (PvP, Explosionen, Mobs, Betreten ...)"
+      - name: "Verbessert"
+        items:
+          - "Edit-Aktionen laufen ohne Lag und lassen sich mit //undo zurücknehmen"
+          - "Das Edit-System respektiert geschützte Regionen"
   - version: "1.5.1"
     date: "06.12.2026"
     title: "Kleine Verbesserungen"
