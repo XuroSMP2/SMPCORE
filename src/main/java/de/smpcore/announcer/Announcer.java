@@ -26,7 +26,7 @@ public final class Announcer {
         String m = msgs.get(index++ % msgs.size());
         Msg.use("info");
         try {
-            for (Player p : Bukkit.getOnlinePlayers()) Msg.send(p, m);
+            for (Player p : Bukkit.getOnlinePlayers()) if (SMPCore.get().settings().on(p.getUniqueId(), "tips")) Msg.send(p, m);
         } finally { Msg.reset(); }
     }
 }

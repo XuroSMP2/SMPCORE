@@ -1,5 +1,16 @@
 # /changelog - neueste Version zuerst. Nach Aenderungen /smpcore reload.
 entries:
+  - version: "1.7"
+    date: "09.12.2026"
+    title: "Seasons und mehr Einstellungen"
+    sections:
+      - name: "Neu"
+        items:
+          - "Seasons: das Team startet mit /seasonnew eine neue Season, Geld, Stats und mehr werden für alle zurückgesetzt"
+          - "/season zeigt die aktuelle Season"
+          - "/settings hat jetzt 14 Einträge: öffentlicher Chat, Ping bei Erwähnung, Tipps im Chat"
+          - "Eigene Tageszeit und eigenes Wetter nur für dich"
+          - "Kill-Effekt: Blitz, Flammen, Herzen oder Totem, wenn du einen Spieler besiegst"
   - version: "1.6"
     date: "08.12.2026"
     title: "Edit-System & Regionen-Schutz"
