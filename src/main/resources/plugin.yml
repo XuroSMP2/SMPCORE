@@ -337,6 +337,8 @@ commands:
     permission: smpcore.edit
   "/up":
     description: Edit-System /up
+  "/schem":
+    description: Edit-System /schem load|save|list <Name>
     permission: smpcore.edit
   tool:
     description: Spezial-Tools geben (Admin)

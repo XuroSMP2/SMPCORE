@@ -10,6 +10,8 @@ entries:
           - "Chat-Farben: &a, &l und &#rrggbb in Nachrichten, je nach Rang"
           - "/chatcolor: eigene Standardfarbe für deine Chat-Nachrichten"
           - "Amboss-Farben: beim Umbenennen &-Codes nutzen, je nach Rang"
+          - "Team: //schem load, save und list für .schem-Dateien (auch WorldEdit-kompatibel)"
+          - "Fertige Bauten für Spawn und AFK-Area: xurosmp-spawn und xurosmp-afk"
       - name: "Geändert"
         items:
           - "ELITE, MVP und ULTRA sind jetzt VIP, FREUND ist jetzt FAMOUS (automatisch umgestellt)"

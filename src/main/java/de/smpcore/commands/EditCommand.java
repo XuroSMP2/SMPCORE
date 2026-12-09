@@ -1,6 +1,8 @@
 package de.smpcore.commands;
 
 import de.smpcore.SMPCore;
+import java.io.File;
+import de.smpcore.edit.Schem;
 import de.smpcore.edit.EditManager;
 import de.smpcore.edit.EditManager.Clip;
 import de.smpcore.edit.EditManager.Session;
@@ -34,7 +36,7 @@ public final class EditCommand implements TabExecutor {
             "wand", "pos1", "pos2", "sel", "size", "count", "expand", "contract", "shift",
             "set", "replace", "walls", "faces", "hollow", "sphere", "hsphere", "cyl", "hcyl",
             "copy", "cut", "paste", "rotate", "flip", "clearclipboard", "stack", "move",
-            "undo", "redo", "jumpto", "up");
+            "undo", "redo", "jumpto", "up", "schem");
 
     private static final List<String> DIRS = List.of("me", "north", "south", "east", "west", "up", "down");
     private final SMPCore plugin;
@@ -68,7 +70,7 @@ public final class EditCommand implements TabExecutor {
         Msg.send(p, "<gradient:#7cf:#a7f><bold>Edit-System</bold></gradient> <gray>(alle Befehle auch als <white>//befehl<gray>)");
         p.sendMessage(Msg.c("<gray>Auswahl: <white>wand, pos1, pos2, sel, size, expand, contract, shift"));
         p.sendMessage(Msg.c("<gray>Bauen: <white>set, replace, walls, faces, hollow, sphere, hsphere, cyl, hcyl, stack, move"));
-        p.sendMessage(Msg.c("<gray>Zwischenablage: <white>copy, cut, paste [-a], rotate, flip, clearclipboard"));
+        p.sendMessage(Msg.c("<gray>Zwischenablage: <white>copy, cut, paste [-a], rotate, flip, clearclipboard, schem load|save|list"));
         p.sendMessage(Msg.c("<gray>Sonstiges: <white>undo [n], redo [n], count, jumpto, up"));
         p.sendMessage(Msg.c("<gray>Muster: <white>stone  |  50%stone,50%dirt  |  hand  |  oak_stairs[facing=north]"));
     }
@@ -195,6 +197,33 @@ public final class EditCommand implements TabExecutor {
                 int axis = d[0] != 0 ? 0 : d[1] != 0 ? 1 : 2;
                 s.clip = edit.flip(s.clip, axis);
                 Msg.ok(p, "Zwischenablage gespiegelt.");
+            }
+            case "schem", "schematic" -> {
+                String sub = arg(a, 0, "//schem <load|save|list> [Name]").toLowerCase(Locale.ROOT);
+                File dir = new File(plugin.getDataFolder(), "schematics");
+                dir.mkdirs();
+                if (sub.equals("list")) {
+                    String[] names = dir.list((d, n) -> n.endsWith(".schem"));
+                    Msg.send(p, "Schematics: <white>" + (names == null || names.length == 0 ? "keine" : String.join(", ", Arrays.stream(names).map(n -> n.substring(0, n.length() - 6)).toList())));
+                    return;
+                }
+                String nm = arg(a, 1, "//schem " + sub + " <Name>").replaceAll("[^A-Za-z0-9_-]", "");
+                if (nm.isEmpty()) throw new IllegalArgumentException("Ungueltiger Name.");
+                File f = new File(dir, nm + ".schem");
+                try {
+                    if (sub.equals("load")) {
+                        if (!f.exists()) throw new IllegalArgumentException("Schematic nicht gefunden: " + nm + " (//schem list)");
+                        s.clip = Schem.load(f);
+                        int[] sz = s.clip.size();
+                        Msg.ok(p, "Geladen: " + nm + " (" + sz[0] + "x" + sz[1] + "x" + sz[2] + "). <gray>Mit //paste einfuegen, //paste -a ohne Luft.");
+                    } else if (sub.equals("save")) {
+                        if (s.clip == null) throw new IllegalArgumentException("Die Zwischenablage ist leer (//copy).");
+                        Schem.save(f, s.clip);
+                        Msg.ok(p, "Gespeichert als " + nm + ".schem");
+                    } else throw new IllegalArgumentException("//schem <load|save|list> [Name]");
+                } catch (java.io.IOException ex) {
+                    throw new IllegalArgumentException("Datei-Fehler: " + ex.getMessage());
+                }
             }
             case "clearclipboard" -> { s.clip = null; Msg.ok(p, "Zwischenablage geleert."); }
             case "stack" -> {
@@ -391,6 +420,13 @@ public final class EditCommand implements TabExecutor {
             case "stack", "move" -> { if (pos == 2) return match(DIRS, cur); }
             case "rotate" -> { if (pos == 1) return match(List.of("90", "180", "270"), cur); }
             case "paste" -> { return match(List.of("-a"), cur); }
+            case "schem", "schematic" -> {
+                if (pos == 1) return match(List.of("load", "save", "list"), cur);
+                if (pos == 2 && !args[0].equalsIgnoreCase("save")) {
+                    String[] ns = new File(plugin.getDataFolder(), "schematics").list((d, n) -> n.endsWith(".schem"));
+                    if (ns != null) return match(Arrays.stream(ns).map(n -> n.substring(0, n.length() - 6)).toList(), cur);
+                }
+            }
             default -> { }
         }
         return List.of();
