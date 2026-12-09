@@ -310,7 +310,7 @@ public final class SMPCore extends JavaPlugin {
         de.smpcore.commands.SeasonCommand seasonCmd = new de.smpcore.commands.SeasonCommand(this);
         reg("season", seasonCmd);
         reg("seasonnew", seasonCmd);
-        for (String sn : new String[]{"xurosmp-spawn", "xurosmp-afk"}) {
+        for (String sn : new String[]{"xurosmp-spawn", "xurosmp-afk", "xurosmp-leaderboards"}) {
             if (!new java.io.File(getDataFolder(), "schematics/" + sn + ".schem").exists()) saveResource("schematics/" + sn + ".schem", false);
         }
         var ccCmd = new de.smpcore.commands.ChatColorCommand(this);

@@ -37,6 +37,19 @@ public final class HoloCommand implements TabExecutor {
                 if (!(s instanceof Player p) || a.length < 2) { Msg.error(s, "Nutzung: /holo move <id> (an deine Position)"); return true; }
                 Msg.send(s, hm.move(a[1].toLowerCase(Locale.ROOT), p.getLocation().add(0, 1.5, 0)) ? "<green>Verschoben." : "<red>Nicht gefunden.");
             }
+            case "hall" -> {
+                if (!(s instanceof Player p)) { Msg.error(s, "Nur im Spiel."); return true; }
+                // Position = Mittelpunkt der Schematic xurosmp-leaderboards (dort, wo du sie eingefuegt hast)
+                int[][] off = {{-11, -2}, {-9, -7}, {-5, -10}, {0, -11}, {5, -10}, {9, -7}, {11, -2}};
+                String[] types = {"money", "stars", "gems", "kills", "playtime", "clans", "bounty"};
+                int made = 0;
+                for (int i = 0; i < 7; i++) {
+                    String id = "hall-" + types[i];
+                    hm.remove(id);
+                    if (hm.create(id, types[i], p.getLocation().getBlock().getLocation().add(off[i][0] + 0.5, 2.5, off[i][1] + 0.5))) made++;
+                }
+                Msg.ok(s, made + " Leaderboards in der Halle erstellt. <gray>Feinschliff: /holo move <id> (ids: hall-money, hall-stars, ...)");
+            }
             case "refresh" -> { hm.refreshAll(); Msg.ok(s, "Leaderboards aktualisiert."); }
             case "types" -> Msg.send(s, "Typen: <white>" + String.join(", ", HologramManager.TYPES));
             case "interval" -> {
