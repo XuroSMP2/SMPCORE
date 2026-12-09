@@ -310,6 +310,9 @@ public final class SMPCore extends JavaPlugin {
         de.smpcore.commands.SeasonCommand seasonCmd = new de.smpcore.commands.SeasonCommand(this);
         reg("season", seasonCmd);
         reg("seasonnew", seasonCmd);
+        var ccCmd = new de.smpcore.commands.ChatColorCommand(this);
+        reg("chatcolor", ccCmd);
+        getServer().getPluginManager().registerEvents(new de.smpcore.listeners.AnvilColorListener(), this);
         reg("npc", new de.smpcore.commands.NpcCommand(this, npcs));
         reg("rg", new de.smpcore.commands.GuardCommand(this, guard));
         reg("we", editCmd);

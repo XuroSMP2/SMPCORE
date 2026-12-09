@@ -1,7 +1,7 @@
 # ===== StaffLogin =====
 # Wer sich einloggen MUSS:
 #  - Spieler mit einem dieser SMPCore-Raenge (ranks.yml):
-required-ranks: [mod, srmod, admin, sradmin, owner]
+required-ranks: [mod, srmod, admin, sradmin, tester, dev, owner]
 #  - alle OPs
 require-for-ops: true
 #  - alle mit der Permission stafflogin.required

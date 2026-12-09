@@ -23,6 +23,16 @@ public final class RankManager {
         Rank(String id) { this.id = id; }
     }
 
+    /** Alte Rang-IDs (vor den 12 festen Rängen) -> neuer Rang. */
+    public static String legacy(String id) {
+        if (id == null) return null;
+        return switch (id.toLowerCase(Locale.ROOT)) {
+            case "elite", "mvp", "ultra" -> "vip";
+            case "freund" -> "famous";
+            default -> id;
+        };
+    }
+
     private final SMPCore plugin;
     private final Map<String, Rank> ranks = new LinkedHashMap<>();
     private final Map<UUID, PermissionAttachment> attachments = new HashMap<>();

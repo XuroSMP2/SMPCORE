@@ -1,5 +1,5 @@
 # Ränge im Stil der Tab-Liste: fetter Rang-Name + Spielername in passender Farbe.
-# Reihenfolge (oben = wichtigster): OWNER, SRADMIN, ADMIN, SRMOD, MOD, MEDIA, FAMOUS, FREUND, VIP, ULTRA, MVP, ELITE, PREMIUM, SPIELER
+# Genau 12 Ränge (oben = wichtigster): OWNER, DEV, TESTER, SRADMIN, ADMIN, SRMOD, MOD, FAMOUS, MEDIA, VIP, PREMIUM, SPIELER
 # prefix = Chat-, Tab- und Nametag-Prefix (MiniMessage, Verläufe mit <gradient:#farbe1:#farbe2>). Die Farbe am Ende färbt den Spielernamen.
 # weight = Sortierung in der Tab-Liste (höher = weiter oben)
 # homes / listings = Limits für Homes bzw. AH-Angebote (0 = vom vererbten Rang bzw. config.yml)
@@ -33,102 +33,61 @@ ranks:
     afk-bonus: 10
     sign-limit: 2
     ec-rows: 3
-    permissions: [smpcore.cmd.trash, smpcore.kit.premium, smpcore.cmd.ptime]
-  elite:
-    display: "<gradient:#ffe259:#ff9500><bold>ELITE</bold></gradient>"
-    prefix: "<dark_gray>[</dark_gray><gradient:#ffe259:#ff9500><bold>ELITE</bold></gradient><dark_gray>]</dark_gray> <#ffd24a>"
-    weight: 20
-    inherits: [premium]
-    homes: 7
-    listings: 20
-    afk-bonus: 20
-    sign-limit: 3
-    ec-rows: 4
-    permissions: [smpcore.cmd.craft, smpcore.kit.elite, smpcore.cmd.skull]
-  mvp:
-    display: "<gradient:#ff4b4b:#ff9a3c><bold>MVP</bold></gradient>"
-    prefix: "<dark_gray>[</dark_gray><gradient:#ff4b4b:#ff9a3c><bold>MVP</bold></gradient><dark_gray>]</dark_gray> <#ff6b5a>"
-    weight: 30
-    inherits: [elite]
-    homes: 10
-    listings: 25
-    afk-bonus: 30
-    sign-limit: 5
-    ec-rows: 4
-    permissions: [smpcore.cmd.ec, smpcore.kit.mvp, smpcore.cmd.rename]
-  ultra:
-    display: "<gradient:#e040ff:#6a5cff><bold>ULTRA</bold></gradient>"
-    prefix: "<dark_gray>[</dark_gray><gradient:#e040ff:#6a5cff><bold>ULTRA</bold></gradient><dark_gray>]</dark_gray> <#d27bff>"
-    weight: 40
-    inherits: [mvp]
-    homes: 15
-    listings: 30
-    afk-bonus: 40
-    sign-limit: 8
-    ec-rows: 5
-    permissions: [smpcore.cmd.feed, smpcore.kit.ultra, smpcore.cmd.repair]
+    permissions: [smpcore.cmd.trash, smpcore.kit.premium, smpcore.cmd.ptime, smpcore.cmd.skull, smpcore.color.chat, smpcore.color.anvil]
   vip:
     display: "<gradient:#55ccff:#4a7bff><bold>VIP</bold></gradient>"
     prefix: "<dark_gray>[</dark_gray><gradient:#55ccff:#4a7bff><bold>VIP</bold></gradient><dark_gray>]</dark_gray> <#6fd2ff>"
-    weight: 50
-    inherits: [ultra]
-    homes: 20
-    listings: 40
-    afk-bonus: 50
-    sign-limit: 12
-    ec-rows: 6
-    permissions: [smpcore.cmd.fly, smpcore.cmd.heal, smpcore.kit.vip]
-  freund:
-    display: "<gradient:#2ee6a8:#1fa2ff><bold>♥ FREUND</bold></gradient>"
-    prefix: "<dark_gray>[</dark_gray><gradient:#2ee6a8:#1fa2ff><bold>♥ FREUND</bold></gradient><dark_gray>]</dark_gray> <#5ff0c0>"
-    weight: 55
-    inherits: [vip]
-    homes: 20
-    listings: 40
-    afk-bonus: 50
-    sign-limit: 12
-    permissions: [smpcore.cmd.ptime]
-  famous:
-    display: "<gradient:#ff0080:#ffd000><bold>★ FAMOUS</bold></gradient>"
-    prefix: "<dark_gray>[</dark_gray><gradient:#ff0080:#ffd000><bold>★ FAMOUS</bold></gradient><dark_gray>]</dark_gray> <#ff7ab0>"
-    weight: 58
-    inherits: [freund]
-    homes: 22
-    listings: 45
-    afk-bonus: 55
-    sign-limit: 15
-    permissions: []
+    weight: 20
+    inherits: [premium]
+    homes: 10
+    listings: 25
+    afk-bonus: 25
+    sign-limit: 5
+    ec-rows: 5
+    permissions: [smpcore.cmd.craft, smpcore.cmd.rename, smpcore.cmd.fly, smpcore.cmd.heal, smpcore.kit.vip, smpcore.color.format, smpcore.color.anvil.format]
   media:
     display: "<gradient:#ff3fa4:#ff7a5c><bold>MEDIA</bold></gradient>"
     prefix: "<dark_gray>[</dark_gray><gradient:#ff3fa4:#ff7a5c><bold>MEDIA</bold></gradient><dark_gray>]</dark_gray> <#ff6fb5>"
-    weight: 60
+    weight: 30
     inherits: [vip]
+    homes: 15
+    listings: 35
+    afk-bonus: 40
+    sign-limit: 10
+    ec-rows: 6
+    permissions: [smpcore.cmd.live, smpcore.cmd.ec, smpcore.cmd.feed, smpcore.cmd.repair, smpcore.color.hex, smpcore.color.anvil.hex]
+  famous:
+    display: "<gradient:#ff0080:#ffd000><bold>★ FAMOUS</bold></gradient>"
+    prefix: "<dark_gray>[</dark_gray><gradient:#ff0080:#ffd000><bold>★ FAMOUS</bold></gradient><dark_gray>]</dark_gray> <#ff7ab0>"
+    weight: 40
+    inherits: [media]
     homes: 20
-    listings: 40
-    afk-bonus: 50
-    sign-limit: 12
-    permissions: [smpcore.cmd.live]
+    listings: 45
+    afk-bonus: 55
+    sign-limit: 15
+    ec-rows: 6
+    permissions: [smpcore.cmd.ptime]
   mod:
     display: "<gradient:#00e5ff:#00b0ff><bold>MOD</bold></gradient>"
     prefix: "<dark_gray>[</dark_gray><gradient:#00e5ff:#00b0ff><bold>MOD</bold></gradient><dark_gray>]</dark_gray> <#4df0ff>"
-    weight: 70
-    inherits: [media]
+    weight: 50
+    inherits: [famous]
     homes: 25
     listings: 50
     sign-limit: 20
-    permissions: [smpcore.tp.bypass, smpcore.cmd.vanish, smpcore.cmd.heal, smpcore.cmd.feed, smpcore.cmd.fly, smpcore.kit.staff, smpcore.cmd.announce, smpcore.cmd.mute, smpcore.cmd.freeze, smpcore.cmd.clearchat, smpcore.cmd.ban, smpcore.cmd.lookup]
+    permissions: [smpcore.tp.bypass, smpcore.cmd.vanish, smpcore.kit.staff, smpcore.cmd.announce, smpcore.cmd.mute, smpcore.cmd.freeze, smpcore.cmd.clearchat, smpcore.cmd.ban, smpcore.cmd.lookup]
   srmod:
     display: "<gradient:#00c2d6:#0077b6><bold>SRMOD</bold></gradient>"
     prefix: "<dark_gray>[</dark_gray><gradient:#00c2d6:#0077b6><bold>SRMOD</bold></gradient><dark_gray>]</dark_gray> <#2fb8d8>"
-    weight: 80
+    weight: 60
     inherits: [mod]
     homes: 30
     sign-limit: 30
-    permissions: [smpcore.cmd.others, smpcore.cmd.craft, smpcore.cmd.ec, smpcore.cmd.invsee, smpcore.cmd.ecsee, smpcore.cmd.gm]
+    permissions: [smpcore.cmd.others, smpcore.cmd.invsee, smpcore.cmd.ecsee, smpcore.cmd.gm]
   admin:
     display: "<gradient:#ff7a2a:#ff3b3b><bold>✦ ADMIN</bold></gradient>"
     prefix: "<dark_gray>[</dark_gray><gradient:#ff7a2a:#ff3b3b><bold>✦ ADMIN</bold></gradient><dark_gray>]</dark_gray> <#ff8f4a>"
-    weight: 90
+    weight: 70
     inherits: [srmod]
     homes: 50
     listings: 100
@@ -137,12 +96,24 @@ ranks:
   sradmin:
     display: "<gradient:#ff3b3b:#b00020><bold>✦ SRADMIN</bold></gradient>"
     prefix: "<dark_gray>[</dark_gray><gradient:#ff3b3b:#b00020><bold>✦ SRADMIN</bold></gradient><dark_gray>]</dark_gray> <#ff5a5a>"
-    weight: 95
+    weight: 80
     inherits: [admin]
+    permissions: []
+  tester:
+    display: "<gradient:#a6ff00:#00c853><bold>⚒ TESTER</bold></gradient>"
+    prefix: "<dark_gray>[</dark_gray><gradient:#a6ff00:#00c853><bold>⚒ TESTER</bold></gradient><dark_gray>]</dark_gray> <#b6ff3a>"
+    weight: 90
+    inherits: [sradmin]
+    permissions: []
+  dev:
+    display: "<gradient:#00ffa2:#00a8ff><bold>⌘ DEV</bold></gradient>"
+    prefix: "<dark_gray>[</dark_gray><gradient:#00ffa2:#00a8ff><bold>⌘ DEV</bold></gradient><dark_gray>]</dark_gray> <#2dffb8>"
+    weight: 95
+    inherits: [tester]
     permissions: []
   owner:
     display: "<gradient:#ff1a1a:#7a0000><bold>♛ OWNER</bold></gradient>"
     prefix: "<dark_gray>[</dark_gray><gradient:#ff1a1a:#7a0000><bold>♛ OWNER</bold></gradient><dark_gray>]</dark_gray> <#ff3030>"
     weight: 100
-    inherits: [sradmin]
+    inherits: [dev]
     permissions: [smpcore.spoof, smpcore.spoof.admin]

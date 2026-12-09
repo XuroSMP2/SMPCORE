@@ -47,7 +47,7 @@ public final class DataManager {
                 d.lastDaily = c.getLong("lastDaily");
                 d.dailyStreak = c.getInt("dailyStreak");
                 d.scoreboardOff = c.getBoolean("scoreboardOff");
-                d.rank = c.getString("rank");
+                d.rank = de.smpcore.rank.RankManager.legacy(c.getString("rank"));
                 d.rankUntil = c.getLong("rankUntil");
                 d.lastSeen = c.getLong("lastSeen");
                 d.signDay = c.getLong("signDay");

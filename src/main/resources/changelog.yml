@@ -1,5 +1,18 @@
 # /changelog - neueste Version zuerst. Nach Aenderungen /smpcore reload.
 entries:
+  - version: "1.8"
+    date: "09.12.2026"
+    title: "12 Ränge, Chat- und Amboss-Farben"
+    sections:
+      - name: "Neu"
+        items:
+          - "Genau 12 Ränge: Spieler, Premium, VIP, Media, Famous, Mod, SrMod, Admin, SrAdmin, Tester, Dev, Owner"
+          - "Chat-Farben: &a, &l und &#rrggbb in Nachrichten, je nach Rang"
+          - "/chatcolor: eigene Standardfarbe für deine Chat-Nachrichten"
+          - "Amboss-Farben: beim Umbenennen &-Codes nutzen, je nach Rang"
+      - name: "Geändert"
+        items:
+          - "ELITE, MVP und ULTRA sind jetzt VIP, FREUND ist jetzt FAMOUS (automatisch umgestellt)"
   - version: "1.7"
     date: "09.12.2026"
     title: "Seasons und mehr Einstellungen"

@@ -31,6 +31,15 @@ public final class ChatListener implements Listener {
             Bukkit.getScheduler().runTask(plugin, () -> plugin.clans().sendChat(p, msg));
             return;
         }
+        // Chat-Farben: &a, &l, &#rrggbb je nach Rang, plus /chatcolor
+        String raw = PlainTextComponentSerializer.plainText().serialize(e.message());
+        de.smpcore.util.ColorText.Allowed ca = de.smpcore.util.ColorText.chat(p);
+        net.kyori.adventure.text.Component msgC = ca.any() ? de.smpcore.util.ColorText.parse(raw, ca) : e.message();
+        if (ca.any()) {
+            net.kyori.adventure.text.format.TextColor tc = de.smpcore.commands.ChatColorCommand.of(plugin, p);
+            if (tc != null) msgC = net.kyori.adventure.text.Component.empty().color(tc).append(msgC);
+            e.message(msgC);
+        }
         if (!plugin.getConfig().getBoolean("chat.rank-format", true)) return;
         RankManager.Rank r = plugin.ranks().rankOf(p.getUniqueId());
         String prefix = (clan == null ? "" : plugin.clans().tagPrefix(clan)) + (r == null ? "" : r.prefix);

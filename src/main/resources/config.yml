@@ -173,7 +173,7 @@ clans:
   max-members: 10
   # Clan-Tag-Farbe: Leader mit diesem Rang oder niedriger dürfen nur die 16 normalen Farben (/clan color rot),
   # Leader mit höherem Rang zusätzlich Farbverläufe (/clan color verlauf feuer | verlauf #ff0000 #ffcc00).
-  solid-color-max-rank: elite
+  solid-color-max-rank: premium
 
 # Automatischer Keyall: alle X Minuten bekommen alle Online-Spieler Keys
 keyall:
@@ -492,7 +492,7 @@ web-api:
 # /spoof - nur für den Owner (Permission smpcore.spoof, im Owner-Rang in ranks.yml enthalten)
 spoof:
   allowed-players: []                      # optional: nur diese Namen dürfen spoofen, z. B. ["DeinName"]. Leer = jeder mit der Permission
-  protected-ranks: [owner, sradmin, admin] # diese Ränge (und OPs) kann nur smpcore.spoof.admin spoofen
+  protected-ranks: [owner, dev, tester, sradmin, admin] # diese Ränge (und OPs) kann nur smpcore.spoof.admin spoofen
 
 # ===== Manhunt (/manhunt <Spieler> <Preis> <Währung> <Zeit>) =====
 # Der Preis wird beim Start abgezogen. Stirbt das Ziel, zeigt der Chat die Damage-Rangliste (Top 3) und zahlt aus.

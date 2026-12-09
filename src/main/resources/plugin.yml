@@ -233,6 +233,10 @@ commands:
     permission: smpcore.admin
   season:
     description: Zeigt die aktuelle Season
+  chatcolor:
+    description: Eigene Chat-Farbe /chatcolor <Farbe|#hex|reset>
+    aliases: [cc]
+    permission: smpcore.color.chat
   seasonnew:
     description: Neue Season starten (setzt alle zurück) /seasonnew <Zahl>
     permission: smpcore.season
@@ -353,6 +357,24 @@ permissions:
   smpcore.season:
     description: Neue Season starten (/seasonnew)
     default: op
+  smpcore.color.chat:
+    description: Farbcodes (&a) im Chat und /chatcolor
+    default: false
+  smpcore.color.format:
+    description: Formatcodes (&l &o &n &m) im Chat
+    default: false
+  smpcore.color.hex:
+    description: Hex-Farben (&#ff8800) im Chat
+    default: false
+  smpcore.color.anvil:
+    description: Farbcodes (&a) beim Umbenennen im Amboss
+    default: false
+  smpcore.color.anvil.format:
+    description: Formatcodes im Amboss
+    default: false
+  smpcore.color.anvil.hex:
+    description: Hex-Farben im Amboss
+    default: false
   smpcore.npc:
     description: NPCs verwalten (/npc)
     default: op
@@ -381,6 +403,12 @@ permissions:
       smpcore.edit: true
       smpcore.guard: true
       smpcore.npc: true
+      smpcore.color.chat: true
+      smpcore.color.format: true
+      smpcore.color.hex: true
+      smpcore.color.anvil: true
+      smpcore.color.anvil.format: true
+      smpcore.color.anvil.hex: true
       smpcore.season: true
       smpcore.guard.bypass: true
       smpcore.edit.unlimited: true
@@ -501,9 +529,6 @@ permissions:
     children:
       smpcore.kit.starter: true
       smpcore.kit.premium: true
-      smpcore.kit.elite: true
-      smpcore.kit.mvp: true
-      smpcore.kit.ultra: true
       smpcore.kit.vip: true
       smpcore.kit.staff: true
   smpcore.kit.starter:
@@ -511,15 +536,6 @@ permissions:
     default: op
   smpcore.kit.premium:
     description: PREMIUM-Kit
-    default: op
-  smpcore.kit.elite:
-    description: ELITE-Kit
-    default: op
-  smpcore.kit.mvp:
-    description: MVP-Kit
-    default: op
-  smpcore.kit.ultra:
-    description: ULTRA-Kit
     default: op
   smpcore.kit.vip:
     description: VIP-Kit

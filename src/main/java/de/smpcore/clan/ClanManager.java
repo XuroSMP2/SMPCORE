@@ -148,7 +148,7 @@ public final class ClanManager {
     /** Darf der Leader dieses Clans Farbverläufe nutzen? (Rang höher als clans.solid-color-max-rank, Standard: höher als ELITE) */
     public boolean gradientAllowed(Clan c) {
         var lr = plugin.ranks().rankOf(c.leader);
-        var max = plugin.ranks().get(plugin.getConfig().getString("clans.solid-color-max-rank", "elite"));
+        var max = plugin.ranks().get(plugin.getConfig().getString("clans.solid-color-max-rank", "premium"));
         if (lr == null) return false;
         return max == null || lr.weight > max.weight;
     }
@@ -177,7 +177,7 @@ public final class ClanManager {
         String a = spec[0].toLowerCase(Locale.ROOT).replace("ü", "ue").replace("ß", "ss").replace("ä", "ae").replace("ö", "oe");
         if (a.equals("reset")) { c.color = ""; save(true); return null; }
         if (a.equals("verlauf") || a.equals("gradient")) {
-            if (!gradientAllowed(c)) return "Farbverläufe gibt es erst ab einem höheren Rang des Leaders (über " + plugin.getConfig().getString("clans.solid-color-max-rank", "elite").toUpperCase(Locale.ROOT) + ").";
+            if (!gradientAllowed(c)) return "Farbverläufe gibt es erst ab einem höheren Rang des Leaders (über " + plugin.getConfig().getString("clans.solid-color-max-rank", "premium").toUpperCase(Locale.ROOT) + ").";
             String[] g;
             if (spec.length == 2 && GRADIENTS.containsKey(spec[1].toLowerCase(Locale.ROOT))) g = GRADIENTS.get(spec[1].toLowerCase(Locale.ROOT));
             else if (spec.length == 3 && spec[1].matches("#[0-9a-fA-F]{6}") && spec[2].matches("#[0-9a-fA-F]{6}")) g = new String[]{spec[1].toLowerCase(Locale.ROOT), spec[2].toLowerCase(Locale.ROOT)};
