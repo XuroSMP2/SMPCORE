@@ -71,7 +71,7 @@ public final class HoloCommand implements TabExecutor {
 
     @Override
     public List<String> onTabComplete(CommandSender s, Command c, String label, String[] a) {
-        if (a.length == 1) return Players.complete(a[0], List.of("create", "remove", "move", "list", "types", "refresh", "interval"));
+        if (a.length == 1) return Players.complete(a[0], List.of("create", "remove", "move", "list", "types", "refresh", "interval", "hall"));
         if (a.length == 2 && List.of("remove", "move").contains(a[0].toLowerCase(Locale.ROOT))) return Players.complete(a[1], new ArrayList<>(plugin.holograms().ids()));
         if (a.length == 3 && a[0].equalsIgnoreCase("create")) return Players.complete(a[2], HologramManager.TYPES);
         return List.of();
