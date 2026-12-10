@@ -90,11 +90,13 @@ public final class SeasonManager implements Listener {
         if (r("keys", true)) lines.add("Keys");
         if (r("kits", true)) lines.add("Kit-Cooldowns");
         if (r("upgrades", true)) lines.add("Upgrades");
-        if (r("homes", false)) lines.add("Homes");
+        if (r("homes", true)) lines.add("Homes");
+        if (r("rank", true)) lines.add("Ränge (Team-Ränge bleiben)");
+        if (r("clans", true)) lines.add("Clans");
         if (r("bounties", true)) lines.add("Kopfgelder");
         if (r("auction", true)) lines.add("Auktionshaus-Angebote");
-        if (r("wipe-enderchests", false)) lines.add("Endertruhen");
-        if (r("wipe-inventories", false)) lines.add("Inventare");
+        if (r("wipe-enderchests", true)) lines.add("Endertruhen");
+        if (r("wipe-inventories", true)) lines.add("Inventare");
         for (String l : lines) by.sendMessage(Msg.c("<gray> • <white>" + l));
         by.sendMessage(Msg.c("<gray>Vorher wird automatisch ein <white>Backup <gray>angelegt und die Bestenliste gespeichert."));
         by.sendMessage(Msg.c("<red><bold>Das lässt sich nicht rückgängig machen (nur über das Backup).</bold>"));
@@ -129,7 +131,7 @@ public final class SeasonManager implements Listener {
         List<String> topTime = top(all, Comparator.comparingLong((PlayerData d) -> d.playtime).reversed(), d -> Num.duration(d.playtime * 1000));
 
         // 3. Spieler zuruecksetzen
-        boolean wipeInv = r("wipe-inventories", false), wipeEc = r("wipe-enderchests", false);
+        boolean wipeInv = r("wipe-inventories", true), wipeEc = r("wipe-enderchests", true);
         List<String> startCmds = plugin.getConfig().getStringList("season.start-commands");
         for (PlayerData d : all) {
             if (r("money", true)) d.money = startMoney();
@@ -143,9 +145,11 @@ public final class SeasonManager implements Listener {
             if (r("keys", true)) d.keys.clear();
             if (r("kits", true)) d.kitUsed.clear();
             if (r("upgrades", true)) d.upgrades.clear();
-            if (r("homes", false)) { d.homes.clear(); d.homeShares.clear(); }
+            if (r("homes", true)) { d.homes.clear(); d.homeShares.clear(); }
+            if (r("rank", true) && d.rank != null && !plugin.getConfig().getStringList("season.keep-ranks").contains(d.rank.toLowerCase())) { d.rank = null; d.rankUntil = 0; }
             if ((wipeInv || wipeEc || !startCmds.isEmpty()) && Bukkit.getPlayer(d.uuid) == null) pending.add(d.uuid);
         }
+        if (r("clans", true)) { plugin.clans().clearAll(); plugin.clans().save(false); }
         if (r("bounties", true)) { plugin.bounties().clearAll(); plugin.bounties().save(false); }
         if (r("auction", true)) { plugin.auctions().clearAll(); plugin.auctions().save(false); }
         if (wipeEc) { plugin.enderChests().clearAll(); plugin.enderChests().save(false); }
@@ -222,7 +226,7 @@ public final class SeasonManager implements Listener {
         if (!pending.contains(p.getUniqueId())) return;
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (!p.isOnline() || !pending.remove(p.getUniqueId())) return;
-            applyPlayer(p, r("wipe-inventories", false), r("wipe-enderchests", false), plugin.getConfig().getStringList("season.start-commands"));
+            applyPlayer(p, r("wipe-inventories", true), r("wipe-enderchests", true), plugin.getConfig().getStringList("season.start-commands"));
             save(null);
         }, 20L);
     }

@@ -15,6 +15,7 @@ entries:
           - "Neue Spawn-Insel in Lila, Gold und Blackstone: xurosmp-island mit Spawn-Platz, vier Bergen, Schlangenwegen, Leuchtturm, Portal-Bogen und Steg"
       - name: "Geändert"
         items:
+          - "Neue Season: Es bleiben nur noch deine Gems (und Team-Ränge). Alles andere startet bei null, auch Ränge, Homes, Clans, Endertruhe und Inventar"
           - "ELITE, MVP und ULTRA sind jetzt VIP, FREUND ist jetzt FAMOUS (automatisch umgestellt)"
   - version: "1.7"
     date: "09.12.2026"

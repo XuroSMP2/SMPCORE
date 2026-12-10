@@ -642,11 +642,12 @@ season:
   start-gems: 0            # nur wenn reset.gems: true
   start-commands: []       # Befehle (Konsole) pro Spieler nach dem Reset, %player% = Name. Offline-Spieler bekommen sie beim naechsten Login
   # Beispiel: start-commands: ["crate key give %player% weihnachten 1"]
+  keep-ranks: [mod, srmod, admin, sradmin, tester, dev, owner]   # diese Raenge bleiben beim Reset
   reset:
     money: true
     bank: true
     stars: true
-    gems: false            # Gems sind gekauft: standardmaessig behalten
+    gems: false            # Gems bleiben immer erhalten (nur Gems!)
     kills: true
     deaths: true
     playtime: true
@@ -654,8 +655,10 @@ season:
     keys: true
     kits: true             # Kit-Cooldowns
     upgrades: true
-    homes: false
+    homes: true
+    rank: true             # Spieler-Raenge zuruecksetzen (siehe keep-ranks)
+    clans: true
     bounties: true
     auction: true          # Auktionshaus-Angebote (Items gehen verloren, Backup bleibt)
-    wipe-enderchests: false
-    wipe-inventories: false   # Achtung: loescht Inventar + XP (Offline-Spieler beim naechsten Login)
+    wipe-enderchests: true
+    wipe-inventories: true    # Achtung: loescht Inventar + XP (Offline-Spieler beim naechsten Login)

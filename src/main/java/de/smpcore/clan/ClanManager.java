@@ -57,6 +57,9 @@ public final class ClanManager {
         this.file = new File(plugin.getDataFolder(), "clans.yml");
     }
 
+    /** Season-Reset: alle Clans aufloesen. */
+    public void clearAll() { clans.clear(); byPlayer.clear(); invites.clear(); clanChat.clear(); }
+
     // ---------------------------------------------------------- Laden / Speichern
     public void load() {
         clans.clear();
