@@ -95,6 +95,7 @@ public final class SeasonManager implements Listener {
         if (r("clans", true)) lines.add("Clans");
         if (r("bounties", true)) lines.add("Kopfgelder");
         if (r("auction", true)) lines.add("Auktionshaus-Angebote");
+        if (r("world", true)) lines.add("Welt (neue Karte mit neuem Seed, die alte wird gesichert, der Server startet neu)");
         if (r("wipe-enderchests", true)) lines.add("Endertruhen");
         if (r("wipe-inventories", true)) lines.add("Inventare");
         for (String l : lines) by.sendMessage(Msg.c("<gray> • <white>" + l));
@@ -185,6 +186,68 @@ public final class SeasonManager implements Listener {
         }
         Msg.ok(by, "Season " + n + " gestartet. <gray>Backup: <white>" + Msg.esc(backup));
         plugin.getLogger().info("[Season] Season " + old + " -> " + n + " durch " + by.getName() + ", Backup: " + backup);
+        if (r("world", true)) resetWorld(old);
+    }
+
+    // ------------------------------------------------------------------ Welt
+
+    /**
+     * Neue Welt: Die Ordner aller Welten werden beim Herunterfahren nach season-worlds/season-<alt>/ verschoben
+     * (nicht geloescht). Beim naechsten Start erzeugt Paper automatisch neue Welten.
+     * Dafuer faehrt der Server nach 20 Sekunden herunter (der Hoster/das Startskript muss ihn neu starten).
+     */
+    private void resetWorld(int old) {
+        List<File> folders = new ArrayList<>();
+        for (org.bukkit.World w : Bukkit.getWorlds()) {
+            File f = w.getWorldFolder().getAbsoluteFile();
+            if (!folders.contains(f)) folders.add(f);
+        }
+        File root = Bukkit.getWorldContainer().getAbsoluteFile();
+        File target = new File(root, "season-worlds/season-" + old + "-" + new SimpleDateFormat("yyyyMMdd-HHmmss").format(new Date()));
+        YamlConfiguration m = new YamlConfiguration();
+        List<String> names = new ArrayList<>();
+        for (File f : folders) names.add(f.getName());
+        m.set("old-season", old);
+        m.set("moved-to", target.getPath());
+        m.set("folders", names);
+        try { m.save(new File(plugin.getDataFolder(), "world-reset.yml")); } catch (IOException ignored) { }
+
+        // Wartungsmodus nur im Speicher an (Config-Datei bleibt unveraendert), damit niemand vor dem Herunterfahren joint
+        plugin.getConfig().set("maintenance", true);
+
+        Bukkit.broadcast(Msg.c("<red><bold>Neue Welt!</bold> <gray>Der Server startet in <white>20 Sekunden <gray>neu und erzeugt die Karte für Season " + current + " neu."));
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            for (Player p : Bukkit.getOnlinePlayers())
+                p.kick(Msg.c("<gold>Season " + current + " beginnt!\n<gray>Der Server startet mit einer neuen Welt neu.\n<gray>Gleich wieder joinen."));
+            for (org.bukkit.World w : Bukkit.getWorlds()) w.setAutoSave(true);
+            registerMoveHook(folders, target);
+            Bukkit.getScheduler().runTaskLater(plugin, Bukkit::shutdown, 40L);
+        }, 20L * 20);
+    }
+
+    /** Verschiebt die Welten erst, wenn der Server-Thread komplett beendet ist (Welten sind dann gespeichert). */
+    private void registerMoveHook(List<File> folders, File target) {
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            try {
+                long end = System.currentTimeMillis() + 180_000;
+                boolean found = false;
+                while (System.currentTimeMillis() < end) {
+                    boolean alive = false;
+                    for (Thread t : Thread.getAllStackTraces().keySet())
+                        if (t.getName().equals("Server thread") && t.isAlive()) { alive = true; found = true; }
+                    if (!alive) break;
+                    Thread.sleep(500);
+                }
+                if (!found) Thread.sleep(15_000);
+                Thread.sleep(1500);
+                Files.createDirectories(target.toPath());
+                for (File f : folders) {
+                    if (f.exists()) Files.move(f.toPath(), new File(target, f.getName()).toPath(), StandardCopyOption.REPLACE_EXISTING);
+                }
+            } catch (Exception ex) {
+                System.err.println("[SMPCore] Welt-Reset fehlgeschlagen: " + ex);
+            }
+        }, "SMPCore-WorldReset"));
     }
 
     private interface Fmt { String of(PlayerData d); }
