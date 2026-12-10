@@ -47,12 +47,23 @@ public final class Schem {
         }
         EditManager.Clip c = new EditManager.Clip();
         int total = w * h * l;
-        c.rx = new int[total]; c.ry = new int[total]; c.rz = new int[total];
-        c.data = new BlockData[total]; c.states = new org.bukkit.block.BlockState[total];
+        int cap = total;
+        if (total > 1_000_000) {
+            cap = 0; int p2 = 0;
+            for (int i = 0; i < total; i++) {
+                int v2 = 0, sh = 0, b2;
+                do { b2 = data[p2++]; v2 |= (b2 & 0x7F) << sh; sh += 7; } while ((b2 & 0x80) != 0);
+                if (!(v2 < byId.length && byId[v2] != null && byId[v2].getMaterial().isAir())) cap++;
+            }
+        }
+        c.rx = new int[cap]; c.ry = new int[cap]; c.rz = new int[cap];
+        c.data = new BlockData[cap]; c.states = new org.bukkit.block.BlockState[cap];
+        boolean skipAir = total > 1_000_000;   // grosse Bauten (Inseln): Luft weglassen, spart Speicher
         int pos = 0, n = 0;
         for (int i = 0; i < total; i++) {
             int v = 0, shift = 0, b;
             do { b = data[pos++]; v |= (b & 0x7F) << shift; shift += 7; } while ((b & 0x80) != 0);
+            if (skipAir && v < byId.length && byId[v] != null && byId[v].getMaterial().isAir()) continue;
             int y = i / (w * l), z = (i % (w * l)) / w, x = (i % (w * l)) % w;
             c.rx[n] = x + off[0]; c.ry[n] = y + off[1]; c.rz[n] = z + off[2];
             c.data[n] = v < byId.length && byId[v] != null ? byId[v] : Bukkit.createBlockData(org.bukkit.Material.AIR);

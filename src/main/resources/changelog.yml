@@ -12,6 +12,7 @@ entries:
           - "Amboss-Farben: beim Umbenennen &-Codes nutzen, je nach Rang"
           - "Team: //schem load, save und list für .schem-Dateien (auch WorldEdit-kompatibel)"
           - "Fertige Bauten für Spawn und AFK-Area: xurosmp-spawn, xurosmp-afk und xurosmp-leaderboards (Halle mit 7 Bestenlisten, /holo hall)"
+          - "Neue Spawn-Insel: xurosmp-island mit Spawn-Platz, vier Bergen, Wegen, Leuchtturm, Portal-Bogen und Steg"
       - name: "Geändert"
         items:
           - "ELITE, MVP und ULTRA sind jetzt VIP, FREUND ist jetzt FAMOUS (automatisch umgestellt)"
