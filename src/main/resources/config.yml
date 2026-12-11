@@ -658,6 +658,7 @@ season:
     homes: true
     rank: true             # Spieler-Raenge zuruecksetzen (siehe keep-ranks)
     clans: true
+    battlepass: true       # Battle-Pass-Fortschritt und Premium-Pass zuruecksetzen
     bounties: true
     auction: true          # Auktionshaus-Angebote (Items gehen verloren, Backup bleibt)
     world: true            # NEUE WELT: Server faehrt nach 20 s herunter, die Welt-Ordner werden nach season-worlds/ verschoben (Backup), beim Neustart entsteht eine neue Karte. Der Server muss automatisch neu starten. Kein level-seed in server.properties setzen, sonst gleicher Seed!

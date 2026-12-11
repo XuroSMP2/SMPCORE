@@ -93,6 +93,7 @@ public final class SeasonManager implements Listener {
         if (r("homes", true)) lines.add("Homes");
         if (r("rank", true)) lines.add("Ränge (Team-Ränge bleiben)");
         if (r("clans", true)) lines.add("Clans");
+        if (r("battlepass", true)) lines.add("Battle Pass (Fortschritt und Premium-Pass)");
         if (r("bounties", true)) lines.add("Kopfgelder");
         if (r("auction", true)) lines.add("Auktionshaus-Angebote");
         if (r("world", true)) lines.add("Welt (neue Karte mit neuem Seed, die alte wird gesichert, der Server startet neu)");
@@ -151,6 +152,7 @@ public final class SeasonManager implements Listener {
             if ((wipeInv || wipeEc || !startCmds.isEmpty()) && Bukkit.getPlayer(d.uuid) == null) pending.add(d.uuid);
         }
         if (r("clans", true)) { plugin.clans().clearAll(); plugin.clans().save(false); }
+        if (r("battlepass", true)) { plugin.battlePass().clearAll(); plugin.battlePass().save(false); }
         if (r("bounties", true)) { plugin.bounties().clearAll(); plugin.bounties().save(false); }
         if (r("auction", true)) { plugin.auctions().clearAll(); plugin.auctions().save(false); }
         if (wipeEc) { plugin.enderChests().clearAll(); plugin.enderChests().save(false); }
