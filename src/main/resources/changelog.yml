@@ -6,7 +6,7 @@ entries:
     sections:
       - name: "Neu"
         items:
-          - "/sign zeigt jetzt den Rang des Signierenden, und der Rand der Item-Info hat die Farbe des Ranges (mit Resource-Pack)"
+          - "/sign zeigt jetzt \"Signiert von <Rang> <Name>\", und der Rand der Item-Info hat die Farbe des Ranges (mit Resource-Pack)"
           - "/fly kann nur noch der Owner nutzen"
           - "/seasonnew erzeugt jetzt auch eine neue Welt: der Server startet neu, die alte Karte wird gesichert"
           - "Genau 12 Ränge: Spieler, Premium, VIP, Media, Famous, Mod, SrMod, Admin, SrAdmin, Tester, Dev, Owner"

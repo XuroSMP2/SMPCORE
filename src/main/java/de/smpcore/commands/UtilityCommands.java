@@ -160,8 +160,7 @@ public final class UtilityCommands implements TabExecutor {
         lore.add(Component.empty());
         de.smpcore.rank.RankManager.Rank rk = plugin.ranks().rankOf(p.getUniqueId());
         String rkName = rk != null && !rk.display.isEmpty() ? rk.display : "<gray>Spieler";
-        lore.add(Msg.item("<gray>Signiert von <white>" + Msg.esc(p.getName()) + " <dark_gray>" + LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))));
-        lore.add(Msg.item("<gray>Rang: " + rkName));
+        lore.add(Msg.item("<gray>Signiert von " + rkName + " <white>" + Msg.esc(p.getName())));
         if (!text.isEmpty()) lore.add(Msg.item("<gray>\"<white>" + Msg.esc(text) + "<gray>\""));
         meta.lore(lore);
         meta.getPersistentDataContainer().set(key, PersistentDataType.STRING, p.getName());
