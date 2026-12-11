@@ -1,0 +1,666 @@
+# ===== SMPCore =====
+server-name: COVESMP          # Platzhalter %server%
+server-ip: covesmp.daronlo.com # Platzhalter %ip% (klein) und %IP% (GROSS) in Scoreboard und TAB
+number-comma: true              # true = 48,64M (deutsch) | false = 48.64M
+
+# Chat-Prefix pro Befehl: "AH ▸", "HOME ▸", "ORDER ▸" ... (maximal 5 Zeichen, MiniMessage-Farben erlaubt)
+# Bedrock-Hinweis: Falls "▸" bei Bedrock-Spielern nicht angezeigt wird, hier z.B. auf "»" ändern.
+prefix-format: "<aqua><bold>%tag%</bold> <dark_gray>▸ <gray>"
+prefixes:
+  default: "SMP"
+  advent: "ADVNT"
+  xmas: "XMAS"
+  gift: "GIFT"
+  meta: "META"
+  changelog: "NEWS"
+  report: "REPORT"
+  balance: "MONEY"
+  pay: "PAY"
+  eco: "ECO"
+  crystals: "STARS"
+  crystalshop: "STARS"
+  gems: "GEMS"
+  gemshop: "GEMS"
+  top: "TOP"
+  shop: "SHOP"
+  sell: "SELL"
+  ah: "AH"
+  bounty: "BNTY"
+  crate: "KEYS"
+  keyall: "KEYS"
+  adminpanel: "ADMIN"
+  smpcore: "SMP"
+  rank: "RANK"
+  bank: "BANK"
+  verify: "LINK"
+  spoof: "SPOOF"
+  upgrades: "UP"
+  manhunt: "HUNT"
+  combat: "PVP"
+  spawner: "SPAWN"
+  tool: "TOOL"
+  spawn: "SPAWN"
+  setspawn: "SPAWN"
+  sethome: "HOME"
+  home: "HOME"
+  delhome: "HOME"
+  homes: "HOME"
+  tpa: "TPA"
+  tpaccept: "TPA"
+  tpdeny: "TPA"
+  rtp: "RTP"
+  daily: "DAILY"
+  stats: "STATS"
+  scoreboard: "SB"
+  afk: "AFK"
+  clan: "CLAN"
+  order: "ORDER"
+  warp: "WARP"
+  setwarp: "WARP"
+  delwarp: "WARP"
+  kit: "KIT"
+  back: "BACK"
+  msg: "MSG"
+  r: "MSG"
+  heal: "HEAL"
+  feed: "FEED"
+  fly: "FLY"
+  craft: "CRAFT"
+  ec: "EC"
+  trash: "TRASH"
+  vanish: "HIDE"
+  info: "INFO"
+  dim: "DIM"
+  sign: "SIGN"
+  live: "LIVE"
+  holo: "HOLO"
+  announce: "NEWS"
+  border: "BORD"
+  battlepass: "PASS"
+  pass: "PASS"
+  farmmode: "FARM"
+  hat: "HAT"
+  repair: "FIX"
+  near: "NEAR"
+  seen: "SEEN"
+  rules: "RULES"
+  web: "WEB"
+  market: "MARKT"
+  discord: "DC"
+  bossbar: "BAR"
+  wiki: "WIKI"
+  tpahere: "TPA"
+  invsee: "SEE"
+  ecsee: "SEE"
+  gm: "GM"
+  freeze: "FREEZ"
+  mute: "MUTE"
+  unmute: "MUTE"
+  clearchat: "CHAT"
+  skull: "SKULL"
+  rename: "NAME"
+  ptime: "TIME"
+  smptools: "TOOLS"
+
+# Floodgate/Geyser: Prefix für Bedrock-Namen (Standard ".")
+bedrock-prefix: "."
+
+# Diese Items werden NIE in Shops (/shop, Stars-Shop, Gem-Shop) und Crates angeboten.
+# Elytra gibt es so nur im End, im Auktionshaus (/ah) und über Orders (/order).
+shop-blacklist: [ELYTRA]
+
+# Dimensionen manuell öffnen/schließen (auch im Admin Panel oder per /dimension <nether|end> <on|off>)
+dimensions:
+  nether: true
+  end: true
+
+# /sign: Item in der Hand signieren. Standard 1x pro Tag, Ränge können mehr (sign-limit in ranks.yml)
+sign:
+  daily-limit: 1
+
+# Wartungsmodus: nur Spieler mit smpcore.admin dürfen joinen (auch im Admin Panel schaltbar)
+maintenance: true
+
+chat:
+  rank-format: true   # Rang-Prefix im Chat
+
+# Features an/aus (geht auch im Admin Panel)
+features:
+  settings: true
+  shop: true
+  auction: true
+  bounty: true
+  crates: true
+  scoreboard: true
+  orders: true
+  bank: true
+  combat: true
+  spoof: true
+  upgrades: true
+  manhunt: true
+
+economy:
+  starting-money: 1000
+  starting-crystals: 0     # Stars = AFK-Währung
+  starting-gems: 0         # Gems = Store-Währung
+  # Geld-Audit: Gutschriften ab diesem Betrag landen in plugins/SMPCore/economy-audit.log (Zeit, Spieler, Betrag, Auslöser im Code).
+  audit-threshold: 1000000 # 0 = Audit aus
+  audit-alarm: 1000000000  # ab diesem Betrag Warnung im Chat an online Admins
+
+# Stars = AFK-Währung (verdient in der AFK-Zone, ausgegeben im Stars-Shop /crystalshop).
+# Optional zusätzlich pro Kill / Spielzeit (Standard: aus):
+crystals:
+  per-kill: 0
+  anti-farm-minutes: 10
+  playtime-minutes: 0
+  playtime-amount: 1
+
+# AFK-Zone: Admin setzt sie mit /afk pos1, /afk pos2, /afk setspawn. Spieler kommen mit /afk hin.
+afk:
+  block-material: DIAMOND_BLOCK   # Material des AFK-Blocks (Upgrade afk-block)
+  enabled: true
+  interval-seconds: 60     # alle X Sekunden in der Zone
+  crystals: 1              # Stars pro Intervall (Rang-Bonus siehe ranks.yml: afk-bonus)
+
+# Clans
+# Zeitlich begrenzte Ränge: Tage pro Rang (0/fehlt = dauerhaft). PREMIUM gilt normal 30 Tage, Kauf im Gem-Shop verlängert um 30 Tage.
+# Admins können per /rank set <Spieler> <Rang> [Tage|perm] davon abweichen.
+rank-duration-days:
+  premium: 30
+
+clans:
+  create-cost: 50000
+  max-members: 10
+  # Clan-Tag-Farbe: Leader mit diesem Rang oder niedriger dürfen nur die 16 normalen Farben (/clan color rot),
+  # Leader mit höherem Rang zusätzlich Farbverläufe (/clan color verlauf feuer | verlauf #ff0000 #ffcc00).
+  solid-color-max-rank: premium
+
+# Automatischer Keyall: alle X Minuten bekommen alle Online-Spieler Keys
+keyall:
+  enabled: true
+  interval-minutes: 60
+  crate: common
+  amount: 1
+
+auction:
+  max-listings: 10          # Standard, Ränge können das in ranks.yml überschreiben
+  duration-hours: 48
+  tax-percent: 5
+  min-price: 1
+  max-price: 1000000000000
+
+bounty:
+  min-amount: 1000
+
+crates:
+  broadcast-chance-below: 5.0   # Gewinne mit weniger als X% Chance werden gebroadcastet
+
+teleport:
+  delay-seconds: 3
+
+homes:
+  max-shares: 5   # mit wie vielen Spielern ein Home geteilt werden darf (/home share)
+  max: 3                    # Standard, Ränge können das in ranks.yml überschreiben
+
+rtp:
+  cooldown-seconds: 60
+  worlds:
+    overworld: {enabled: true, world: world, min-radius: 500, max-radius: 5000}
+    nether: {enabled: false, world: world_nether, min-radius: 200, max-radius: 2000}   # manuell freischalten: enabled: true (oder Admin Panel)
+    end: {enabled: false, world: world_the_end, min-radius: 1000, max-radius: 3000}
+
+
+daily:
+  money: 500
+  streak-bonus: 100      # pro Streak-Tag zusätzlich
+  max-streak: 7
+  crystals: 0          # Stars sind AFK-Währung, daher standardmäßig 0
+
+# Orders (Kaufaufträge): /order. Geld wird beim Erstellen reserviert, Lieferanten werden sofort bezahlt.
+orders:
+  input: SIGN            # SIGN = Eingabe per Schild (auch Bedrock), CHAT = per Chat
+  max-per-player: 5
+  duration-hours: 72
+  min-price: 0.01
+  max-amount: 2304
+  blacklist: [BEDROCK, BARRIER, COMMAND_BLOCK, CHAIN_COMMAND_BLOCK, REPEATING_COMMAND_BLOCK, STRUCTURE_BLOCK, STRUCTURE_VOID, JIGSAW, DEBUG_STICK, SPAWNER, LIGHT]
+
+# Eigene TAB-Liste: Header/Footer, Name mit [CLAN] + Rang-Prefix (+ roter Punkt bei /live), Sortierung nach Rang.
+# nametag-prefix: Rang-Prefix auch über dem Kopf. Platzhalter wie beim Scoreboard.
+tab:
+  enabled: true
+  nametag-prefix: true
+  nametag-clan: true           # Clan-Tag links neben dem Namen über dem Kopf
+  name-color: "<white>"
+  header:
+  - ""
+  - "%logo%"
+  - ""
+  - "<green>%online% Spieler <gray>(%ping%ms)"
+  - ""
+  footer:
+  - ""
+  - "<#46EBFF>C<#43E4FD>O<#41DDFC>V<#3FD6FB>E<#3DCFFA>S<#3AC8F9>M<#38C1F8>P<#36BAF7>.<#34B3F6>D<#32ACF5>A<#2FA5F3>R<#2D9EF2>O<#2B97F1>N<#2990F0>L<#2689EF>O<#2482EE>.<#227BED>C<#2074EC>O<#1E6EEB>M"
+  - ""
+
+# Announcer: automatische Chat-Nachrichten
+announcer:
+  enabled: true
+  interval-seconds: 300
+  messages:
+    - "<yellow>Tipp: <gray>Mit <white>/afk <gray>verdienst du Stars in der AFK-Zone!"
+    - "<yellow>Tipp: <gray>Im <white>/shop <gray>kannst du kaufen und verkaufen."
+    - "<yellow>Tipp: <gray>Mit <white>/order <gray>bestellst du Items zu deinem Preis."
+    - "<yellow>Tipp: <gray>Gründe einen Clan mit <white>/clan<gray>!"
+    - "<yellow>Tipp: <gray>Hol dir kostenlose Kits mit <white>/kit<gray>."
+
+# Scoreboard im CoveSMP-Look.
+# Platzhalter: %player% %money% %gems% %crystals% %kills% %deaths% %playtime% %online% %max% %bounty% %ping% %rank% %keyall% %clan% %server% %ip% %IP%
+# Stars = %crystals% (AFK-Währung).
+scoreboard:
+  title: "%i_sblogo%"
+  lines:
+  - "%i_money% <white>Geld <green>%money%"
+  - "%i_gems% <white>Gems <light_purple>%gems%"
+  - "%i_stars% <white>Stars <yellow>%crystals%"
+  - "%i_kills% <white>Kills <gold>%kills%"
+  - "%i_deaths% <white>Tode <red>%deaths%"
+  - "%i_clan% <white>Clan <yellow>%clan%"
+  - "%i_ping% <white>Ping <green>%ping%ms"
+  - "%i_keyall% <white>Keyall <aqua>%keyall%"
+  - "%i_time% <white>Spielzeit <green>%playtime%"
+  - "<#46EBFF>C<#43E4FD>O<#41DDFC>V<#3FD6FB>E<#3DCFFA>S<#3AC8F9>M<#38C1F8>P<#36BAF7>.<#34B3F6>D<#32ACF5>A<#2FA5F3>R<#2D9EF2>O<#2B97F1>N<#2990F0>L<#2689EF>O<#2482EE>.<#227BED>C<#2074EC>O<#1E6EEB>M"
+  - "<green>%online%/%max%"
+
+# ===== Jedes Item verkaufbar =====
+# Items ohne festen Preis in shop.yml bekommen automatisch einen Preis (nach Art des Items).
+sell:
+  all-items: true
+  multiplier: 3.0          # alle Auto-Preise x Faktor (Items sind dreimal so viel wert)
+  default-price: 1.0       # Preis für alles, was keine Regel trifft (wird ebenfalls mit multiplier malgenommen)
+  overrides:               # feste Preise pro Stück (ohne multiplier). Gelten vor shop.yml und den Auto-Preisen.
+    # --- Farm-Meta ---
+    CACTUS: 21             # Kaktusfarm-Meta
+    GREEN_DYE: 42          # Kaktus im Ofen geschmolzen = doppelter Erlös
+    SUGAR_CANE: 4
+    WHEAT: 3
+    CARROT: 4
+    POTATO: 4
+    BEETROOT: 3
+    MELON_SLICE: 2.5
+    PUMPKIN: 8
+    NETHER_WART: 7
+    COCOA_BEANS: 4
+    SWEET_BERRIES: 3
+    BAMBOO: 1
+    KELP: 1.5
+    HONEY_BOTTLE: 20
+    HAY_BLOCK: 27
+    # --- Erze & Mineralien ---
+    COAL: 10
+    COAL_BLOCK: 90
+    CHARCOAL: 6
+    RAW_COPPER: 7
+    COPPER_INGOT: 9
+    COPPER_BLOCK: 81
+    RAW_IRON: 28
+    IRON_INGOT: 32
+    IRON_NUGGET: 3.5
+    IRON_BLOCK: 288
+    RAW_GOLD: 55
+    GOLD_INGOT: 65
+    GOLD_NUGGET: 7
+    GOLD_BLOCK: 585
+    REDSTONE: 6
+    REDSTONE_BLOCK: 54
+    LAPIS_LAZULI: 8
+    LAPIS_BLOCK: 72
+    QUARTZ: 10
+    QUARTZ_BLOCK: 40
+    AMETHYST_SHARD: 12
+    DIAMOND: 220
+    DIAMOND_BLOCK: 1980
+    EMERALD: 160
+    EMERALD_BLOCK: 1440
+    ANCIENT_DEBRIS: 1500
+    NETHERITE_SCRAP: 1250
+    NETHERITE_INGOT: 5500
+    NETHERITE_BLOCK: 49500
+    OBSIDIAN: 12
+    CRYING_OBSIDIAN: 40
+    GLOWSTONE_DUST: 8
+    GLOWSTONE: 32
+    # --- Mob-Drops ---
+    BONE: 5
+    GUNPOWDER: 18
+    STRING: 6
+    SPIDER_EYE: 6
+    ROTTEN_FLESH: 2
+    SLIME_BALL: 12
+    MAGMA_CREAM: 18
+    ENDER_PEARL: 60
+    BLAZE_ROD: 45
+    GHAST_TEAR: 120
+    PHANTOM_MEMBRANE: 45
+    PRISMARINE_SHARD: 10
+    PRISMARINE_CRYSTALS: 14
+    SHULKER_SHELL: 550
+    ECHO_SHARD: 220
+    WITHER_SKELETON_SKULL: 2200
+    NETHER_STAR: 3500
+    EXPERIENCE_BOTTLE: 35
+  blacklist: []            # Items, die nie verkaufbar sind, z.B. [ENDER_CHEST]
+
+# ===== /live =====
+live:
+  dot: "<red>●"
+  announce-cooldown-minutes: 10
+  allowed-domains: [twitch.tv, youtube.com, youtu.be, kick.com, tiktok.com]
+
+# ===== Leaderboard-Hologramme (/holo) =====
+holograms:
+  update-minutes: 30       # auch per /holo interval <Minuten>
+
+# ===== Farm-Modus (/farmmode): Stein = XP, Erze = Stars =====
+farmmode:
+  enabled: true
+  stone-xp: 2
+  max-stars-per-day: 3000
+  stone: [STONE, COBBLESTONE, DEEPSLATE, COBBLED_DEEPSLATE, ANDESITE, DIORITE, GRANITE, TUFF, NETHERRACK, BASALT, BLACKSTONE, END_STONE]
+  ores:                    # Stars pro Erz (gilt auch für die DEEPSLATE-Variante)
+    COAL: 1
+    COPPER: 1
+    IRON: 2
+    GOLD: 3
+    NETHER_GOLD: 2
+    REDSTONE: 2
+    LAPIS: 3
+    NETHER_QUARTZ: 2
+    EMERALD: 6
+    DIAMOND: 8
+    ANCIENT_DEBRIS: 15
+
+near:
+  radius: 100
+repair:
+  cooldown-seconds: 3600
+
+# ===== /wiki und /rules =====
+links:
+  wiki: ""                 # z.B. https://dein-wiki.netlify.app
+  web: ""                  # /web   - Website, z.B. https://xurosmp.netlify.app
+  market: ""               # /market - XuroMarket, z.B. https://xuromarket.netlify.app
+  discord: ""              # /discord - Einladungslink, z.B. https://discord.gg/xxxx
+rules:
+  - "<gray>1. <white>Allgemeines: Mit dem Beitritt akzeptierst du die Regeln. Anweisungen des Teams sind zu befolgen. Regellücken auszunutzen ist ebenfalls ein Verstoß."
+  - "<gray>2. <white>Community: Respekt, keine Beleidigungen, Mobbing oder Diskriminierung. Griefing bleibt im Spiel, keine Drohungen oder Beleidigungen deswegen. Kein Spam."
+  - "<gray>3. <white>Gameplay: Keine Cheats, Hacks, X-Ray oder unerlaubte Mods. Bugs und Exploits nicht ausnutzen, sondern melden. Keine Lag-Farmen."
+  - "<gray>4. <white>Griefing ist erlaubt: Fremde Bauten dürfen zerstört und geplündert werden, das Team stellt nichts wieder her. Nicht erlaubt: Griefing mit Cheats oder Lag-Maschinen sowie Schäden an Spawn, Warps und Team-Bauten."
+  - "<gray>5. <white>PvP: Überall erlaubt, außer in gekennzeichneten Bereichen. Kein Spawnkilling, kein Combat-Logging. Items aus Kisten und Todesdrops dürfen genommen werden."
+  - "<gray>6. <white>Handel: Fair und freiwillig. Kein Betrug, keine duplizierten Items oder Exploit-Ressourcen, keine Preismanipulation."
+  - "<gray>7. <white>Discord: Die Discord-Regeln gelten zusätzlich. Keine Werbung, keine schädlichen Links, keine privaten Daten anderer."
+  - "<gray>8. <white>Accounts: Kein Ban-Umgehen mit Zweitaccounts, keine fremden Accounts nutzen, keine Manipulation von Plugins."
+  - "<gray>9. <white>Inhalte: Keine pornografischen, extremen, illegalen oder diskriminierenden Inhalte oder Links."
+  - "<gray>10. <white>Support: Probleme per Ticket oder an das Team melden. Strafen nicht öffentlich diskutieren."
+  - "<gray>11. <white>Strafen: Verwarnung, Timeout, Kick, temporärer oder permanenter Bann je nach Schwere."
+  - "<gray>Gilt auch auf Discord. Alle Regeln im Wortlaut: <white>/wiki"
+
+# ===== Spezial-Tools (/smptools give <Spieler> <Tool> [Zeit]) =====
+# Ohne Zeitangabe gehen die Tools nach dieser Zeit kaputt. Format: 3d, 12h, 1d12h, 30m; 0 = unbegrenzt.
+tools:
+  default-duration: 3d
+
+# ===== Endertruhe =====
+# Reihen je Rang stehen in ranks.yml (ec-rows). Standard für Ränge ohne Angabe:
+enderchest:
+  default-rows: 3
+
+# ===== Resource-Pack (nur Java; Bedrock-Spieler bekommen automatisch die Unicode-Fallbacks) =====
+# 1. Pack-ZIP (resourcepack/CoveSMP-Pack.zip) irgendwo mit DIREKTEM Download-Link hosten (z.B. GitHub: Raw-Link der Datei im öffentlichen Repo)
+# 2. url und sha1 (steht in resourcepack/SHA1.txt) hier eintragen, enabled auf true
+# Das Pack enthält: lila "Crystal"-Ausrüstung, rote/orange Hammer/Excavator, Scoreboard-Icons und TAB-Logo.
+resourcepack:
+  enabled: true
+  url: "https://raw.githubusercontent.com/XuroSMP2/SMPCORE/main/resourcepack/CoveSMP-Pack.zip"
+  sha1: "79f742a1e138b2b8f9aaff8737a8fee4874daae3"
+  force: false
+  # Weihnachts-Pack: bei CoveSMP nicht genutzt.
+  xmas: {enabled: false, url: "", sha1: ""}
+  prompt: "<yellow>CoveSMP Resource-Pack: schönere Tools, Scoreboard und TAB-Liste!"
+  logo: {glyph: "\uE100", fallback: "<#46EBFF>⚓ <#46EBFF>C<#3FD6FB>O<#38C1F8>V<#32ACF5>E<#2B97F1>S<#2482EE>M<#1E6EEB>P <#1E6EEB>⚓"}
+  icons:
+    sblogo: {glyph: "\uE101", fallback: "<#46EBFF>C<#3FD6FB>O<#38C1F8>V<#32ACF5>E<#2B97F1>S<#2482EE>M<#1E6EEB>P"}
+    money: {glyph: "\uE000", fallback: "<green>$"}
+    gems: {glyph: "\uE001", fallback: "<light_purple>♦"}
+    stars: {glyph: "\uE002", fallback: "<yellow>★"}
+    kills: {glyph: "\uE003", fallback: "<gray>⚔"}
+    deaths: {glyph: "\uE004", fallback: "<dark_red>☠"}
+    clan: {glyph: "\uE005", fallback: "<gold>⚑"}
+    ping: {glyph: "\uE006", fallback: "<aqua>⚡"}
+    keyall: {glyph: "\uE007", fallback: "<aqua>✦"}
+    time: {glyph: "\uE008", fallback: "<green>⌚"}
+
+# ===== Bankkonten (/bank) =====
+# Geld auf dem Konto ist sicher vor dem Tod und kann nicht per /pay verschickt werden. Zinsen gibt es für aktive Spieler.
+bank:
+  max-balance: 0              # max. Guthaben pro Konto (0 = unbegrenzt)
+  interest-percent: 1.0       # Zinsen pro Auszahlung in Prozent (0 = keine Zinsen)
+  interest-minutes: 60        # alle X Minuten
+  interest-max: 25000         # max. Zinsen pro Auszahlung und Spieler (0 = kein Limit)
+  interest-min-balance: 100   # erst ab diesem Guthaben gibt es Zinsen
+  interest-active-days: 7     # nur Spieler, die in den letzten X Tagen online waren, bekommen Zinsen
+  max-accounts: 3             # zusätzliche (teilbare) Konten pro Spieler: /bank create <Name>
+  account-create-cost: 5000   # Bargeld-Preis für ein zusätzliches Konto (0 = gratis)
+  max-members: 5              # Mitglieder pro geteiltem Konto: /bank share <Konto> <Spieler>
+
+# ===== Combat-Tag =====
+# Wer kämpft, ist X Sekunden im Kampf: Befehle (inkl. Teleports/Menüs) gesperrt, Ausloggen = Tod mit Item-Verlust.
+# Bypass: Permission smpcore.combat.bypass (Team). Creative/Spectator/Vanish werden nicht getaggt.
+combat:
+  duration-seconds: 15
+  kill-on-logout: true
+  disabled-worlds: []
+  allowed-commands: [msg, tell, w, whisper, r, reply, m, t, helpop, report, ignore, discord, rules]
+
+# ===== Web-API (schreibgeschützt, für Websites) =====
+# Endpoints (Header X-API-Key nötig):
+#   GET /api/status | /api/players/online | /api/top/{money|crystals|gems|kills|deaths|playtime}?limit=10
+#   GET /api/player/{name|uuid} | /api/clans | /api/clans/{name}
+# Zum Aktivieren: enabled auf true und api-key auf einen langen Zufallswert (min. 16 Zeichen) setzen, dann /smpcore reload oder Neustart.
+# Den Port (Standard 8085) in der Firewall/beim Hoster freigeben. Besser: über Reverse-Proxy mit HTTPS ausliefern.
+# WICHTIG: Den Key nie im Browser-JavaScript verwenden – Aufrufe immer vom Server deiner Website aus machen.
+web-api:
+  enabled: false
+  api-key: "HIER-EINEN-LANGEN-ZUFALLSKEY-EINTRAGEN"
+  bind: "0.0.0.0"            # "127.0.0.1" = nur lokal (z. B. Website läuft auf demselben Server / Reverse-Proxy)
+  port: 8085
+  refresh-seconds: 30        # wie oft die Daten aktualisiert werden
+  max-top: 50                # max. Einträge pro Bestenliste im Cache
+  rate-limit-per-minute: 120 # pro IP
+  cors-origin: ""            # z. B. "https://deine-seite.de" (nur nötig, wenn der Browser direkt zugreift)
+  trust-proxy: false         # true = X-Forwarded-For für das Rate-Limit nutzen (nur hinter eigenem Reverse-Proxy!)
+  # Push-Modus (empfohlen, wenn der Hoster keinen Extra-Port erlaubt): Der Server SENDET die Daten per HTTPS an deine Website.
+  # Dafür muss KEIN Port offen sein. 'enabled' (oben) kann dann auf false bleiben. Nutzt denselben api-key.
+  push:
+    enabled: false
+    url: ""   # XuroWeb (leer lassen, wenn nicht genutzt)
+    market-url: ""           # XuroMarket, z. B. "https://DEIN-MARKT.netlify.app/api/ingest" (AH, Orders, Preise, Vermögen, RTP)
+    interval-seconds: 120    # min. 30; Netlify Free: nicht zu klein wählen
+    inventory-seconds: 90    # wie oft das Inventar verknüpfter Spieler (/verify) aktualisiert wird (min. 30, nur bei Änderungen)
+    max-players: 3000        # so viele Spieler (nach Spielzeit) werden für die Spielersuche mitgeschickt
+
+# /spoof - nur für den Owner (Permission smpcore.spoof, im Owner-Rang in ranks.yml enthalten)
+spoof:
+  allowed-players: []                      # optional: nur diese Namen dürfen spoofen, z. B. ["DeinName"]. Leer = jeder mit der Permission
+  protected-ranks: [owner, dev, tester, sradmin, admin] # diese Ränge (und OPs) kann nur smpcore.spoof.admin spoofen
+
+# ===== Manhunt (/manhunt <Spieler> <Preis> <Währung> <Zeit>) =====
+# Der Preis wird beim Start abgezogen. Stirbt das Ziel, zeigt der Chat die Damage-Rangliste (Top 3) und zahlt aus.
+# Läuft die Zeit ab (oder niemand hat Damage gemacht), bekommt der Auftraggeber alles zurück.
+manhunt:
+  payout-split: [50, 30, 20]   # Prozent für Platz 1/2/3, z. B. [100] = alles an Platz 1
+  max-duration: 1d
+  min-money: 1000
+  min-stars: 10
+  min-gems: 5
+
+# ===== Bans (/ban, /tempban, /unban, /lookup, /banlist) =====
+# Mods (Permission smpcore.cmd.ban) dürfen nur zeitlich bis mod-max-duration bannen; dauerhaft nur mit smpcore.ban.permanent (Admins).
+ban:
+  mod-max-duration: 7d
+  require-reason: true
+  broadcast: true          # false = Bans nur dem Team anzeigen
+  appeal-text: ""          # z. B. "Entbannung: discord.gg/..." (steht im Kick-Bildschirm)
+
+# End Crystals: eigenes, schweres Crafting-Rezept (formlos: Reihenfolge im Crafting-Gitter egal, max. 9 Zutaten).
+# Funktioniert auch ohne diesen Block mit den Standardwerten unten. items = MATERIAL:Anzahl
+endcrystal-recipe:
+  enabled: true
+  remove-vanilla: true     # Vanilla-Rezept (Glas + Ghast-Träne + Enderauge) entfernen
+  amount: 1
+  items: ["NETHERITE_SCRAP:3", "DIAMOND:2", "GHAST_TEAR:1", "GLASS:2", "ENDER_EYE:1"]
+
+# Anti-Piechart / Anti-Base-Finding. Das F3-Piechart läuft im Client; serverseitig lässt es sich nur abmildern:
+#  - reduced-debug-info: F3 zeigt keine Koordinaten und keine Chunk-Infos
+#  - max-view-distance: begrenzte Sichtweite für Nicht-Admins (je weniger Chunks der Client hat, desto weniger kann er auswerten). 0 = aus
+# Ausnahme: Permission smpcore.admin oder smpcore.antipiechart.bypass
+anti-piechart:
+  enabled: true
+  reduced-debug-info: true
+  max-view-distance: 10
+
+
+# /settings: persönliche Einstellungen (Monster-Spawns, Scoreboard, Kontostand unter dem Namen, Nachrichten, TPA, Pay, Nachtsicht).
+# Feature an/aus: features.settings. Nachtsicht braucht die Permission smpcore.settings.nightvision.
+settings:
+  mobspawn-radius: 64          # Spieler in diesem Umkreis zählen für "Monster-Spawns aus"
+  # Text unter dem Namen. %i_money% / %i_deaths% = Pack-Icons (Fallback Emoji ohne Pack)
+  belowname-format: "%i_money% <green>{balance} <dark_gray>| <red>%i_deaths% {bounty}"
+  balance-below-name: true     # Kontostand unter dem Namen (jeder Spieler kann es in /settings aus-/einschalten)
+
+# ===== Weihnachten =====
+# Adventskalender: startet automatisch am 1. Dezember. Türchen N lässt sich NUR am N. Dezember öffnen (kein Nachholen).
+# Belohnungen pro Türchen: advent.yml.  Testen als Admin: /advent admin date 2026-12-05  (zurück: /advent admin date off)
+advent:
+  enabled: true
+  timezone: "Europe/Berlin"
+  test-date: ""
+xmas:
+  enabled: true            # Saison automatisch 27.11. bis 06.01.
+  snow: true               # Schneeflocken um die Spieler (pro Spieler abschaltbar: /xmas snow)
+  gift-enabled: true       # /gift <Spieler>
+  crate: "weihnachten"     # wird automatisch angelegt, falls sie fehlt (Platzieren: /crate set weihnachten)
+  bescherung-time: "18:00" # Heiligabend: alle Online-Spieler bekommen Keys + Gems
+  bescherung-keys: 3
+  bescherung-gems: 25
+
+# ---------------------------------------------------------------- Spawner-Optik (Resource Pack noetig)
+# Item + Block sehen aus wie ein Spawner-Kaefig mit dem Mob-Kopf auf den Seiten.
+# Ohne Resource Pack custom-model auf false stellen, dann bleibt alles Vanilla.
+spawner:
+  custom-model: true     # Spawner-Item mit Kopf-Modell (item_model)
+  head-display: true     # platzierte Spawner zeigen die Koepfe (Item-Display)
+
+autosell:
+  interval-seconds: 5    # wie oft Autosell-Kisten (z.B. per Trichter befuellt) verkaufen
+
+# ---------------------------------------------------------------- Gems kaufen (/gems)
+gems:
+  buy-enabled: true
+  price-money: 1000000     # 1 Gem kostet so viel Ingame-Geld (1m = 1 Gem)
+  max-per-purchase: 1000
+  packs: [1, 5, 10, 25, 50, 100]
+
+report:
+  cooldown-seconds: 60
+
+changelog:
+  website: ""
+
+# ---------------------------------------------------------------- Edit-System (//wand, //set, //copy ...)
+edit:
+  enabled: true
+  wand: WOODEN_AXE          # Item der Edit-Wand
+  max-blocks: 500000        # max. Bloecke pro Aktion (smpcore.edit.unlimited ignoriert das)
+  max-radius: 64            # max. Radius fuer Kugel/Zylinder
+  history: 20               # so viele Aktionen koennen mit //undo zurueckgenommen werden
+  budget-ms: 25             # Millisekunden pro Tick, die das Setzen von Bloecken nutzen darf
+  disabled-worlds: []       # Welten, in denen Edit gesperrt ist
+
+# ---------------------------------------------------------------- Regionen-Schutz (/rg)
+guard:
+  enabled: true
+  # Automatische Zonen rund um /spawn und /afk (der Spawn bzw. AFK-Spawn muss gesetzt sein).
+  # Gelten ueberall im Umkreis (alle Hoehen). Eigene Regionen (/rg) haben Vorrang (priority hoeher als -10).
+  # build-protection: true = nur Team darf im Umkreis bauen/abbauen/Kisten oeffnen. false = nur die Flags unten gelten.
+  # flags: deny/allow, alle Flags siehe /rg flags
+  zones:
+    spawn:
+      enabled: true
+      radius: 1000
+      priority: -10
+      build-protection: false
+      flags:
+        pvp: deny
+        mob-damage: deny
+        mob-spawning: deny
+        mob-grief: deny
+        creeper-explosion: deny
+        tnt: deny
+        explosions: deny
+        fire-spread: deny
+        fall-damage: deny
+        hunger: deny
+    afk:
+      enabled: true
+      radius: 2500
+      priority: -10
+      build-protection: false
+      flags:
+        pvp: deny
+        mob-damage: deny
+        mob-spawning: deny
+        mob-grief: deny
+        creeper-explosion: deny
+        tnt: deny
+        explosions: deny
+        fire-spread: deny
+        fall-damage: deny
+        hunger: deny
+
+# ---------------------------------------------------------------- NPCs (/npc)
+npc:
+  look-range: 6      # NPCs drehen sich zum naechsten Spieler in diesem Umkreis
+
+# ---------------------------------------------------------------- Seasons (/seasonnew <Zahl>)
+# /seasonnew 5 zeigt, was passiert; /seasonnew 5 confirm startet Season 5 (Backup in plugins/SMPCore/backups/).
+# Platzhalter %season% fuer Scoreboard/TAB.
+season:
+  start-number: 1          # Nummer der ersten Season (nur beim allerersten Start)
+  start-money: 1000        # Geld nach dem Reset (leer lassen = economy.starting-money)
+  start-stars: 0
+  start-gems: 0            # nur wenn reset.gems: true
+  start-commands: []       # Befehle (Konsole) pro Spieler nach dem Reset, %player% = Name. Offline-Spieler bekommen sie beim naechsten Login
+  # Beispiel: start-commands: ["crate key give %player% weihnachten 1"]
+  keep-ranks: [mod, srmod, admin, sradmin, tester, dev, owner]   # diese Raenge bleiben beim Reset
+  reset:
+    money: true
+    bank: true
+    stars: true
+    gems: false            # Gems bleiben immer erhalten (nur Gems!)
+    kills: true
+    deaths: true
+    playtime: true
+    daily: true            # Daily-Serie
+    keys: true
+    kits: true             # Kit-Cooldowns
+    upgrades: true
+    homes: true
+    rank: true             # Spieler-Raenge zuruecksetzen (siehe keep-ranks)
+    clans: true
+    battlepass: true       # Battle-Pass-Fortschritt und Premium-Pass zuruecksetzen
+    bounties: true
+    auction: true          # Auktionshaus-Angebote (Items gehen verloren, Backup bleibt)
+    world: true            # NEUE WELT: Server faehrt nach 20 s herunter, die Welt-Ordner werden nach season-worlds/ verschoben (Backup), beim Neustart entsteht eine neue Karte. Der Server muss automatisch neu starten. Kein level-seed in server.properties setzen, sonst gleicher Seed!
+    wipe-enderchests: true
+    wipe-inventories: true    # Achtung: loescht Inventar + XP (Offline-Spieler beim naechsten Login)
