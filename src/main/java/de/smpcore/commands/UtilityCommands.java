@@ -158,10 +158,17 @@ public final class UtilityCommands implements TabExecutor {
         }
         List<Component> lore = meta.lore() != null ? new ArrayList<>(meta.lore()) : new ArrayList<>();
         lore.add(Component.empty());
+        de.smpcore.rank.RankManager.Rank rk = plugin.ranks().rankOf(p.getUniqueId());
+        String rkName = rk != null && !rk.display.isEmpty() ? rk.display : "<gray>Spieler";
         lore.add(Msg.item("<gray>Signiert von <white>" + Msg.esc(p.getName()) + " <dark_gray>" + LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))));
+        lore.add(Msg.item("<gray>Rang: " + rkName));
         if (!text.isEmpty()) lore.add(Msg.item("<gray>\"<white>" + Msg.esc(text) + "<gray>\""));
         meta.lore(lore);
         meta.getPersistentDataContainer().set(key, PersistentDataType.STRING, p.getName());
+        if (rk != null) {
+            // farbiger Tooltip-Rand (braucht das Resource-Pack, ohne Pack bleibt der normale Rand)
+            try { meta.setTooltipStyle(new NamespacedKey("xurosmp", rk.id.toLowerCase(java.util.Locale.ROOT))); } catch (Throwable ignored) { }
+        }
         hand.setItemMeta(meta);
         p.getInventory().setItemInMainHand(hand);
         d.signCount++;
