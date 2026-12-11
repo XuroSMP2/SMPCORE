@@ -44,7 +44,7 @@ ranks:
     afk-bonus: 25
     sign-limit: 5
     ec-rows: 5
-    permissions: [smpcore.cmd.craft, smpcore.cmd.rename, smpcore.cmd.fly, smpcore.cmd.heal, smpcore.kit.vip, smpcore.color.format, smpcore.color.anvil.format]
+    permissions: [smpcore.cmd.craft, smpcore.cmd.rename, smpcore.cmd.heal, smpcore.kit.vip, smpcore.color.format, smpcore.color.anvil.format]
   media:
     display: "<gradient:#ff3fa4:#ff7a5c><bold>MEDIA</bold></gradient>"
     prefix: "<dark_gray>[</dark_gray><gradient:#ff3fa4:#ff7a5c><bold>MEDIA</bold></gradient><dark_gray>]</dark_gray> <#ff6fb5>"

@@ -103,7 +103,10 @@ public final class UtilityCommands implements TabExecutor {
                 Msg.send(p, "<green>Gesättigt" + (t.equals(p) ? "." : ": <white>" + Msg.esc(t.getName())));
             }
             case "fly" -> {
-                if (!can(p, "fly")) { Msg.error(p, "Keine Rechte."); return true; }
+                if (d.rank == null || !d.rank.equalsIgnoreCase("owner")) {
+                    if (p.getAllowFlight() && p.getGameMode() == org.bukkit.GameMode.SURVIVAL) { p.setFlying(false); p.setAllowFlight(false); }
+                    Msg.error(p, "/fly ist nur für den Owner."); return true;
+                }
                 boolean on = !p.getAllowFlight();
                 p.setAllowFlight(on);
                 if (!on) p.setFlying(false);

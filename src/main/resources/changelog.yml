@@ -6,6 +6,7 @@ entries:
     sections:
       - name: "Neu"
         items:
+          - "/fly kann nur noch der Owner nutzen"
           - "/seasonnew erzeugt jetzt auch eine neue Welt: der Server startet neu, die alte Karte wird gesichert"
           - "Genau 12 Ränge: Spieler, Premium, VIP, Media, Famous, Mod, SrMod, Admin, SrAdmin, Tester, Dev, Owner"
           - "Chat-Farben: &a, &l und &#rrggbb in Nachrichten, je nach Rang"
