@@ -108,7 +108,7 @@ def main():
             if str(TINT_OLD) in s: files[n] = s.replace(str(TINT_OLD), str(TINT_NEW)).encode()
     files['pack.png'] = pack_icon()
     files['pack.mcmeta'] = json.dumps({"pack": {"pack_format": 75, "min_format": 75, "max_format": 200,
-        "description": "§bCoveSMP §7Ocean-Pack\n§8covesmp.daronlo.com"}}, ensure_ascii=False, indent=2).encode('utf-8')
+        "description": "§bCoveSMP §7Ocean-Pack\n§8covesmp.enderman.cloud"}}, ensure_ascii=False, indent=2).encode('utf-8')
     files.pop('README.txt', None)
     with zipfile.ZipFile(OUT + '.tmp', 'w', zipfile.ZIP_DEFLATED) as z:
         for n in sorted(files):

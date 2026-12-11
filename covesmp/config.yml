@@ -1,6 +1,6 @@
 # ===== SMPCore =====
 server-name: COVESMP          # Platzhalter %server%
-server-ip: covesmp.daronlo.com # Platzhalter %ip% (klein) und %IP% (GROSS) in Scoreboard und TAB
+server-ip: covesmp.enderman.cloud # Platzhalter %ip% (klein) und %IP% (GROSS) in Scoreboard und TAB
 number-comma: true              # true = 48,64M (deutsch) | false = 48.64M
 
 # Chat-Prefix pro Befehl: "AH ▸", "HOME ▸", "ORDER ▸" ... (maximal 5 Zeichen, MiniMessage-Farben erlaubt)
@@ -422,7 +422,7 @@ enderchest:
 resourcepack:
   enabled: true
   url: "https://raw.githubusercontent.com/XuroSMP2/SMPCORE/main/resourcepack/CoveSMP-Pack.zip"
-  sha1: "79f742a1e138b2b8f9aaff8737a8fee4874daae3"
+  sha1: "12acf787afd4c54594fecefeae8b02ce45b78bb4"
   force: false
   # Weihnachts-Pack: bei CoveSMP nicht genutzt.
   xmas: {enabled: false, url: "", sha1: ""}
