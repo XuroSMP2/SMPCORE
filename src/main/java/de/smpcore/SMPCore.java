@@ -88,6 +88,7 @@ public final class SMPCore extends JavaPlugin {
     private de.smpcore.market.MarketManager market;
     private de.smpcore.bank.BankManager bank;
     private de.smpcore.combat.CombatManager combat;
+    private de.smpcore.anticheat.AntiCheat antiCheat;
     private de.smpcore.link.LinkManager link;
     private de.smpcore.spoof.SpoofManager spoof;
     private de.smpcore.upgrade.UpgradeManager upgrades;
@@ -135,6 +136,7 @@ public final class SMPCore extends JavaPlugin {
     public de.smpcore.market.MarketManager market() { return market; }
     public de.smpcore.bank.BankManager bank() { return bank; }
     public de.smpcore.combat.CombatManager combat() { return combat; }
+    public de.smpcore.anticheat.AntiCheat antiCheat() { return antiCheat; }
     public de.smpcore.link.LinkManager link() { return link; }
     public de.smpcore.spoof.SpoofManager spoof() { return spoof; }
     public de.smpcore.upgrade.UpgradeManager upgrades() { return upgrades; }
@@ -249,6 +251,7 @@ public final class SMPCore extends JavaPlugin {
         bank = new de.smpcore.bank.BankManager(this);
         bank.load();
         combat = new de.smpcore.combat.CombatManager(this);
+        antiCheat = new de.smpcore.anticheat.AntiCheat(this);
         link = new de.smpcore.link.LinkManager(this);
         link.load();
         punish = new de.smpcore.staff.PunishManager(this);
@@ -317,6 +320,7 @@ public final class SMPCore extends JavaPlugin {
         reg("chatcolor", ccCmd);
         getServer().getPluginManager().registerEvents(new de.smpcore.listeners.AnvilColorListener(), this);
         reg("npc", new de.smpcore.commands.NpcCommand(this, npcs));
+        reg("ac", new de.smpcore.commands.AntiCheatCommand(this));
         reg("rg", new de.smpcore.commands.GuardCommand(this, guard));
         reg("we", editCmd);
         for (String n : de.smpcore.commands.EditCommand.NAMES) reg("/" + n, editCmd);
@@ -341,6 +345,7 @@ public final class SMPCore extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new EnderChestListener(this), this);
         getServer().getPluginManager().registerEvents(new StaffListener(this), this);
         getServer().getPluginManager().registerEvents(combat, this);
+        getServer().getPluginManager().registerEvents(antiCheat, this);
         getServer().getPluginManager().registerEvents(link, this);
         getServer().getPluginManager().registerEvents(spoof, this);
         getServer().getPluginManager().registerEvents(manhunt, this);
@@ -354,6 +359,7 @@ public final class SMPCore extends JavaPlugin {
         webApi.start();
         bank.start();
         combat.start();
+        antiCheat.start();
         link.start();
         scoreboards.start();
         crates.startParticles();

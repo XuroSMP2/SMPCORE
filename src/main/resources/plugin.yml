@@ -240,6 +240,9 @@ commands:
   seasonnew:
     description: Neue Season starten (setzt alle zurück) /seasonnew <Zahl>
     permission: smpcore.season
+  ac:
+    description: Anticheat (Warnungen, VL ansehen)
+    aliases: [anticheat]
   npc:
     description: NPCs anlegen und verwalten, Hilfe mit /npc
   rg:
@@ -380,6 +383,15 @@ permissions:
   smpcore.npc:
     description: NPCs verwalten (/npc)
     default: op
+  smpcore.anticheat:
+    description: Anticheat-Befehle (/ac)
+    default: op
+  smpcore.anticheat.alerts:
+    description: Anticheat-Warnungen erhalten
+    default: op
+  smpcore.anticheat.bypass:
+    description: Vom Anticheat ausgenommen
+    default: false
   smpcore.guard:
     description: Regionen anlegen und verwalten (/rg)
     default: op
@@ -405,6 +417,8 @@ permissions:
       smpcore.edit: true
       smpcore.guard: true
       smpcore.npc: true
+      smpcore.anticheat: true
+      smpcore.anticheat.alerts: true
       smpcore.color.chat: true
       smpcore.color.format: true
       smpcore.color.hex: true
