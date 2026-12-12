@@ -93,8 +93,8 @@ def main():
     files = {n: src.read(n) for n in src.namelist()}
     src.close()
     lg = logo()
-    files[TEX + 'logo.png'] = png(sized(lg, 256))
-    files[TEX + 'logo_sb.png'] = png(sized(lg, 96))
+    files[TEX + 'logo.png'] = png(lg.resize((256, round(256 * lg.height / lg.width)), Image.LANCZOS))   # Atlas-Limit 256 Pixel
+    files[TEX + 'logo_sb.png'] = png(lg.resize((256, round(256 * lg.height / lg.width)), Image.LANCZOS))
     font = json.loads(files[FONT])
     for p in font['providers']:
         if p.get('file') == 'xurosmp:item/logo.png': p['ascent'], p['height'] = 13, 16

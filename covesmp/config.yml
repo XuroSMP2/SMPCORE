@@ -422,7 +422,7 @@ enderchest:
 resourcepack:
   enabled: true
   url: "https://raw.githubusercontent.com/XuroSMP2/SMPCORE/main/resourcepack/CoveSMP-Pack.zip"
-  sha1: "12acf787afd4c54594fecefeae8b02ce45b78bb4"
+  sha1: "d9edf8a08435cd7e2da43c3dcab2732928755fbd"
   force: false
   # Weihnachts-Pack: bei CoveSMP nicht genutzt.
   xmas: {enabled: false, url: "", sha1: ""}
