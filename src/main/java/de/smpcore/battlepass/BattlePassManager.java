@@ -136,6 +136,9 @@ public final class BattlePassManager {
     /** Neue Season: Fortschritt, Belohnungen und Premium-Status aller Spieler zuruecksetzen. */
     public void clearAll() { players.clear(); }
 
+    /** Fortschritt, Belohnungen und Premium-Status eines Spielers zuruecksetzen. */
+    public void reset(java.util.UUID id) { players.remove(id); }
+
     public void save(boolean async) {
         YamlConfiguration y = new YamlConfiguration();
         for (Map.Entry<UUID, PData> e : players.entrySet()) {
