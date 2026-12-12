@@ -628,6 +628,25 @@ guard:
         fall-damage: deny
         hunger: deny
 
+# ---------------------------------------------------------------- Anticheat (/ac)
+# Eingebauter Basis-Anticheat: Fly, Speed, Reach, KillAura (Blickwinkel), AutoClicker, X-Ray. Warnungen gehen an alle mit smpcore.anticheat.alerts.
+# Ausnahme: smpcore.anticheat.bypass. Creative/Spectator und /fly-Nutzer werden nicht geprueft.
+anticheat:
+  enabled: true
+  alert-vl: 3            # ab diesem Violation Level wird das Team gewarnt
+  kick-vl: 25            # ab diesem VL Kick (0 = nie)
+  kick: true
+  punish-command: ""     # statt Kick, z. B. "tempban %player% 1d Cheating (%check%)"
+  setback: true          # bei Fly/Speed zurueck zur letzten sicheren Stelle
+  vl-decay: 0.5          # VL-Abbau alle 10 Sekunden
+  checks:
+    fly: {enabled: true}
+    speed: {enabled: true, max-bps: 10.5}
+    reach: {enabled: true, max: 4.4}
+    killaura: {enabled: true, max-angle: 75}
+    autoclick: {enabled: true, max-cps: 24}
+    xray: {enabled: true, max-ratio: 0.10}
+
 # ---------------------------------------------------------------- NPCs (/npc)
 npc:
   look-range: 6      # NPCs drehen sich zum naechsten Spieler in diesem Umkreis
