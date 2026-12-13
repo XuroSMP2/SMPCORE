@@ -113,7 +113,7 @@ def patch(old, new, sha_name, desc):
     big, _ = logo(192); sb, _ = logo(256)
     files[T + 'logo.png'] = big; files[T + 'logo_sb.png'] = sb; files[T + 'divider.png'] = divider(); files[T + 'panel.png'] = panel()
     files['assets/minecraft/font/default.json'] = font(sb, big)
-    galaxy(files)
+    pass  # galaxy(files) deaktiviert: lila Netherite + Trim bleibt
     mc = json.loads(files['pack.mcmeta']); mc['pack']['description'] = desc; files['pack.mcmeta'] = json.dumps(mc, ensure_ascii=False, indent=2).encode()
     for n in list(files):
         if n.endswith('.txt') or n.endswith('.md'):
