@@ -1,0 +1,23 @@
+name: SquizyyGuard
+version: ${project.version}
+main: de.squizyy.guard.GuardPlugin
+api-version: "1.21"
+author: SquizyySMP
+description: Serverseitiger Anticheat fuer SquizyySMP (Bewegung, Kampf, Welt)
+commands:
+  guard:
+    description: SquizyyGuard Verwaltung
+    usage: /guard help
+    aliases: [sguard, squizyyguard]
+permissions:
+  squizyyguard.admin:
+    description: Alle Guard-Befehle
+    default: op
+    children:
+      squizyyguard.alerts: true
+  squizyyguard.alerts:
+    description: Warnungen bei Verstoessen sehen
+    default: op
+  squizyyguard.bypass:
+    description: Wird von keiner Pruefung erfasst
+    default: false

@@ -1,0 +1,49 @@
+# SquizyyGuard - Anticheat fuer SquizyySMP
+# Aenderungen mit /guard reload uebernehmen.
+
+# Unter dieser TPS werden Bewegungs- und Reach-Pruefungen pausiert (Serverlag != Cheat)
+min-tps: 17.5
+# Violation Levels sinken um vl-decay alle vl-decay-interval-ticks Ticks
+vl-decay: 0.5
+vl-decay-interval-ticks: 100
+
+alerts:
+  min-vl: 2.0          # ab diesem VL wird an Teammitglieder gemeldet
+  cooldown-ms: 1200    # Mindestabstand zwischen zwei Meldungen pro Spieler
+  format: "<dark_gray>[<gradient:#B14BFF:#FFC83D>Guard</gradient><dark_gray>] <white><player> <gray>→ <gold><check> <dark_gray>(<detail>) <red>VL <vl> <gray><ping>ms"
+
+punish:
+  vl: 30               # Standard-VL fuer eine Strafe (pro Check mit punish-vl ueberschreibbar, 0 = nie)
+  mode: KICK           # KICK | COMMAND | NONE
+  reason: "Unerlaubte Modifikationen (%check%)"
+  commands: []         # bei mode COMMAND, z. B. "tempban %player% 1d %reason%"
+  ban-after: 0         # nach so vielen Strafen ban-command ausfuehren (0 = aus)
+  ban-command: "ban %player% [SquizyyGuard] %reason%"
+
+log:
+  enabled: true        # plugins/SquizyyGuard/logs/violations-DATUM.log
+
+discord:
+  enabled: false
+  webhook-url: ""
+  min-vl: 10
+
+checks:
+  fly:       { enabled: true, weight: 1.0, max-rise: 1.4 }
+  speed:     { enabled: true, weight: 1.0, margin: 1.2 }
+  nofall:    { enabled: true, weight: 1.0 }
+  jesus:     { enabled: true, weight: 1.0 }
+  step:      { enabled: true, weight: 1.0, max-step: 0.8 }
+  timer:     { enabled: true, weight: 1.0, threshold: 500 }
+  noslow:    { enabled: true, weight: 1.0 }
+  phase:     { enabled: true, weight: 1.0 }
+  badpacket: { enabled: true, weight: 1.0, max-move: 12 }
+  reach:     { enabled: true, weight: 1.0, tolerance: 0.25, ping-bonus: 0.6, cancel-margin: 0.5 }
+  killaura:  { enabled: true, weight: 1.0, max-angle: 75 }
+  multiaura: { enabled: true, weight: 1.0, min-targets: 3 }
+  autoclick: { enabled: true, weight: 1.0, max-cps: 22, min-deviation: 7 }
+  fastbreak: { enabled: true, weight: 1.0, factor: 0.7 }
+  nuker:     { enabled: true, weight: 1.0, max-per-tick: 2, max-distance: 7.0 }
+  scaffold:  { enabled: true, weight: 1.0, max-angle: 80 }
+  fastplace: { enabled: true, weight: 1.0, max-per-second: 14 }
+  xray:      { enabled: true, weight: 1.0, sample: 150, min-ores: 4, max-ratio: 0.04 }
