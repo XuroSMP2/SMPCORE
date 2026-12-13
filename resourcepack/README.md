@@ -1,7 +1,7 @@
 # SquizyySMP Resource-Pack
 
 Enthält (Minecraft 1.21.4, Java):
-- lila **Galaxie**-Ausrüstung (Helm, Brustplatte, Hose, Stiefel, Schwert, Axt, Spitzhacke), roter **Hammer**, oranger **Excavator**
+- lila **Squizyy**-Arsenal (Helm, Brustplatte, Hose, Stiefel, Schwert, Axt, Spitzhacke), roter **Squizyy Quake**, oranger **Squizyy Titan**
 - Icons für **Scoreboard** (Geld, Gems, Stars, Kills, Tode, Clan, Ping, Keyall, Zeit) und ein **SQUIZYYSMP-Logo** für die **TAB-Liste**
 
 ## Einrichten

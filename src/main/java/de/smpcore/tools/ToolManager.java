@@ -17,7 +17,7 @@ import org.bukkit.persistence.PersistentDataType;
 import java.io.File;
 import java.util.*;
 
-/** Spezial-Tools (Hammer, Excavator ...), die NxN Blöcke auf einmal abbauen. */
+/** Spezial-Tools (Squizyy Quake, Squizyy Titan ...), die NxN Blöcke auf einmal abbauen. */
 public final class ToolManager {
     public record Tool(String id, Material material, String name, List<String> lore, int size, Map<String, Integer> enchants, int model,
                        String mode, int maxBlocks, boolean leaves, boolean requireLeaves, String equipment, String trimPattern, String trimMaterial, int uses) {

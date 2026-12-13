@@ -19,13 +19,13 @@ entries:
   - icon: SPAWNER
     name: "<gold><bold>Smart-Spawner"
     rating: "<yellow>★★★★☆"
-    lore: ["<gray>Spawner stapeln und mit der", "<gray>Sell-Axt den Loot verkaufen."]
+    lore: ["<gray>Spawner stapeln und mit der", "<gray>Squizyy Midas den Loot verkaufen."]
   - icon: NETHERITE_AXE
-    name: "<green><bold>Sell-Axt"
+    name: "<green><bold>Squizyy Midas"
     rating: "<yellow>★★★★☆"
     lore: ["<gray>Rechtsklick auf Kiste = Inhalt verkauft.", "<dark_gray>250 Nutzungen · Stars-Shop"]
   - icon: NETHERITE_PICKAXE
-    name: "<red><bold>Hammer & Excavator"
+    name: "<red><bold>Quake & Titan"
     rating: "<yellow>★★★☆☆"
     lore: ["<gray>3x3 abbauen spart Zeit beim Minen", "<gray>und Graben."]
   - icon: AMETHYST_SHARD

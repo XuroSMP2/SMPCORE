@@ -8,28 +8,28 @@
 tools:
   hammer:
     material: NETHERITE_PICKAXE
-    name: "<gold><bold>Hammer"
+    name: "<gold><bold>Squizyy Quake"
     lore: ["<gray>Baut 3x3 Blöcke ab", "<dark_gray>Sneaken = nur 1 Block"]
     size: 3
     model: 9
     enchants: {EFFICIENCY: 5, UNBREAKING: 3, MENDING: 1}
   excavator:
     material: NETHERITE_SHOVEL
-    name: "<gold><bold>Excavator"
+    name: "<gold><bold>Squizyy Titan"
     lore: ["<gray>Gräbt 3x3 Blöcke", "<dark_gray>Sneaken = nur 1 Block"]
     size: 3
     model: 10
     enchants: {EFFICIENCY: 5, UNBREAKING: 3, MENDING: 1}
   megahammer:
     material: NETHERITE_PICKAXE
-    name: "<gold><bold>Mega-Hammer"
+    name: "<gold><bold>Squizyy Mega Quake"
     lore: ["<gray>Baut 5x5 Blöcke ab", "<dark_gray>Sneaken = nur 1 Block"]
     size: 5
     model: 11
     enchants: {EFFICIENCY: 6, UNBREAKING: 5, MENDING: 1}
   lumberaxe:
     material: NETHERITE_AXE
-    name: "<gold><bold>Holzfäller-Axt"
+    name: "<gold><bold>Squizyy Timber"
     lore: ["<gray>Fällt den ganzen Baum auf einmal"]  # darunter steht automatisch der Sneak-Hinweis
     model: 8               # Resource-Pack: komplett goldene Axt
     mode: tree             # tree = ganzer Baum (Stämme + Blätter), Standard "area" = NxN-Fläche
@@ -38,22 +38,22 @@ tools:
     require-leaves: true   # nur echte Bäume fällen (ohne Blätter = normaler Abbau, schützt Holzbauten)
     size: 1
     enchants: {EFFICIENCY: 5, UNBREAKING: 3, MENDING: 1}
-  # --- Sell-Axt (Stars Shop): Rechtsklick auf Kiste/Fass/Shulker verkauft den Inhalt zu den /sell-Preisen ---
+  # --- Squizyy Midas (Stars Shop): Rechtsklick auf Kiste/Fass/Shulker verkauft den Inhalt zu den /sell-Preisen ---
   # uses = wie oft man sie benutzen kann (0 = unbegrenzt). Ruestung, Werkzeug und Verzaubertes bleiben in der Kiste.
   sellaxe:
     material: NETHERITE_AXE
-    name: "<green><bold>Sell-Axt"
+    name: "<green><bold>Squizyy Midas"
     lore: ["<gray>Verkauft Kisten auf Rechtsklick"]
     mode: sell
     uses: 250
     size: 1
     model: 14              # Resource-Pack: gruen-goldene Axt
     enchants: {UNBREAKING: 3}
-  # --- Galaxie Tools (Stars Shop, size 1 = normales Item mit Namen und Verzauberungen) ---
+  # --- Squizyy Arsenal (Stars Shop, size 1 = normales Item mit Namen und Verzauberungen) ---
   crystal_helmet:
     material: NETHERITE_HELMET
-    name: "<light_purple><bold>Galaxie Helm"
-    lore: ["<gray>Galaxie Tools"]
+    name: "<light_purple><bold>Squizyy Visor"
+    lore: ["<gray>Squizyy Arsenal"]
     size: 1
     model: 4
     equipment: xurosmp:crystal   # lila Netherite am Körper (Resource-Pack)
@@ -62,8 +62,8 @@ tools:
     enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1, RESPIRATION: 3, AQUA_AFFINITY: 1}
   crystal_chestplate:
     material: NETHERITE_CHESTPLATE
-    name: "<light_purple><bold>Galaxie Brustplatte"
-    lore: ["<gray>Galaxie Tools"]
+    name: "<light_purple><bold>Squizyy Core Plate"
+    lore: ["<gray>Squizyy Arsenal"]
     size: 1
     model: 5
     equipment: xurosmp:crystal   # lila Netherite am Körper (Resource-Pack)
@@ -72,8 +72,8 @@ tools:
     enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1}
   crystal_leggings:
     material: NETHERITE_LEGGINGS
-    name: "<light_purple><bold>Galaxie Hose"
-    lore: ["<gray>Galaxie Tools"]
+    name: "<light_purple><bold>Squizyy Greaves"
+    lore: ["<gray>Squizyy Arsenal"]
     size: 1
     model: 6
     equipment: xurosmp:crystal   # lila Netherite am Körper (Resource-Pack)
@@ -82,8 +82,8 @@ tools:
     enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1}
   crystal_boots:
     material: NETHERITE_BOOTS
-    name: "<light_purple><bold>Galaxie Stiefel"
-    lore: ["<gray>Galaxie Tools"]
+    name: "<light_purple><bold>Squizyy Warpers"
+    lore: ["<gray>Squizyy Arsenal"]
     size: 1
     model: 7
     equipment: xurosmp:crystal   # lila Netherite am Körper (Resource-Pack)
@@ -92,29 +92,29 @@ tools:
     enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1, FEATHER_FALLING: 4, DEPTH_STRIDER: 3}
   crystal_sword:
     material: NETHERITE_SWORD
-    name: "<light_purple><bold>Galaxie Schwert"
-    lore: ["<gray>Galaxie Tools"]
+    name: "<light_purple><bold>Squizyy Blade"
+    lore: ["<gray>Squizyy Arsenal"]
     size: 1
     model: 3
     enchants: {SHARPNESS: 5, LOOTING: 3, UNBREAKING: 3, MENDING: 1, SWEEPING_EDGE: 3}
   crystal_axe:
     material: NETHERITE_AXE
-    name: "<light_purple><bold>Galaxie Axt"
-    lore: ["<gray>Galaxie Tools"]
+    name: "<light_purple><bold>Squizyy Cleaver"
+    lore: ["<gray>Squizyy Arsenal"]
     size: 1
     model: 2
     enchants: {SHARPNESS: 5, EFFICIENCY: 5, UNBREAKING: 3, MENDING: 1}
   crystal_pickaxe:
     material: NETHERITE_PICKAXE
-    name: "<light_purple><bold>Galaxie Spitzhacke"
-    lore: ["<gray>Galaxie Tools"]
+    name: "<light_purple><bold>Squizyy Drill"
+    lore: ["<gray>Squizyy Arsenal"]
     size: 1
     model: 1
     enchants: {EFFICIENCY: 5, FORTUNE: 3, UNBREAKING: 3, MENDING: 1}
-  # --- Galaxie-Eimer: unendlich, werden beim Platzieren nie leer (mode: infinite) ---
+  # --- Squizyy-Flasks: unendlich, werden beim Platzieren nie leer (mode: infinite) ---
   crystal_lavabucket:
     material: LAVA_BUCKET
-    name: "<red><bold>Galaxie Lava Bucket"
+    name: "<red><bold>Squizyy Magma Flask"
     lore: ["<gray>Unendliche Lava"]
     mode: infinite
     size: 1
@@ -122,7 +122,7 @@ tools:
     enchants: {}
   crystal_waterbucket:
     material: WATER_BUCKET
-    name: "<aqua><bold>Galaxie Water Bucket"
+    name: "<aqua><bold>Squizyy Aqua Flask"
     lore: ["<gray>Unendliches Wasser"]
     mode: infinite
     size: 1

@@ -75,7 +75,7 @@ public final class ToolListener implements Listener {
     }
 
 
-    /** Sell-Axt (mode: sell): Rechtsklick auf eine Kiste/Fass/Shulker verkauft den Inhalt (ohne Ausrüstung und Verzaubertes). Sneaken = Kiste normal öffnen. */
+    /** Squizyy Midas (mode: sell): Rechtsklick auf eine Kiste/Fass/Shulker verkauft den Inhalt (ohne Ausrüstung und Verzaubertes). Sneaken = Kiste normal öffnen. */
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onSellAxe(PlayerInteractEvent e) {
         if (e.getAction() != Action.RIGHT_CLICK_BLOCK || e.getHand() != EquipmentSlot.HAND || e.getClickedBlock() == null) return;
@@ -106,13 +106,13 @@ public final class ToolListener implements Listener {
             if (total <= 0) { Msg.send(p, "<red>In dieser Kiste ist nichts Verkaufbares."); return; }
             plugin.economy().add(p.getUniqueId(), total);
             plugin.battlePass().addProgress(p, "SELL", null, (long) total);
-            Msg.send(p, "Sell-Axt: <white>" + count + " Items <gray>für <gold>" + EconomyManager.fmt(total) + " <gray>verkauft");
+            Msg.send(p, "Squizyy Midas: <white>" + count + " Items <gray>für <gold>" + EconomyManager.fmt(total) + " <gray>verkauft");
             p.playSound(p.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.8f, 1.1f);
             if (tool.uses() > 0) {
                 int left = plugin.tools().usesLeft(hand, tool) - 1;
                 if (left <= 0) {
                     p.getInventory().setItemInMainHand(null);
-                    Msg.send(p, "<red>Deine Sell-Axt ist verbraucht.");
+                    Msg.send(p, "<red>Deine Squizyy Midas ist verbraucht.");
                     p.playSound(p.getLocation(), Sound.ENTITY_ITEM_BREAK, 0.8f, 1f);
                 } else {
                     ItemStack upd = hand.clone();
@@ -123,7 +123,7 @@ public final class ToolListener implements Listener {
         } finally { Msg.use(prev); }
     }
 
-    /** Galaxie-Eimer (mode: infinite): wird beim Platzieren von Wasser/Lava nie leer. */
+    /** Squizyy-Flasks (mode: infinite): wird beim Platzieren von Wasser/Lava nie leer. */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBucketEmpty(PlayerBucketEmptyEvent e) {
         ItemStack used = e.getPlayer().getInventory().getItem(e.getHand());
@@ -131,7 +131,7 @@ public final class ToolListener implements Listener {
         if (t != null && t.infinite()) e.setItemStack(used.clone()); // Eimer bleibt gefüllt (inkl. Ablaufzeit/Name)
     }
 
-    /** Holzfäller-Axt: fällt den ganzen Baum (zusammenhängende Stämme + optional natürliche Blätter). */
+    /** Squizyy Timber: fällt den ganzen Baum (zusammenhängende Stämme + optional natürliche Blätter). */
     private void fell(BlockBreakEvent e, Player p, ItemStack hand, ToolManager.Tool tool) {
         Block origin = e.getBlock();
         if (!Tag.LOGS.isTagged(origin.getType())) return;

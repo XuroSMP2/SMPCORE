@@ -37,7 +37,7 @@ public final class AdminMenus {
             set(11, Items.make(Material.SKELETON_SKULL, "<red>Kopfgelder", "<gray>Anzeigen & entfernen"), e -> go(new Bounties(viewer)));
             set(12, Items.make(Material.CHEST, "<gold>Crate-Editor", "<gray>Crates erstellen & Rewards bearbeiten"), e -> go(new CrateList(viewer)));
             set(13, Items.make(Material.SPAWNER, "<green>Spawner geben", "<gray>Smart-Spawner an dich geben"), e -> go(new GiveSpawner(viewer)));
-            set(14, Items.make(Material.NETHERITE_PICKAXE, "<yellow>Tools geben", "<gray>Hammer, Excavator ..."), e -> go(new GiveTool(viewer)));
+            set(14, Items.make(Material.NETHERITE_PICKAXE, "<yellow>Tools geben", "<gray>Squizyy Quake, Squizyy Titan ..."), e -> go(new GiveTool(viewer)));
             set(15, Items.make(Material.TRIPWIRE_HOOK, "<gold>Keyall", "<gray>Intervall, Crate, jetzt auslösen"), e -> go(new KeyallMenu(viewer)));
             set(16, Items.make(Material.COMMAND_BLOCK, "<light_purple>Server-Tools", "<gray>Features, Wartung, Reload"), e -> go(new Tools(viewer)));
             set(19, Items.make(Material.WHITE_BANNER, "<yellow>Clans", "<gray>Alle Clans anzeigen & auflösen"), e -> go(new Clans(viewer)));

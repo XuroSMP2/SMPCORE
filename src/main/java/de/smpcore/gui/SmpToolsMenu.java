@@ -11,7 +11,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-/** /smptools: alle Spezial-Items des Plugins zum Abholen (Tools, Galaxie Tools, Smart-Spawner, Keys). */
+/** /smptools: alle Spezial-Items des Plugins zum Abholen (Tools, Squizyy Arsenal, Smart-Spawner, Keys). */
 public final class SmpToolsMenu {
     private SmpToolsMenu() {}
 
@@ -27,7 +27,7 @@ public final class SmpToolsMenu {
 
         @Override
         protected void build() {
-            set(11, Items.make(Material.NETHERITE_PICKAXE, "<yellow>Tools & Ausrüstung", "<gray>Hammer, Excavator, Galaxie Tools ...", "", "<yellow>Klicken"), e -> go(new Tools(viewer)));
+            set(11, Items.make(Material.NETHERITE_PICKAXE, "<yellow>Tools & Ausrüstung", "<gray>Squizyy Quake, Squizyy Titan, Squizyy Arsenal ...", "", "<yellow>Klicken"), e -> go(new Tools(viewer)));
             set(13, Items.make(Material.SPAWNER, "<green>Smart-Spawner", "<gray>Alle Mob-Typen", "", "<yellow>Klicken"), e -> go(new Spawners(viewer)));
             set(15, Items.make(Material.TRIPWIRE_HOOK, "<gold>Crate-Keys", "<gray>Keys für dich selbst", "", "<yellow>Klicken"), e -> go(new Keys(viewer)));
             fill(Items.filler());

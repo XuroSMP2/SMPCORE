@@ -424,7 +424,7 @@ enderchest:
 # ===== Resource-Pack (nur Java; Bedrock-Spieler bekommen automatisch die Unicode-Fallbacks) =====
 # 1. Pack-ZIP (resourcepack/SquizyySMP-Pack.zip) irgendwo mit DIREKTEM Download-Link hosten (z.B. GitHub: Raw-Link der Datei im öffentlichen Repo)
 # 2. url und sha1 (steht in resourcepack/SHA1.txt) hier eintragen, enabled auf true
-# Das Pack enthält: lila "Galaxie"-Ausrüstung, rote/orange Hammer/Excavator, Scoreboard-Icons und TAB-Logo.
+# Das Pack enthält: lila "Squizyy"-Arsenal, rote/orange Squizyy Quake/Squizyy Titan, Scoreboard-Icons und TAB-Logo.
 resourcepack:
   enabled: false
   url: ""

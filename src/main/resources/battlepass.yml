@@ -27,10 +27,10 @@ rewards:
     - {every: 2, stars: 15}
     - {every: 5, gems: 30}
     - {every: 10, key: legendary}
-    - {at: 10, command: "tool give %player% hammer 1", label: "Hammer (3x3)"}
-    - {at: 20, command: "tool give %player% excavator 1", label: "Excavator"}
-    - {at: 30, command: "tool give %player% lumberaxe 1", label: "Holzfäller-Axt"}
-    - {at: 40, command: "tool give %player% crystal_pickaxe 1", label: "Galaxie-Spitzhacke", gems: 300, key: mythic}
+    - {at: 10, command: "tool give %player% hammer 1", label: "Squizyy Quake (3x3)"}
+    - {at: 20, command: "tool give %player% excavator 1", label: "Squizyy Titan"}
+    - {at: 30, command: "tool give %player% lumberaxe 1", label: "Squizyy Timber"}
+    - {at: 40, command: "tool give %player% crystal_pickaxe 1", label: "Squizyy Drill", gems: 300, key: mythic}
 
 # Quest-Typen: BREAK (materials), PLACE (materials), KILL_MOB, KILL_PLAYER, FISH, PLAYTIME (Minuten), SELL ($ verkauft)
 quests:
