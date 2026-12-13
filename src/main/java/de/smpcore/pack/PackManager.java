@@ -97,7 +97,7 @@ public final class PackManager {
     }
 
     private static final java.util.Map<String, String> DEFAULT_GLYPHS = java.util.Map.ofEntries(
-            java.util.Map.entry("logo", "\uE100"), java.util.Map.entry("sblogo", "\uE101"), java.util.Map.entry("divider", "\uE102"),
+            java.util.Map.entry("logo", "\uE100"), java.util.Map.entry("sblogo", "\uE101"), java.util.Map.entry("divider", "\uE102"), java.util.Map.entry("panel", "\uE103"), java.util.Map.entry("back", "\uE110"), java.util.Map.entry("pad", "\uE111"), java.util.Map.entry("pad4", "\uE112"),
             java.util.Map.entry("money", "\uE000"), java.util.Map.entry("gems", "\uE001"), java.util.Map.entry("stars", "\uE002"),
             java.util.Map.entry("kills", "\uE003"), java.util.Map.entry("deaths", "\uE004"), java.util.Map.entry("clan", "\uE005"),
             java.util.Map.entry("ping", "\uE006"), java.util.Map.entry("keyall", "\uE007"), java.util.Map.entry("time", "\uE008"));

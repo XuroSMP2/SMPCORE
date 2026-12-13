@@ -26,6 +26,45 @@ def divider():
         im.putpixel((x, 0), c + (a // 4,)); im.putpixel((x, 2), c + (a // 4,))
     b = io.BytesIO(); im.save(b, 'PNG'); return b.getvalue()
 
+PW, PH = 128, 139
+def panel():
+    import random
+    rnd = random.Random(5)
+    im = Image.new('RGBA', (PW, PH), (0, 0, 0, 255))
+    px = im.load()
+    for y in range(PH):
+        for x in range(PW):
+            t = y / (PH - 1)
+            base = (int(18 + 14 * t), int(7 + 6 * t), int(31 + 26 * t))
+            # weiche Galaxie-Wirbel
+            dx, dy = (x - PW * .5) / PW, (y - PH * .35) / PH
+            r2 = dx * dx * 1.6 + dy * dy
+            g = max(0.0, 1 - r2 * 5)
+            px[x, y] = (min(255, int(base[0] + 60 * g)), min(255, int(base[1] + 14 * g)), min(255, int(base[2] + 90 * g)), 255)
+    for _ in range(70):
+        x, y = rnd.randrange(3, PW - 3), rnd.randrange(3, PH - 3)
+        c = rnd.choice([(255, 214, 90), (200, 150, 255), (255, 255, 255), (150, 90, 235)])
+        px[x, y] = c + (255,)
+    d = ImageDraw.Draw(im)
+    # Rahmen: schwarz, Gold (2px), Lila innen
+    d.rectangle((0, 0, PW - 1, PH - 1), outline=(8, 3, 14, 255))
+    d.rectangle((1, 1, PW - 2, PH - 2), outline=(255, 214, 90, 255))
+    d.rectangle((2, 2, PW - 3, PH - 3), outline=(201, 140, 28, 255))
+    d.rectangle((3, 3, PW - 4, PH - 4), outline=(98, 38, 178, 255))
+    def divider_at(y):
+        x0, x1 = 10, PW - 11
+        for x in range(x0, x1 + 1):
+            t = (x - x0) / (x1 - x0); m = 1 - abs(2 * t - 1)
+            c = (int(130 + 125 * m), int(50 + 160 * m), int(235 - 150 * m))
+            px[x, y] = c + (255,); px[x, y + 1] = (c[0] // 2, c[1] // 2, c[2] // 2, 255)
+    divider_at(29); divider_at(114)
+    # Funkel-Sterne in den Ecken
+    star = [(0,0),(1,0),(-1,0),(0,1),(0,-1),(2,0),(-2,0),(0,2),(0,-2)]
+    for cx, cy in ((6, 6), (PW - 7, 6)):
+        for ox, oy in star:
+            px[cx + ox, cy + oy] = (255, 236, 150, 255) if (ox, oy) != (0, 0) else (255, 255, 255, 255)
+    b = io.BytesIO(); im.save(b, 'PNG', optimize=True); return b.getvalue()
+
 def font(sb, lg):
     prov = []
     icons = ['icon_coin', 'icon_gem', 'icon_star', 'icon_swords', 'icon_skull', 'icon_shield', 'icon_wifi', 'icon_key', 'icon_clock']
@@ -41,7 +80,7 @@ def patch(old, new, sha_name, desc):
     p_old = os.path.join(HERE, old); p_new = os.path.join(HERE, new)
     src = zipfile.ZipFile(p_old); files = {n: src.read(n) for n in src.namelist() if not n.endswith('/')}; src.close()
     big, _ = logo(192); sb, _ = logo(256)
-    files[T + 'logo.png'] = big; files[T + 'logo_sb.png'] = sb; files[T + 'divider.png'] = divider()
+    files[T + 'logo.png'] = big; files[T + 'logo_sb.png'] = sb; files[T + 'divider.png'] = divider(); files[T + 'panel.png'] = panel()
     files['assets/minecraft/font/default.json'] = font(sb, big)
     mc = json.loads(files['pack.mcmeta']); mc['pack']['description'] = desc; files['pack.mcmeta'] = json.dumps(mc, ensure_ascii=False, indent=2).encode()
     for n in list(files):
@@ -57,5 +96,5 @@ def patch(old, new, sha_name, desc):
     open(os.path.join(HERE, sha_name), 'w').write(sha + '\n'); print(new, sha)
 
 if __name__ == '__main__':
-    patch('XuroSMP-Pack.zip', 'SquizyySMP-Pack.zip', 'SHA1.txt', "§dSquizyy§6SMP §7Crystal-Pack\n§8xurosmp.daronlo.com")
-    patch('XuroSMP-Weihnachten.zip', 'SquizyySMP-Weihnachten.zip', 'SHA1-Weihnachten.txt', "§dSquizyy§6SMP §7Weihnachten\n§8xurosmp.daronlo.com")
+    patch('SquizyySMP-Pack.zip', 'SquizyySMP-Pack.zip', 'SHA1.txt', "§dSquizyy§6SMP §7Crystal-Pack\n§8xurosmp.daronlo.com")
+    patch('SquizyySMP-Weihnachten.zip', 'SquizyySMP-Weihnachten.zip', 'SHA1-Weihnachten.txt', "§dSquizyy§6SMP §7Weihnachten\n§8xurosmp.daronlo.com")
