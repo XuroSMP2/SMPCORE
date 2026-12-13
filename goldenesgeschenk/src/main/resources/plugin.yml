@@ -3,7 +3,7 @@ version: '${project.version}'
 main: de.xurosmp.goldenesgeschenk.GoldenesGeschenk
 api-version: '1.21'
 description: Goldenes Geschenk - zufaellige Drops beim Erzabbau (Geld, Spawner, Specials) mit Seltenheiten, Events und Statistiken
-authors: [XuroSMP]
+authors: [SquizyySMP]
 softdepend: [Vault, SMPCore]
 
 commands:

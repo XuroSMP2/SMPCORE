@@ -64,7 +64,7 @@ public final class BossbarManager implements Listener {
             entries.add(new Entry(String.valueOf(t), color(String.valueOf(m.get("color") == null ? "lila" : m.get("color"))),
                     style(String.valueOf(m.get("style") == null ? "voll" : m.get("style"))), m.get("seconds") instanceof Number n ? n.intValue() : 0));
         }
-        if (entries.isEmpty()) entries.add(new Entry("<light_purple><bold>Willkommen auf <white>XuroSMP", BossBar.Color.PURPLE, BossBar.Overlay.PROGRESS, 0));
+        if (entries.isEmpty()) entries.add(new Entry("<light_purple><bold>Willkommen auf <white>SquizyySMP", BossBar.Color.PURPLE, BossBar.Overlay.PROGRESS, 0));
     }
 
     public void save() {

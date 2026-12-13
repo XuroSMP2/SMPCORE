@@ -48,7 +48,7 @@ public final class FeatureCommands implements TabExecutor {
             }
             case "web", "market", "discord" -> {
                 String url = plugin.getConfig().getString("links." + n, "");
-                String title = switch (n) { case "web" -> "Website"; case "market" -> "XuroMarket"; default -> "Discord"; };
+                String title = switch (n) { case "web" -> "Website"; case "market" -> "SquizyyMarket"; default -> "Discord"; };
                 if (url.isBlank()) Msg.error(s, "Für " + title + " ist noch kein Link eingetragen (config.yml, links." + n + ").");
                 else s.sendMessage(Msg.c("<gold><bold>" + title + ": <click:open_url:'" + url + "'><hover:show_text:'<gray>Klicken zum Öffnen'><aqua><underlined>" + Msg.esc(url) + "</underlined></aqua></hover></click>"));
                 return true;

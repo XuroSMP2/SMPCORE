@@ -21,7 +21,7 @@ import java.time.LocalDate;
 import java.util.*;
 
 /**
- * Markt-Statistik für die Website XuroMarket: Handelsverlauf (Shop, Auktionshaus, Orders), Durchschnittspreise,
+ * Markt-Statistik für die Website SquizyyMarket: Handelsverlauf (Shop, Auktionshaus, Orders), Durchschnittspreise,
  * Käufe/Verkäufe pro Spieler und ein RTP-Tracker (nur Anzahl/Dimension/Zeit, KEINE Koordinaten).
  * Alle Methoden laufen im Server-Thread.
  */

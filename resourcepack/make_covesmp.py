@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Baut aus XuroSMP-Pack.zip das CoveSMP-Pack (Ozean-Look): Logo "COVESMP" fuer TAB und Scoreboard,
+Baut aus SquizyySMP-Pack.zip das CoveSMP-Pack (Ozean-Look): Logo "COVESMP" fuer TAB und Scoreboard,
 Crystal-Ausruestung in Tuerkis statt Lila, Pack-Icon und Beschreibung.
 Aufruf:  python3 make_covesmp.py   ->  CoveSMP-Pack.zip + SHA1-Cove.txt
 Braucht: Pillow, numpy.
@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, 'XuroSMP-Pack.zip')
+SRC = os.path.join(HERE, 'SquizyySMP-Pack.zip')
 OUT = os.path.join(HERE, 'CoveSMP-Pack.zip')
 TEX = 'assets/xurosmp/textures/item/'
 FONT = 'assets/minecraft/font/default.json'

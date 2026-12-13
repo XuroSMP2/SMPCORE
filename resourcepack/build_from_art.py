@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Erzeugt XuroSMP-Pack.zip aus dem Artwork-Sheet (art/xurosmp-sheet.png): schneidet die Icons aus,
+Erzeugt SquizyySMP-Pack.zip aus dem Artwork-Sheet (art/xurosmp-sheet.png): schneidet die Icons aus,
 skaliert sie und baut das Pack (Items, Scoreboard-/TAB-Icons, Logo). Benötigt Pillow, numpy, scipy.
-Aufruf:  python3 build_from_art.py   ->  XuroSMP-Pack.zip + SHA1.txt
+Aufruf:  python3 build_from_art.py   ->  SquizyySMP-Pack.zip + SHA1.txt
 """
 import hashlib, io, json, os, zipfile
 import numpy as np
@@ -97,7 +97,7 @@ files['pack.mcmeta'] = json.dumps({"pack": {
     "pack_format": 46,
     "supported_formats": {"min_inclusive": 46, "max_inclusive": 999},
     "min_format": 46, "max_format": 999,
-    "description": "§dXuroSMP §7Resource-Pack"}}, ensure_ascii=False).encode('utf-8')
+    "description": "§dSquizyySMP §7Resource-Pack"}}, ensure_ascii=False).encode('utf-8')
 
 # pack.png = Logo
 lg = crop(logo, 256, pad=0.02)
@@ -131,7 +131,7 @@ font = {"providers": [
 ]}
 files['assets/minecraft/font/default.json'] = json.dumps(font).encode('ascii')
 
-zpath = os.path.join(HERE, 'XuroSMP-Pack.zip')
+zpath = os.path.join(HERE, 'SquizyySMP-Pack.zip')
 with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
     for name in sorted(files):
         zi = zipfile.ZipInfo(name, date_time=(2024, 1, 1, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED

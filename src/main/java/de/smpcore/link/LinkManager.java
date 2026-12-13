@@ -25,7 +25,7 @@ import java.io.File;
 import java.util.*;
 
 /**
- * Verknüpfung Minecraft-Account <-> XuroMarket (/verify <code>).
+ * Verknüpfung Minecraft-Account <-> SquizyyMarket (/verify <code>).
  * Nur verknüpfte Spieler: Inventar und Endertruhe werden (privat) an die Website gesendet, damit sie es dort ansehen können.
  * Mit "/verify logout" kann jeder die Verknüpfung jederzeit lösen (alle Browser-Sitzungen werden beendet, Daten gelöscht).
  */
@@ -81,7 +81,7 @@ public final class LinkManager implements Listener {
         String code = raw.trim().toUpperCase(Locale.ROOT);
         if (!code.matches("[A-Z0-9]{6}")) { Msg.error(p, "Ungültiger Code. Den 6-stelligen Code findest du auf der XuroMarket-Seite unter „Mein Konto“."); return; }
         String base = siteBase();
-        if (base == null) { Msg.error(p, "XuroMarket ist auf diesem Server nicht eingerichtet (config: web-api.push.market-url)."); return; }
+        if (base == null) { Msg.error(p, "SquizyyMarket ist auf diesem Server nicht eingerichtet (config: web-api.push.market-url)."); return; }
         long minute = System.currentTimeMillis() / 60000L;
         long[] t = tries.computeIfAbsent(p.getUniqueId(), k -> new long[]{minute, 0});
         if (t[0] != minute) { t[0] = minute; t[1] = 0; }
@@ -89,19 +89,19 @@ public final class LinkManager implements Listener {
         String json = "{\"code\":\"" + code + "\",\"uuid\":\"" + p.getUniqueId() + "\",\"name\":" + jstr(p.getName()) + "}";
         Msg.send(p, "<yellow>Prüfe den Code ...");
         plugin.webApi().sendJson(base + "/api/verify", json).whenComplete((r, err) -> later(p, () -> {
-            if (err != null) { Msg.error(p, "XuroMarket ist gerade nicht erreichbar. Versuche es gleich noch einmal."); return; }
+            if (err != null) { Msg.error(p, "SquizyyMarket ist gerade nicht erreichbar. Versuche es gleich noch einmal."); return; }
             switch (r.statusCode()) {
                 case 200 -> {
                     linked.put(p.getUniqueId(), p.getName());
                     save();
-                    Msg.ok(p, "Verknüpft! Du bist jetzt auf XuroMarket angemeldet und siehst dort dein Inventar und deine Endertruhe.");
+                    Msg.ok(p, "Verknüpft! Du bist jetzt auf SquizyyMarket angemeldet und siehst dort dein Inventar und deine Endertruhe.");
                     Msg.send(p, "<gray>Beenden jederzeit mit <white>/verify logout<gray>.");
                     lastHash.remove(p.getUniqueId());
                     pushNow(List.of(p));
                 }
                 case 404 -> Msg.error(p, "Dieser Code ist unbekannt oder abgelaufen. Erzeuge auf der Seite einen neuen.");
                 case 409 -> Msg.error(p, "Dieser Code wurde schon benutzt.");
-                case 401, 403 -> { Msg.error(p, "Verknüpfung nicht möglich (Server-Konfiguration). Bitte melde das dem Team."); plugin.getLogger().warning("verify: XuroMarket lehnt den api-key ab (HTTP " + r.statusCode() + ")."); }
+                case 401, 403 -> { Msg.error(p, "Verknüpfung nicht möglich (Server-Konfiguration). Bitte melde das dem Team."); plugin.getLogger().warning("verify: SquizyyMarket lehnt den api-key ab (HTTP " + r.statusCode() + ")."); }
                 default -> Msg.error(p, "Verknüpfung fehlgeschlagen (HTTP " + r.statusCode() + ").");
             }
         }));
@@ -114,13 +114,13 @@ public final class LinkManager implements Listener {
         save();
         String base = siteBase();
         if (base != null) plugin.webApi().sendJson(base + "/api/revoke", "{\"uuid\":\"" + p.getUniqueId() + "\"}");
-        if (was) Msg.ok(p, "Verknüpfung gelöst. Alle Browser-Sitzungen sind beendet und deine Daten werden auf XuroMarket gelöscht.");
+        if (was) Msg.ok(p, "Verknüpfung gelöst. Alle Browser-Sitzungen sind beendet und deine Daten werden auf SquizyyMarket gelöscht.");
         else Msg.send(p, "<gray>Dein Account war nicht verknüpft. Eventuelle alte Sitzungen wurden trotzdem beendet.");
     }
 
     public void status(Player p) {
-        Msg.send(p, isLinked(p.getUniqueId()) ? "<green>Dein Account ist mit XuroMarket verknüpft. <gray>Lösen: <white>/verify logout"
-                : "<gray>Nicht verknüpft. Öffne XuroMarket -> „Mein Konto“, klicke auf „Anmelden“ und tippe hier <white>/verify <Code>");
+        Msg.send(p, isLinked(p.getUniqueId()) ? "<green>Dein Account ist mit SquizyyMarket verknüpft. <gray>Lösen: <white>/verify logout"
+                : "<gray>Nicht verknüpft. Öffne SquizyyMarket -> „Mein Konto“, klicke auf „Anmelden“ und tippe hier <white>/verify <Code>");
     }
 
     // ---------------------------------------------------------------- Daten senden

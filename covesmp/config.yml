@@ -389,7 +389,7 @@ repair:
 links:
   wiki: ""                 # z.B. https://dein-wiki.netlify.app
   web: ""                  # /web   - Website, z.B. https://xurosmp.netlify.app
-  market: ""               # /market - XuroMarket, z.B. https://xuromarket.netlify.app
+  market: ""               # /market - SquizyyMarket, z.B. https://xuromarket.netlify.app
   discord: ""              # /discord - Einladungslink, z.B. https://discord.gg/xxxx
 rules:
   - "<gray>1. <white>Allgemeines: Mit dem Beitritt akzeptierst du die Regeln. Anweisungen des Teams sind zu befolgen. Regellücken auszunutzen ist ebenfalls ein Verstoß."
@@ -483,8 +483,8 @@ web-api:
   # Dafür muss KEIN Port offen sein. 'enabled' (oben) kann dann auf false bleiben. Nutzt denselben api-key.
   push:
     enabled: false
-    url: ""   # XuroWeb (leer lassen, wenn nicht genutzt)
-    market-url: ""           # XuroMarket, z. B. "https://DEIN-MARKT.netlify.app/api/ingest" (AH, Orders, Preise, Vermögen, RTP)
+    url: ""   # SquizyyWeb (leer lassen, wenn nicht genutzt)
+    market-url: ""           # SquizyyMarket, z. B. "https://DEIN-MARKT.netlify.app/api/ingest" (AH, Orders, Preise, Vermögen, RTP)
     interval-seconds: 120    # min. 30; Netlify Free: nicht zu klein wählen
     inventory-seconds: 90    # wie oft das Inventar verknüpfter Spieler (/verify) aktualisiert wird (min. 30, nur bei Änderungen)
     max-players: 3000        # so viele Spieler (nach Spielzeit) werden für die Spielersuche mitgeschickt

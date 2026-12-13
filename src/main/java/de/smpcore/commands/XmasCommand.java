@@ -39,7 +39,7 @@ public final class XmasCommand implements TabExecutor {
             return true;
         }
         long left = plugin.advent().daysUntilChristmasEve();
-        Msg.send(p, "<red>Weihnachten auf XuroSMP");
+        Msg.send(p, "<red>Weihnachten auf SquizyySMP");
         p.sendMessage(Msg.c("<dark_gray>  • <gray>Heiligabend: " + (left > 0 ? "in <white>" + left + " Tagen" : left == 0 ? "<white>heute!" : "<white>vorbei")));
         p.sendMessage(Msg.c("<dark_gray>  • <white>/advent <gray>– Adventskalender (1.–24. Dezember, jeden Tag ein Türchen)"));
         p.sendMessage(Msg.c("<dark_gray>  • <white>/gift <Spieler> <gray>– verschenke den Gegenstand in deiner Hand"));

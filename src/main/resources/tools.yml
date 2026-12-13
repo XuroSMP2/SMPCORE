@@ -1,6 +1,6 @@
 # Spezial-Tools, die NxN Blöcke abbauen (nur ungerade Größen: 3, 5, 7, 9).
 # Sneaken = nur 1 Block. Geben: /tool give <Spieler> <id> [Anzahl]
-# model = Custom-Model-Data für das Resource-Pack (resourcepack/XuroSMP-Pack.zip), 0 = Standard-Optik
+# model = Custom-Model-Data für das Resource-Pack (resourcepack/SquizyySMP-Pack.zip), 0 = Standard-Optik
 # SUPER TOOLS (hammer, megahammer, excavator, lumberaxe) sehen im Resource-Pack komplett GOLDEN aus.
 # CRYSTAL-Ausrüstung = lila Netherite; die Rüstung bekommt dazu den Trim silence + amethyst (trim-pattern / trim-material).
 # material: Pickaxe/Shovel/Axe/Hoe bestimmt, welche Blöcke abgebaut werden.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Spawner-Optik wie im Vorbild: Kaefig-Block (Vanilla-Spawner-Textur) mit dem Mob-Kopf auf den Seiten.
-Schreibt in XuroSMP-Pack.zip und XuroSMP-Weihnachten.zip:
+Schreibt in SquizyySMP-Pack.zip und SquizyySMP-Weihnachten.zip:
   assets/xurosmp/items/spawner/<mob>.json           Item-Definition   (Plugin setzt item_model "xurosmp:spawner/<mob>")
   assets/xurosmp/items/spawner/<mob>_heads.json     nur die Koepfe    (Plugin zeigt das als Item-Display auf dem platzierten Block)
   assets/xurosmp/models/item/spawner/<mob>.json / <mob>_heads.json
@@ -193,5 +193,5 @@ def patch(path, sha_name, extra):
 
 if __name__ == '__main__':
     extra = collect()
-    patch(os.path.join(HERE, 'XuroSMP-Pack.zip'), 'SHA1.txt', extra)
-    patch(os.path.join(HERE, 'XuroSMP-Weihnachten.zip'), 'SHA1-Weihnachten.txt', extra)
+    patch(os.path.join(HERE, 'SquizyySMP-Pack.zip'), 'SHA1.txt', extra)
+    patch(os.path.join(HERE, 'SquizyySMP-Weihnachten.zip'), 'SHA1-Weihnachten.txt', extra)

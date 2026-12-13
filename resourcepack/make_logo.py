@@ -1,4 +1,4 @@
-"""Setzt das XuroSMP-Logo (art/logo_xurosmp.png) als TAB-Logo (\\uE100) und Scoreboard-Logo (\\uE101) in beide Packs."""
+"""Setzt das SquizyySMP-Logo (art/logo_xurosmp.png) als TAB-Logo (\\uE100) und Scoreboard-Logo (\\uE101) in beide Packs."""
 import hashlib, io, json, os, zipfile
 from PIL import Image
 
@@ -45,5 +45,5 @@ def patch(path, sha_name, tab, sb):
 if __name__ == '__main__':
     tab, sb, ratio = logos()
     print('Seitenverhaeltnis', round(ratio, 2), '-> TAB-Breite ~', round(24 * ratio), 'px, Scoreboard ~', round(11 * ratio), 'px')
-    patch(os.path.join(HERE, 'XuroSMP-Pack.zip'), 'SHA1.txt', tab, sb)
-    patch(os.path.join(HERE, 'XuroSMP-Weihnachten.zip'), 'SHA1-Weihnachten.txt', tab, sb)
+    patch(os.path.join(HERE, 'SquizyySMP-Pack.zip'), 'SHA1.txt', tab, sb)
+    patch(os.path.join(HERE, 'SquizyySMP-Weihnachten.zip'), 'SHA1-Weihnachten.txt', tab, sb)

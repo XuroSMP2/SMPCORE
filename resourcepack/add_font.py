@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fuegt dem XuroSMP-Pack.zip die Schrift fuer die Icons hinzu (\\uE000-\\uE008 + Logo \\uE100), falls sie fehlt.
+"""Fuegt dem SquizyySMP-Pack.zip die Schrift fuer die Icons hinzu (\\uE000-\\uE008 + Logo \\uE100), falls sie fehlt.
 Ohne diese font/default.json zeigt der Client nur Kaestchen statt der Scoreboard-/TAB-Icons.  Aufruf: python3 add_font.py"""
 import hashlib, json, os, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -13,7 +13,7 @@ def font_json():
 
 
 def main():
-    p = os.path.join(HERE, 'XuroSMP-Pack.zip')
+    p = os.path.join(HERE, 'SquizyySMP-Pack.zip')
     with zipfile.ZipFile(p) as z:
         files = {n: z.read(n) for n in z.namelist() if not n.endswith('/')}
     files['assets/minecraft/font/default.json'] = font_json()
@@ -23,7 +23,7 @@ def main():
             z.writestr(zi, files[n])
     sha = hashlib.sha1(open(p, 'rb').read()).hexdigest()
     open(os.path.join(HERE, 'SHA1.txt'), 'w').write(sha + '\n')
-    print('XuroSMP-Pack.zip + Icon-Schrift | SHA-1:', sha)
+    print('SquizyySMP-Pack.zip + Icon-Schrift | SHA-1:', sha)
 
 
 if __name__ == '__main__':

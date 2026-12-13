@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ueberarbeitet die Tool-Optik in XuroSMP-Pack.zip und XuroSMP-Weihnachten.zip:
+Ueberarbeitet die Tool-Optik in SquizyySMP-Pack.zip und SquizyySMP-Weihnachten.zip:
   * SUPER TOOLS (Hammer, Mega-Hammer, Excavator, Holzfaeller-Axt) = komplett GOLD (eigene funkelnde Gold-Texturen, siehe make_goldtools.py)
   * CRYSTAL TOOLS/RUESTUNG = LILANES NETHERITE (Vanilla-Netherite-Texturen, lila eingefaerbt; Ruestung am Koerper ebenfalls)
     Der Silence-Trim in Amethyst wird vom Plugin (tools.yml: trim-pattern / trim-material) auf die Ruestung gesetzt.
@@ -69,5 +69,5 @@ def patch(path, sha_name):
 
 
 if __name__ == '__main__':
-    patch(os.path.join(HERE, 'XuroSMP-Pack.zip'), 'SHA1.txt')
-    patch(os.path.join(HERE, 'XuroSMP-Weihnachten.zip'), 'SHA1-Weihnachten.txt')
+    patch(os.path.join(HERE, 'SquizyySMP-Pack.zip'), 'SHA1.txt')
+    patch(os.path.join(HERE, 'SquizyySMP-Weihnachten.zip'), 'SHA1-Weihnachten.txt')

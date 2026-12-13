@@ -147,7 +147,7 @@ public final class XmasManager implements Listener {
         String crate = plugin.getConfig().getString("xmas.crate", "weihnachten");
         int keys = Math.max(1, plugin.getConfig().getInt("xmas.bescherung-keys", 3));
         long gems = plugin.getConfig().getLong("xmas.bescherung-gems", 25);
-        Bukkit.broadcast(Msg.c("<red><bold>🎄 BESCHERUNG! <gray>Frohe Weihnachten, XuroSMP!"));
+        Bukkit.broadcast(Msg.c("<red><bold>🎄 BESCHERUNG! <gray>Frohe Weihnachten, SquizyySMP!"));
         Msg.use("xmas");
         try {
             for (Player p : Bukkit.getOnlinePlayers()) {

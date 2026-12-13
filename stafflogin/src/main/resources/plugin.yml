@@ -3,7 +3,7 @@ version: '${project.version}'
 main: de.xurosmp.stafflogin.StaffLogin
 api-version: '1.21'
 description: Login-Pflicht fuer Mods, Admins und Owner (arbeitet mit SMPCore zusammen)
-authors: [XuroSMP]
+authors: [SquizyySMP]
 softdepend: [SMPCore]
 
 commands:

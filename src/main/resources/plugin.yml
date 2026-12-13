@@ -91,7 +91,7 @@ commands:
   spoof:
     description: Owner - Account eines Spielers übernehmen (/spoof <Spieler>, /spoof off)
   verify:
-    description: Account mit XuroMarket verknüpfen (/verify <Code>, /verify logout)
+    description: Account mit SquizyyMarket verknüpfen (/verify <Code>, /verify logout)
     aliases: [xverify]
   bank:
     description: Bankkonto (einzahlen, abheben, Zinsen)
@@ -164,7 +164,7 @@ commands:
     description: Link zur Website
     aliases: [website, homepage]
   market:
-    description: Link zu XuroMarket
+    description: Link zu SquizyyMarket
     aliases: [xuromarket]
   discord:
     description: Link zum Discord

@@ -1,5 +1,5 @@
 # ===== SMPCore =====
-server-name: "XUROSMP"          # Platzhalter %server%
+server-name: "SQUIZYYSMP"          # Platzhalter %server%
 server-ip: "xurosmp.daronlo.com" # Platzhalter %ip% (klein) und %IP% (GROSS) in Scoreboard und TAB
 number-comma: true              # true = 48,64M (deutsch) | false = 48.64M
 
@@ -254,23 +254,25 @@ announcer:
     - "<yellow>Tipp: <gray>Gründe einen Clan mit <white>/clan<gray>!"
     - "<yellow>Tipp: <gray>Hol dir kostenlose Kits mit <white>/kit<gray>."
 
-# Scoreboard im XuroSMP-Look.
+# Scoreboard im SquizyySMP-Look.
 # Platzhalter: %player% %money% %gems% %crystals% %kills% %deaths% %playtime% %online% %max% %bounty% %ping% %rank% %keyall% %clan% %server% %ip% %IP%
 # Stars = %crystals% (AFK-Währung).
 scoreboard:
   title: "%i_sblogo%"
   lines:
-  - "%i_money% <white>Geld <green>%money%"
+  - "%i_divider%"
+  - "%i_money% <white>Geld <gold>%money%"
   - "%i_gems% <white>Gems <light_purple>%gems%"
   - "%i_stars% <white>Stars <yellow>%crystals%"
   - "%i_kills% <white>Kills <gold>%kills%"
-  - "%i_deaths% <white>Tode <red>%deaths%"
-  - "%i_clan% <white>Clan <yellow>%clan%"
+  - "%i_deaths% <white>Tode <#B14BFF>%deaths%"
+  - "%i_clan% <white>Clan <gradient:#B14BFF:#FFC83D>%clan%</gradient>"
   - "%i_ping% <white>Ping <green>%ping%ms"
   - "%i_keyall% <white>Keyall <aqua>%keyall%"
   - "%i_time% <white>Spielzeit <green>%playtime%"
-  - "<#E43A96>X<#D144AA>U<#BE4FBF>R<#AB59D3>O<#9863E7>S<#AB59D3>M<#BE4FBF>P<#D144AA>.<#E43A96>D<#D144AA>A<#BE4FBF>R<#AB59D3>O<#9863E7>N<#BE4FBF>L<#E43A96>O<#BE4FBF>.<#9863E7>C<#E43A96>OM"
-  - "<green>%online%/%max%"
+  - "%i_divider%"
+  - "<gradient:#B14BFF:#FFC83D>xurosmp.daronlo.com</gradient>"
+  - "<gray>%online%<dark_gray>/<gray>%max%"
 
 # ===== Jedes Item verkaufbar =====
 # Items ohne festen Preis in shop.yml bekommen automatisch einen Preis (nach Art des Items).
@@ -389,7 +391,7 @@ repair:
 links:
   wiki: ""                 # z.B. https://dein-wiki.netlify.app
   web: ""                  # /web   - Website, z.B. https://xurosmp.netlify.app
-  market: ""               # /market - XuroMarket, z.B. https://xuromarket.netlify.app
+  market: ""               # /market - SquizyyMarket, z.B. https://xuromarket.netlify.app
   discord: ""              # /discord - Einladungslink, z.B. https://discord.gg/xxxx
 rules:
   - "<gray>1. <white>Allgemeines: Mit dem Beitritt akzeptierst du die Regeln. Anweisungen des Teams sind zu befolgen. Regellücken auszunutzen ist ebenfalls ein Verstoß."
@@ -416,20 +418,21 @@ enderchest:
   default-rows: 3
 
 # ===== Resource-Pack (nur Java; Bedrock-Spieler bekommen automatisch die Unicode-Fallbacks) =====
-# 1. Pack-ZIP (resourcepack/XuroSMP-Pack.zip) irgendwo mit DIREKTEM Download-Link hosten (z.B. GitHub: Raw-Link der Datei im öffentlichen Repo)
+# 1. Pack-ZIP (resourcepack/SquizyySMP-Pack.zip) irgendwo mit DIREKTEM Download-Link hosten (z.B. GitHub: Raw-Link der Datei im öffentlichen Repo)
 # 2. url und sha1 (steht in resourcepack/SHA1.txt) hier eintragen, enabled auf true
 # Das Pack enthält: lila "Crystal"-Ausrüstung, rote/orange Hammer/Excavator, Scoreboard-Icons und TAB-Logo.
 resourcepack:
   enabled: false
   url: ""
-  sha1: "453e7464bf0ba4737bc6da50a008306ba216038d"
+  sha1: "10e85606b03567b5a28a0796a837053e08398043"
   force: false
-  # Weihnachts-Pack: wird in der Saison (27.11.-06.01.) statt des normalen Packs geschickt. XuroSMP-Weihnachten.zip hosten, Link + SHA-1 eintragen.
+  # Weihnachts-Pack: wird in der Saison (27.11.-06.01.) statt des normalen Packs geschickt. SquizyySMP-Weihnachten.zip hosten, Link + SHA-1 eintragen.
   xmas: {enabled: false, url: "", sha1: ""}
-  prompt: "<yellow>XuroSMP Resource-Pack: schönere Tools, Scoreboard und TAB-Liste!"
-  logo: {glyph: "\uE100", fallback: "<#B132E7>⚔ <#BC36EB>X<#C239ED>U<#C73BEF>R<#CD3DF1>O<#D33FF2>S<#D841F4>M<#DE44F6>P <#E948FA>⚔"}
+  prompt: "<yellow>SquizyySMP Resource-Pack: schönere Tools, Scoreboard und TAB-Liste!"
+  logo: {glyph: "\uE100", fallback: "<gradient:#B14BFF:#FFC83D>⚔ SquizyySMP ⚔</gradient>"}
   icons:
-    sblogo: {glyph: "\uE101", fallback: "<#B132E7>X<#BA36EA>U<#C439ED>R<#CD3DF1>O<#D641F4>S<#E044F7>M<#E948FA>P"}
+    sblogo: {glyph: "\uE101", fallback: "<gradient:#B14BFF:#FFC83D>SquizyySMP</gradient>"}
+    divider: {glyph: "\uE102", fallback: "<dark_gray>――――――――――"}
     money: {glyph: "\uE000", fallback: "<green>$"}
     gems: {glyph: "\uE001", fallback: "<light_purple>♦"}
     stars: {glyph: "\uE002", fallback: "<yellow>★"}
@@ -483,8 +486,8 @@ web-api:
   # Dafür muss KEIN Port offen sein. 'enabled' (oben) kann dann auf false bleiben. Nutzt denselben api-key.
   push:
     enabled: false
-    url: "https://DEINE-SEITE.netlify.app/api/ingest"   # XuroWeb (leer lassen, wenn nicht genutzt)
-    market-url: ""           # XuroMarket, z. B. "https://DEIN-MARKT.netlify.app/api/ingest" (AH, Orders, Preise, Vermögen, RTP)
+    url: "https://DEINE-SEITE.netlify.app/api/ingest"   # SquizyyWeb (leer lassen, wenn nicht genutzt)
+    market-url: ""           # SquizyyMarket, z. B. "https://DEIN-MARKT.netlify.app/api/ingest" (AH, Orders, Preise, Vermögen, RTP)
     interval-seconds: 120    # min. 30; Netlify Free: nicht zu klein wählen
     inventory-seconds: 90    # wie oft das Inventar verknüpfter Spieler (/verify) aktualisiert wird (min. 30, nur bei Änderungen)
     max-players: 3000        # so viele Spieler (nach Spielzeit) werden für die Spielersuche mitgeschickt

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Erzeugt das XuroSMP Resource-Pack (Minecraft 1.21.4, pack_format 46) komplett ohne Fremd-Bibliotheken.
+Erzeugt das SquizyySMP Resource-Pack (Minecraft 1.21.4, pack_format 46) komplett ohne Fremd-Bibliotheken.
 Alle Texturen sind selbst gezeichnete Pixel-Art (keine Mojang-Assets).
-Aufruf:  python3 make_pack.py   ->   XuroSMP-Pack.zip + SHA1.txt
+Aufruf:  python3 make_pack.py   ->   SquizyySMP-Pack.zip + SHA1.txt
 """
 import hashlib, json, os, struct, zipfile, zlib
 
@@ -92,7 +92,7 @@ ICONS.append(from_grid([
 
 ICON_CHARS = [chr(0xE000 + i) for i in range(len(ICONS))]
 
-# ------------------------------------------------------------------ Logo (XUROSMP)
+# ------------------------------------------------------------------ Logo (SQUIZYYSMP)
 LETTERS = {
     'X': ["X...X", "X...X", ".X.X.", "..X..", ".X.X.", "X...X", "X...X"],
     'U': ["X...X", "X...X", "X...X", "X...X", "X...X", "X...X", ".XXX."],
@@ -104,7 +104,7 @@ LETTERS = {
 }
 
 
-def make_logo(text="XUROSMP", scale=2):
+def make_logo(text="SQUIZYYSMP", scale=2):
     gw = len(text) * 6 * scale - scale          # Breite ohne letzten Abstand
     im = Img(gw + 2, 7 * scale + 2)
     c0, c1 = (150, 80, 255), (255, 90, 200)
@@ -241,7 +241,7 @@ ITEM_MODELS = {
 # ------------------------------------------------------------------ Pack zusammenbauen
 def build():
     files = {}
-    files['pack.mcmeta'] = json.dumps({"pack": {"pack_format": 46, "description": "§dXuroSMP §7Resource-Pack"}}, ensure_ascii=False).encode('utf-8')
+    files['pack.mcmeta'] = json.dumps({"pack": {"pack_format": 46, "description": "§dSquizyySMP §7Resource-Pack"}}, ensure_ascii=False).encode('utf-8')
     atlas = Img(8 * len(ICONS), 8)
     for i, ic in enumerate(ICONS):
         atlas.blit(ic, i * 8, 0)
@@ -265,7 +265,7 @@ def build():
         files[f'assets/minecraft/items/{base}.json'] = json.dumps(d).encode()
     files['pack.png'] = ICONS[1].scaled(8).png()
 
-    zpath = os.path.join(OUT, 'XuroSMP-Pack.zip')
+    zpath = os.path.join(OUT, 'SquizyySMP-Pack.zip')
     with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
         for name in sorted(files):
             zi = zipfile.ZipInfo(name, date_time=(2024, 1, 1, 0, 0, 0))

@@ -1,17 +1,17 @@
 # CoveSMP: Server aufsetzen
 
-Gleiches Plugin wie XuroSMP (SMPCore), nur mit eigener Config und eigenem Pack. Der Server ist komplett getrennt: eigene Daten, eigene Welt, eigene Spieler-Stats.
+Gleiches Plugin wie SquizyySMP (SMPCore), nur mit eigener Config und eigenem Pack. Der Server ist komplett getrennt: eigene Daten, eigene Welt, eigene Spieler-Stats.
 
 ## 1. Server vorbereiten
 1. Neuen Minecraft-Server bei deinem Hoster anlegen (eigener Server, eigener Port, z. B. 25566, wenn er auf derselben Maschine laeuft).
-2. Paper in derselben Version wie bei XuroSMP (Paper 26.3) herunterladen, einmal starten, `eula=true` setzen.
+2. Paper in derselben Version wie bei SquizyySMP (Paper 26.3) herunterladen, einmal starten, `eula=true` setzen.
 3. In `server.properties`: `motd`, `server-port`, `online-mode=true`, `level-seed` leer lassen (zufaellige Welt).
 4. Domain/Subdomain `covesmp.enderman.cloud` auf die neue IP (und ggf. SRV-Eintrag fuer den Port) zeigen lassen.
 
 ## 2. Plugins
-Aus `plugins/` des XuroSMP-Servers (oder den GitHub-Releases) kopieren:
+Aus `plugins/` des SquizyySMP-Servers (oder den GitHub-Releases) kopieren:
 - `SMPCore.jar` (neuestes Build von XuroSMP2/SMPCORE)
-- Die gleichen Zusatzplugins wie bei XuroSMP (z. B. Floodgate/Geyser fuer Bedrock, falls genutzt)
+- Die gleichen Zusatzplugins wie bei SquizyySMP (z. B. Floodgate/Geyser fuer Bedrock, falls genutzt)
 
 Server einmal starten, dann stoppen. Es entsteht `plugins/SMPCore/`.
 
@@ -39,4 +39,4 @@ Server einmal starten, dann stoppen. Es entsteht `plugins/SMPCore/`.
 4. Zum Schluss `maintenance` aus, Discord-Link eintragen, ankuendigen.
 
 ## 6. Optional: Website und Bot
-Nicht im Lieferumfang. Die Web-API ist abgeschaltet (`web-api.push.enabled: false`), damit CoveSMP keine Daten an die XuroSMP-Seite schickt. Wenn es eine eigene Seite gibt: URL und neuen API-Key eintragen.
+Nicht im Lieferumfang. Die Web-API ist abgeschaltet (`web-api.push.enabled: false`), damit CoveSMP keine Daten an die SquizyySMP-Seite schickt. Wenn es eine eigene Seite gibt: URL und neuen API-Key eintragen.

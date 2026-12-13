@@ -31,5 +31,5 @@ def patch(zip_name, sha_name):
     print(zip_name, sha)
 
 if __name__ == '__main__':
-    patch('XuroSMP-Pack.zip', 'SHA1.txt')
-    patch('XuroSMP-Weihnachten.zip', 'SHA1-Weihnachten.txt')
+    patch('SquizyySMP-Pack.zip', 'SHA1.txt')
+    patch('SquizyySMP-Weihnachten.zip', 'SHA1-Weihnachten.txt')

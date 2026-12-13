@@ -1,4 +1,4 @@
-XuroSMP Crystal-Pack
+SquizyySMP Crystal-Pack
 Optik: SUPER TOOLS (Hammer, Mega-Hammer, Excavator, Holzfaeller-Axt) = komplett GOLD | CRYSTAL-Tools/Ruestung = LILA NETHERITE (+ Silence-Trim in Amethyst per tools.yml)
 Neu erzeugen: python3 make_tools.py
 Items per CustomModelData (Plugin: tools.yml "model:"):

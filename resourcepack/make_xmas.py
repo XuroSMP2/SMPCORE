@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Erzeugt das XuroSMP WEIHNACHTS-Pack (XuroSMP-Weihnachten.zip): das aktuelle XuroSMP-Pack.zip (Crystal-Tools, Rüstung, Icons, Logo)
+Erzeugt das SquizyySMP WEIHNACHTS-Pack (SquizyySMP-Weihnachten.zip): das aktuelle SquizyySMP-Pack.zip (Crystal-Tools, Rüstung, Icons, Logo)
 plus Weihnachts-Extras: rotes Geschenk-Chest-Modell (einzelne Truhe), Zuckerstange, Plätzchen, Weihnachtsstern.
-Alle Texturen selbst gezeichnet. Aufruf:  python3 make_xmas.py   ->   XuroSMP-Weihnachten.zip + SHA1-Weihnachten.txt
+Alle Texturen selbst gezeichnet. Aufruf:  python3 make_xmas.py   ->   SquizyySMP-Weihnachten.zip + SHA1-Weihnachten.txt
 """
 import hashlib, json, os, random, zipfile
 import make_pack as mp
@@ -166,16 +166,16 @@ def xmas_logo():
 
 
 def build():
-    """Baut auf dem ECHTEN Pack (XuroSMP-Pack.zip, HD-Texturen aus dem Artwork-Sheet) auf und ergänzt nur die Weihnachts-Extras.
+    """Baut auf dem ECHTEN Pack (SquizyySMP-Pack.zip, HD-Texturen aus dem Artwork-Sheet) auf und ergänzt nur die Weihnachts-Extras.
     So behalten Crystal-Tools, Rüstung, Icons und Logo ihr aktuelles Aussehen."""
-    base_zip = os.path.join(OUT, 'XuroSMP-Pack.zip')
+    base_zip = os.path.join(OUT, 'SquizyySMP-Pack.zip')
     files = {}
     with zipfile.ZipFile(base_zip) as z:
         for n in z.namelist():
             if not n.endswith('/'):
                 files[n] = z.read(n)
     mc = json.loads(files['pack.mcmeta'].decode('utf-8'))
-    mc['pack']['description'] = "§dXuroSMP §7Crystal-Pack §c+ Weihnachten\n§8xurosmp.daronlo.com"
+    mc['pack']['description'] = "§dSquizyySMP §7Crystal-Pack §c+ Weihnachten\n§8xurosmp.daronlo.com"
     files['pack.mcmeta'] = json.dumps(mc, ensure_ascii=False, indent=2).encode('utf-8')
 
     for name, img in XTEX.items():
@@ -193,7 +193,7 @@ def build():
     import xmas_chest
     files['assets/minecraft/textures/entity/chest/normal.png'] = xmas_chest.chest_texture_hd().png()
 
-    zpath = os.path.join(OUT, 'XuroSMP-Weihnachten.zip')
+    zpath = os.path.join(OUT, 'SquizyySMP-Weihnachten.zip')
     with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
         for name in sorted(files):
             zi = zipfile.ZipInfo(name, date_time=(2024, 1, 1, 0, 0, 0))

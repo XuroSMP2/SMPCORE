@@ -57,5 +57,5 @@ def patch(path, sha_name, extra):
 
 if __name__ == '__main__':
     e = files()
-    patch(os.path.join(HERE, 'XuroSMP-Pack.zip'), 'SHA1.txt', e)
-    patch(os.path.join(HERE, 'XuroSMP-Weihnachten.zip'), 'SHA1-Weihnachten.txt', e)
+    patch(os.path.join(HERE, 'SquizyySMP-Pack.zip'), 'SHA1.txt', e)
+    patch(os.path.join(HERE, 'SquizyySMP-Weihnachten.zip'), 'SHA1-Weihnachten.txt', e)
