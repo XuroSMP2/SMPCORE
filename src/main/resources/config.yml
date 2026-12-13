@@ -520,13 +520,19 @@ ban:
   broadcast: true          # false = Bans nur dem Team anzeigen
   appeal-text: ""          # z. B. "Entbannung: discord.gg/..." (steht im Kick-Bildschirm)
 
-# End Crystals: eigenes, schweres Crafting-Rezept (formlos: Reihenfolge im Crafting-Gitter egal, max. 9 Zutaten).
-# Funktioniert auch ohne diesen Block mit den Standardwerten unten. items = MATERIAL:Anzahl
+# End Crystals: eigenes, schweres Crafting-Rezept (festes Muster, Reihenfolge im Gitter zaehlt).
+# Funktioniert auch ohne diesen Block mit dem Standardmuster. Jeder Buchstabe in shape steht fuer eine Zutat aus ingredients.
 endcrystal-recipe:
   enabled: true
-  remove-vanilla: true     # Vanilla-Rezept (Glas + Ghast-Träne + Enderauge) entfernen
+  remove-vanilla: true     # Vanilla-Rezept (Glas + Ghast-Traene + Enderauge) entfernen
   amount: 1
-  items: ["NETHERITE_SCRAP:3", "DIAMOND:2", "GHAST_TEAR:1", "GLASS:2", "ENDER_EYE:1"]
+  shape: ["DSD", "SES", "TGT"]
+  ingredients:
+    D: DIAMOND
+    S: NETHERITE_SCRAP
+    E: ENDER_EYE
+    T: GHAST_TEAR
+    G: GLASS
 
 # Anti-Piechart / Anti-Base-Finding. Das F3-Piechart läuft im Client; serverseitig lässt es sich nur abmildern:
 #  - reduced-debug-info: F3 zeigt keine Koordinaten und keine Chunk-Infos
