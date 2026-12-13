@@ -175,7 +175,7 @@ def build():
             if not n.endswith('/'):
                 files[n] = z.read(n)
     mc = json.loads(files['pack.mcmeta'].decode('utf-8'))
-    mc['pack']['description'] = "§dSquizyySMP §7Crystal-Pack §c+ Weihnachten\n§8xurosmp.daronlo.com"
+    mc['pack']['description'] = "§dSquizyySMP §7Resource-Pack §c+ Weihnachten\n§8xurosmp.daronlo.com"
     files['pack.mcmeta'] = json.dumps(mc, ensure_ascii=False, indent=2).encode('utf-8')
 
     for name, img in XTEX.items():

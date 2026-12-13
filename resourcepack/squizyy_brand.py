@@ -96,5 +96,5 @@ def patch(old, new, sha_name, desc):
     open(os.path.join(HERE, sha_name), 'w').write(sha + '\n'); print(new, sha)
 
 if __name__ == '__main__':
-    patch('SquizyySMP-Pack.zip', 'SquizyySMP-Pack.zip', 'SHA1.txt', "§dSquizyy§6SMP §7Crystal-Pack\n§8xurosmp.daronlo.com")
+    patch('SquizyySMP-Pack.zip', 'SquizyySMP-Pack.zip', 'SHA1.txt', "§dSquizyy§6SMP §7Resource-Pack\n§8xurosmp.daronlo.com")
     patch('SquizyySMP-Weihnachten.zip', 'SquizyySMP-Weihnachten.zip', 'SHA1-Weihnachten.txt', "§dSquizyy§6SMP §7Weihnachten\n§8xurosmp.daronlo.com")
