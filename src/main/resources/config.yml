@@ -258,24 +258,22 @@ announcer:
 # Platzhalter: %player% %money% %gems% %crystals% %kills% %deaths% %playtime% %online% %max% %bounty% %ping% %rank% %keyall% %clan% %server% %ip% %IP%
 # Stars = %crystals% (AFK-Währung).
 scoreboard:
-  # Titel = eine einzige Rahmen-Grafik (panel) mit Logo. Der Rahmen ist 129 px breit und 14 Zeilen hoch:
-  # NICHT die Zeilenzahl aendern und keine Zeile breiter als ca. 115 px machen, sonst passt der Rahmen nicht mehr.
-  title: "%i_panel%"
+  # Titel = Logo (Pack-Zeichen). Trenner = %i_divider%. Bis zu 15 Zeilen moeglich.
+  title: "%i_sblogo%"
   lines:
-  - " "
-  - " "
-  - " %i_money% <white>Geld <gold>%money%"
-  - " %i_gems% <white>Gems <#D45BFF>%gems%"
-  - " %i_stars% <white>Stars <yellow>%crystals%"
-  - " %i_kills% <white>Kills <#C9C2E8>%kills%"
-  - " %i_deaths% <white>Tode <#E6E6E6>%deaths%"
-  - " %i_clan% <white>Clan <gradient:#3F8CFF:#FFC83D>%clan%</gradient>"
-  - " %i_ping% <white>Ping <#55E86A>%ping%ms"
-  - " %i_keyall% <white>Keyall <#3FB6FF>%keyall%"
-  - " %i_time% <white>Spielzeit <#55E86A>%playtime%"
-  - " "
-  - " <gradient:#B14BFF:#FFC83D>xurosmp.daronlo.com</gradient>"
-  - " <gray>%online%<dark_gray>/<gray>%max%"
+  - "%i_divider%"
+  - "%i_money% <white>Geld <gold>%money%"
+  - "%i_gems% <white>Gems <#D45BFF>%gems%"
+  - "%i_stars% <white>Stars <yellow>%crystals%"
+  - "%i_kills% <white>Kills <#C9C2E8>%kills%"
+  - "%i_deaths% <white>Tode <#E6E6E6>%deaths%"
+  - "%i_clan% <white>Clan <gradient:#3F8CFF:#FFC83D>%clan%</gradient>"
+  - "%i_ping% <white>Ping <#55E86A>%ping%ms"
+  - "%i_keyall% <white>Keyall <#3FB6FF>%keyall%"
+  - "%i_time% <white>Spielzeit <#55E86A>%playtime%"
+  - "%i_divider%"
+  - "<gradient:#B14BFF:#FFC83D>xurosmp.daronlo.com</gradient>"
+  - "<gray>%online%<dark_gray>/<gray>%max%"
 
 # ===== Jedes Item verkaufbar =====
 # Items ohne festen Preis in shop.yml bekommen automatisch einen Preis (nach Art des Items).
