@@ -283,8 +283,8 @@ sell:
   default-price: 1.0       # Preis für alles, was keine Regel trifft (wird ebenfalls mit multiplier malgenommen)
   overrides:               # feste Preise pro Stück (ohne multiplier). Gelten vor shop.yml und den Auto-Preisen.
     # --- Farm-Meta ---
-    CACTUS: 21             # Kaktusfarm-Meta
-    GREEN_DYE: 42          # Kaktus im Ofen geschmolzen = doppelter Erlös
+    CACTUS: 71             # Kaktusfarm-Meta
+    GREEN_DYE: 142         # Kaktus im Ofen geschmolzen = doppelter Erlös
     SUGAR_CANE: 4
     WHEAT: 3
     CARROT: 4
