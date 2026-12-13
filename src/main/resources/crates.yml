@@ -85,8 +85,8 @@ crates:
       - {type: ITEM, material: NETHERITE_BLOCK, amount: 2, chance: 12}
       - {type: ITEM, material: ENCHANTED_GOLDEN_APPLE, amount: 16, chance: 12}
       - {type: COMMAND, command: "smptools give %player% megahammer", icon: NETHERITE_PICKAXE, name: "<dark_red>Mega-Hammer (5x5)", chance: 4}
-      - {type: COMMAND, command: "smptools give %player% crystal_pickaxe", icon: DIAMOND_PICKAXE, name: "<aqua>Crystal-Spitzhacke", chance: 3}
-      - {type: COMMAND, command: "smptools give %player% crystal_sword", icon: DIAMOND_SWORD, name: "<aqua>Crystal-Schwert", chance: 3}
+      - {type: COMMAND, command: "smptools give %player% crystal_pickaxe", icon: DIAMOND_PICKAXE, name: "<aqua>Galaxie-Spitzhacke", chance: 3}
+      - {type: COMMAND, command: "smptools give %player% crystal_sword", icon: DIAMOND_SWORD, name: "<aqua>Galaxie-Schwert", chance: 3}
       - {type: COMMAND, command: "spawner give %player% IRON_GOLEM 1", icon: SPAWNER, name: "<white>Iron Golem Spawner", chance: 3}
   special:
     name: "<light_purple><bold>Special Crate"
@@ -133,8 +133,8 @@ crates:
       - {type: COMMAND, command: "spawner give %player% IRON_GOLEM 1", icon: SPAWNER, name: "<white>Iron Golem Spawner", chance: 1.5}
       - {type: COMMAND, command: "autosell give %player% 1", icon: CHEST, name: "<green>Autosell-Kiste", chance: 1.5}
       - {type: COMMAND, command: "smptools give %player% megahammer", icon: NETHERITE_PICKAXE, name: "<dark_red>Mega-Hammer (5x5)", chance: 1}
-      - {type: COMMAND, command: "smptools give %player% crystal_pickaxe", icon: DIAMOND_PICKAXE, name: "<aqua>Crystal-Spitzhacke", chance: 0.6}
-      - {type: COMMAND, command: "smptools give %player% crystal_sword", icon: DIAMOND_SWORD, name: "<aqua>Crystal-Schwert", chance: 0.6}
+      - {type: COMMAND, command: "smptools give %player% crystal_pickaxe", icon: DIAMOND_PICKAXE, name: "<aqua>Galaxie-Spitzhacke", chance: 0.6}
+      - {type: COMMAND, command: "smptools give %player% crystal_sword", icon: DIAMOND_SWORD, name: "<aqua>Galaxie-Schwert", chance: 0.6}
   choose:
     name: "<yellow><bold>Wahl-Crate"
     key-name: "<yellow>Wahl-Key"

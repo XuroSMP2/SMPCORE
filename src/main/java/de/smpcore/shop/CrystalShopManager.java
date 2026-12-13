@@ -53,7 +53,7 @@ public final class CrystalShopManager {
 
     public List<Entry> entries() { return entries; }
 
-    /** true, wenn die Einträge feste Slots haben (Crystal-Store-Layout). */
+    /** true, wenn die Einträge feste Slots haben (Galaxie-Store-Layout). */
     public boolean hasLayout() {
         for (Entry e : entries) if (e.slot() >= 0) return true;
         return false;

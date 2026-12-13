@@ -29,7 +29,7 @@ Server einmal starten, dann stoppen. Es entsteht `plugins/SMPCore/`.
   `https://raw.githubusercontent.com/XuroSMP2/SMPCORE/main/resourcepack/CoveSMP-Pack.zip`
 - SHA1 steht in `resourcepack/SHA1-Cove.txt` und in der Config.
 - Wer das Pack aendert (`python3 resourcepack/make_covesmp.py`), muss die neue SHA1 in `resourcepack.sha1` eintragen.
-- Spieler sehen: COVESMP-Logo in TAB-Liste und Scoreboard, tuerkise Crystal-Ausruestung.
+- Spieler sehen: COVESMP-Logo in TAB-Liste und Scoreboard, tuerkise Galaxie Tools.
 - Test im Spiel: `/smpcore packsend`.
 
 ## 5. Spawn, Welt und Team

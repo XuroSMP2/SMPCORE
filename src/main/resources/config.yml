@@ -265,14 +265,14 @@ scoreboard:
   - " "
   - " "
   - "%i_pad4%%i_money% <white>Geld <gold>%money%"
-  - "%i_pad4%%i_gems% <white>Gems <light_purple>%gems%"
+  - "%i_pad4%%i_gems% <white>Gems <#D45BFF>%gems%"
   - "%i_pad4%%i_stars% <white>Stars <yellow>%crystals%"
-  - "%i_pad4%%i_kills% <white>Kills <gold>%kills%"
-  - "%i_pad4%%i_deaths% <white>Tode <#B14BFF>%deaths%"
-  - "%i_pad4%%i_clan% <white>Clan <gradient:#B14BFF:#FFC83D>%clan%</gradient>"
-  - "%i_pad4%%i_ping% <white>Ping <green>%ping%ms"
-  - "%i_pad4%%i_keyall% <white>Keyall <aqua>%keyall%"
-  - "%i_pad4%%i_time% <white>Spielzeit <green>%playtime%"
+  - "%i_pad4%%i_kills% <white>Kills <#C9C2E8>%kills%"
+  - "%i_pad4%%i_deaths% <white>Tode <#E6E6E6>%deaths%"
+  - "%i_pad4%%i_clan% <white>Clan <gradient:#3F8CFF:#FFC83D>%clan%</gradient>"
+  - "%i_pad4%%i_ping% <white>Ping <#55E86A>%ping%ms"
+  - "%i_pad4%%i_keyall% <white>Keyall <#3FB6FF>%keyall%"
+  - "%i_pad4%%i_time% <white>Spielzeit <#55E86A>%playtime%"
   - " "
   - "%i_pad4%<gradient:#B14BFF:#FFC83D>xurosmp.daronlo.com</gradient>"
   - "%i_pad4%<gray>%online%<dark_gray>/<gray>%max%"
@@ -423,11 +423,11 @@ enderchest:
 # ===== Resource-Pack (nur Java; Bedrock-Spieler bekommen automatisch die Unicode-Fallbacks) =====
 # 1. Pack-ZIP (resourcepack/SquizyySMP-Pack.zip) irgendwo mit DIREKTEM Download-Link hosten (z.B. GitHub: Raw-Link der Datei im öffentlichen Repo)
 # 2. url und sha1 (steht in resourcepack/SHA1.txt) hier eintragen, enabled auf true
-# Das Pack enthält: lila "Crystal"-Ausrüstung, rote/orange Hammer/Excavator, Scoreboard-Icons und TAB-Logo.
+# Das Pack enthält: lila "Galaxie"-Ausrüstung, rote/orange Hammer/Excavator, Scoreboard-Icons und TAB-Logo.
 resourcepack:
   enabled: false
   url: ""
-  sha1: "cafc03d254251495ee4a3bee8a5f05281e41d174"
+  sha1: "3ceaad0a913beae7e356799bf716c020f4f265ae"
   force: false
   # Weihnachts-Pack: wird in der Saison (27.11.-06.01.) statt des normalen Packs geschickt. SquizyySMP-Weihnachten.zip hosten, Link + SHA-1 eintragen.
   xmas: {enabled: false, url: "", sha1: ""}

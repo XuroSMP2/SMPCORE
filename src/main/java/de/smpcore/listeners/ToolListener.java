@@ -123,7 +123,7 @@ public final class ToolListener implements Listener {
         } finally { Msg.use(prev); }
     }
 
-    /** Crystal-Eimer (mode: infinite): wird beim Platzieren von Wasser/Lava nie leer. */
+    /** Galaxie-Eimer (mode: infinite): wird beim Platzieren von Wasser/Lava nie leer. */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBucketEmpty(PlayerBucketEmptyEvent e) {
         ItemStack used = e.getPlayer().getInventory().getItem(e.getHand());
