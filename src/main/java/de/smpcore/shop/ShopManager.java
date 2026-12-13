@@ -73,7 +73,7 @@ public final class ShopManager {
         return autoPrice(m);
     }
 
-    private static final Map<String, Double> DEFAULT_OVERRIDES = Map.of("CACTUS", 21.0, "GREEN_DYE", 42.0);
+    private static final Map<String, Double> DEFAULT_OVERRIDES = Map.of("CACTUS", 21.0, "GREEN_DYE", 42.0, "SWEET_BERRIES", 15.0);
 
     private static final Set<String> NO_SELL = Set.of("BEDROCK", "BARRIER", "COMMAND_BLOCK", "CHAIN_COMMAND_BLOCK", "REPEATING_COMMAND_BLOCK",
             "STRUCTURE_BLOCK", "STRUCTURE_VOID", "JIGSAW", "DEBUG_STICK", "LIGHT", "SPAWNER", "KNOWLEDGE_BOOK");
