@@ -427,7 +427,7 @@ enderchest:
 resourcepack:
   enabled: false
   url: ""
-  sha1: "3ceaad0a913beae7e356799bf716c020f4f265ae"
+  sha1: "0683d8645a58bee8d2a04e70a14aec78d5850451"
   force: false
   # Weihnachts-Pack: wird in der Saison (27.11.-06.01.) statt des normalen Packs geschickt. SquizyySMP-Weihnachten.zip hosten, Link + SHA-1 eintragen.
   xmas: {enabled: false, url: "", sha1: ""}

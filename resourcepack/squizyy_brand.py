@@ -76,7 +76,7 @@ def font(sb, lg):
     # Grossbild-Logo (Menues) 24 hoch; Scoreboard-Titel 20 hoch; Trenner 3 hoch
     prov.append({"type": "bitmap", "file": "xurosmp:item/logo.png", "ascent": 20, "height": 24, "chars": [""]})
     prov.append({"type": "bitmap", "file": "xurosmp:item/logo_sb.png", "ascent": 17, "height": 20, "chars": [""]})
-    prov.append({"type": "bitmap", "file": "xurosmp:item/divider.png", "ascent": 5, "height": 3, "chars": [""]})
+    prov.append({"type": "bitmap", "file": "xurosmp:item/divider.png", "ascent": 3, "height": 3, "chars": [""]})
     return json.dumps({"providers": prov}).encode('ascii')
 
 def patch(old, new, sha_name, desc):
