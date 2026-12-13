@@ -66,6 +66,9 @@ def panel():
     for cx, cy in ((6, 6), (PW - 7, 6)):
         for ox, oy in star:
             px[cx + ox, cy + oy] = (255, 236, 150, 255) if (ox, oy) != (0, 0) else (255, 255, 255, 255)
+    lg = Image.open(SRC).convert('RGBA'); lg = lg.crop(lg.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox())
+    lw = 72; lg = lg.resize((lw, round(lg.height * lw / lg.width)), Image.LANCZOS)
+    im.alpha_composite(lg, ((PW - lw) // 2, 3))
     b = io.BytesIO(); im.save(b, 'PNG', optimize=True); return b.getvalue()
 
 def font(sb, lg):
@@ -79,12 +82,38 @@ def font(sb, lg):
     prov.append({"type": "bitmap", "file": "xurosmp:item/divider.png", "ascent": 3, "height": 3, "chars": [""]})
     return json.dumps({"providers": prov}).encode('ascii')
 
+NEWTINT = 0xFF7A35E8 - (1 << 32)
+def galaxy(files):
+    import galaxy_items as gi
+    for n in gi.SPRITES:
+        files[T + f'squizyy_{n}.png'] = gi.png(n)
+        mp = f'assets/xurosmp/models/item/crystal_{n}.json'
+        if mp in files:
+            m = json.loads(files[mp]); m['textures'] = {'layer0': f'xurosmp:item/squizyy_{n}'}
+            files[mp] = json.dumps(m, indent=2).encode()
+    def walk(o):
+        if isinstance(o, dict):
+            mod = o.get('model')
+            if isinstance(mod, str) and mod.startswith('xurosmp:item/crystal_') and mod.rsplit('_', 1)[-1] in gi.SPRITES:
+                o.pop('tints', None)
+            for k, v in list(o.items()):
+                if v == -3641601: o[k] = NEWTINT
+                else: walk(v)
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                if v == -3641601: o[i] = NEWTINT
+                else: walk(v)
+    for n in list(files):
+        if (n.startswith('assets/minecraft/items/') or n.startswith('assets/xurosmp/equipment/')) and n.endswith('.json'):
+            d = json.loads(files[n]); walk(d); files[n] = json.dumps(d, indent=2).encode()
+
 def patch(old, new, sha_name, desc):
     p_old = os.path.join(HERE, old); p_new = os.path.join(HERE, new)
     src = zipfile.ZipFile(p_old); files = {n: src.read(n) for n in src.namelist() if not n.endswith('/')}; src.close()
     big, _ = logo(192); sb, _ = logo(256)
     files[T + 'logo.png'] = big; files[T + 'logo_sb.png'] = sb; files[T + 'divider.png'] = divider(); files[T + 'panel.png'] = panel()
     files['assets/minecraft/font/default.json'] = font(sb, big)
+    galaxy(files)
     mc = json.loads(files['pack.mcmeta']); mc['pack']['description'] = desc; files['pack.mcmeta'] = json.dumps(mc, ensure_ascii=False, indent=2).encode()
     for n in list(files):
         if n.endswith('.txt') or n.endswith('.md'):
