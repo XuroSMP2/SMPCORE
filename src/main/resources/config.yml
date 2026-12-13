@@ -520,6 +520,10 @@ ban:
   broadcast: true          # false = Bans nur dem Team anzeigen
   appeal-text: ""          # z. B. "Entbannung: discord.gg/..." (steht im Kick-Bildschirm)
 
+# /back zum Todesort: false = nach einem Tod durch einen Spieler gibt es KEIN /back (Tod durch Mobs, Lava, Fallschaden usw. weiterhin).
+back:
+  after-pvp-death: false
+
 # End Crystals: eigenes, schweres Crafting-Rezept (festes Muster, Reihenfolge im Gitter zaehlt).
 # Funktioniert auch ohne diesen Block mit dem Standardmuster. Jeder Buchstabe in shape steht fuer eine Zutat aus ingredients.
 endcrystal-recipe:

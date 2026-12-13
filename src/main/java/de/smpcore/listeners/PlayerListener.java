@@ -69,8 +69,13 @@ public final class PlayerListener implements Listener {
         PlayerData vd = plugin.data().get(victim.getUniqueId());
         if (vd != null) vd.deaths++;
         plugin.clans().addDeath(victim.getUniqueId());
-        if (vd != null) vd.lastLocation = victim.getLocation().clone();
         Player killer = victim.getKiller();
+        // /back zum Todesort: nur nach Tod durch Mob/Umwelt. Von Spielern getoetet = kein /back (sonst zu stark im PvP).
+        if (vd != null) {
+            boolean byPlayer = killer != null && !killer.equals(victim);
+            if (byPlayer && !plugin.getConfig().getBoolean("back.after-pvp-death", false)) vd.lastLocation = null;
+            else vd.lastLocation = victim.getLocation().clone();
+        }
         if (killer == null || killer.equals(victim)) return;
         PlayerData kd = plugin.data().get(killer.getUniqueId());
         plugin.clans().addKill(killer.getUniqueId());
