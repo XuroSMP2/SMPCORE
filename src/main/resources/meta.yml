@@ -4,10 +4,6 @@ menu-title: "<gold><bold>Aktuelle Meta"
 title: "<gold><bold>Aktuelle Meta"
 updated: "15.12.2026"
 entries:
-  - icon: CACTUS
-    name: "<green><bold>Kaktus-Farm"
-    rating: "<yellow>★★★★★"
-    lore: ["<gray>Automatische Kaktusfarm + Trichter in", "<gray>eine <green>Autosell-Kiste<gray>: Geld ohne Aufwand."]
   - icon: TNT
     name: "<red><bold>Staerkste TNT"
     rating: "<yellow>★★★★★"
