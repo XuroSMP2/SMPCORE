@@ -2,12 +2,24 @@
 # icon = Material, rating = frei (z.B. Sterne), lore = Beschreibung (MiniMessage). Max. 14 Eintraege.
 menu-title: "<gold><bold>Aktuelle Meta"
 title: "<gold><bold>Aktuelle Meta"
-updated: "13.12.2026"
+updated: "15.12.2026"
 entries:
   - icon: CACTUS
     name: "<green><bold>Kaktus-Farm"
     rating: "<yellow>★★★★★"
     lore: ["<gray>Automatische Kaktusfarm + Trichter in", "<gray>eine <green>Autosell-Kiste<gray>: Geld ohne Aufwand."]
+  - icon: TNT
+    name: "<red><bold>Staerkste TNT"
+    rating: "<yellow>★★★★★"
+    lore: ["<gray>TNT-Kanone + Wasser: Bloecke weg, Kisten heil.", "<gray>Perfekt zum Raiden und Schnell-Abbauen.", "<dark_gray>Viele TNT stapeln = riesiger Krater"]
+  - icon: SUGAR_CANE
+    name: "<green><bold>Zuckerrohr-Farm"
+    rating: "<yellow>★★★★☆"
+    lore: ["<gray>Beobachter-Farm in Hoehe + Trichter in", "<gray>eine <green>Autosell-Kiste<gray>. <white>$4 <gray>pro Stueck.", "<dark_gray>Viele Reihen = viel Geld im AFK"]
+  - icon: DIAMOND
+    name: "<aqua><bold>Diamanten"
+    rating: "<yellow>★★★★★"
+    lore: ["<gray>Tief minen (Y -58) mit <white>Squizyy Quake<gray>.", "<gray>Verkauf: <white>$220 <gray>pro Diamant, Block $1980.", "<dark_gray>Mit Glueck-Verzauberung noch mehr"]
   - icon: CHEST
     name: "<green><bold>Autosell-Kiste"
     rating: "<yellow>★★★★★"
