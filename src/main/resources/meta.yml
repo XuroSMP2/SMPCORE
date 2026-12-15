@@ -11,11 +11,11 @@ entries:
   - icon: SUGAR_CANE
     name: "<green><bold>Zuckerrohr-Farm"
     rating: "<yellow>★★★★☆"
-    lore: ["<gray>Beobachter-Farm in Hoehe + Trichter in", "<gray>eine <green>Autosell-Kiste<gray>. <white>$4 <gray>pro Stueck.", "<dark_gray>Viele Reihen = viel Geld im AFK"]
+    lore: ["<gray>Beobachter-Farm in Hoehe + Trichter in", "<gray>eine <green>Autosell-Kiste<gray>. <white>$6 <gray>pro Stueck.", "<dark_gray>Viele Reihen = viel Geld im AFK"]
   - icon: DIAMOND
     name: "<aqua><bold>Diamanten"
     rating: "<yellow>★★★★★"
-    lore: ["<gray>Tief minen (Y -58) mit <white>Squizyy Quake<gray>.", "<gray>Verkauf: <white>$220 <gray>pro Diamant, Block $1980.", "<dark_gray>Mit Glueck-Verzauberung noch mehr"]
+    lore: ["<gray>Tief minen (Y -58) mit <white>Squizyy Quake<gray>.", "<gray>Verkauf: <white>$280 <gray>pro Diamant, Block $2520.", "<dark_gray>Mit Glueck-Verzauberung noch mehr"]
   - icon: CHEST
     name: "<green><bold>Autosell-Kiste"
     rating: "<yellow>★★★★★"
