@@ -193,6 +193,7 @@ bounty:
   min-amount: 1000
 
 crates:
+  hologram: true                # schwebender Titel über jeder Crate (false = nur Partikel)
   broadcast-chance-below: 5.0   # Gewinne mit weniger als X% Chance werden gebroadcastet
 
 teleport:

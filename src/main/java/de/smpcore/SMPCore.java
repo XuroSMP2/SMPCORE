@@ -391,6 +391,7 @@ public final class SMPCore extends JavaPlugin {
         SignInput.cleanup();
         if (spoof != null) spoof.shutdown();
         if (webApi != null) webApi.stop();
+        if (crates != null) crates.shutdown();
         if (holograms != null) holograms.stop();
         if (bossbar != null) bossbar.stop();
         if (spawners != null) spawners.displays().stop();

@@ -10,7 +10,10 @@ import de.smpcore.util.Persist;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Display;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.TextDisplay;
 import org.bukkit.inventory.ItemStack;
 
 import java.io.File;
@@ -249,20 +252,104 @@ public final class CrateManager {
         }
     }
 
-    // ---------- Partikel an Crate-Blöcken ----------
+    // ---------- Design der Crate-Blöcke: Doppelhelix in Crate-Farbe + schwebender Titel ----------
+    private final Map<String, UUID> holos = new HashMap<>();
+    private int tick;
+
+    /** Farbe einer Crate (nach ID, sonst Squizyy-Lila). */
+    public static Color themeColor(String id) {
+        return switch (id.toLowerCase(Locale.ROOT)) {
+            case "common" -> Color.fromRGB(0x4ADE80);
+            case "rare" -> Color.fromRGB(0x38BDF8);
+            case "epic" -> Color.fromRGB(0xA855F7);
+            case "legendary" -> Color.fromRGB(0xFBBF24);
+            case "mythic" -> Color.fromRGB(0xFB923C);
+            case "special" -> Color.fromRGB(0xE879F9);
+            case "choose" -> Color.fromRGB(0xFDE047);
+            default -> Color.fromRGB(0xB14BFF);
+        };
+    }
+
+    /** Seltenheit nach Gewinnchance in % (für Animation und Vorschau). */
+    public static String rarityName(double chance) {
+        return chance <= 1 ? "<gold>Mythisch" : chance <= 3 ? "<light_purple>Legendär" : chance <= 8 ? "<dark_purple>Episch"
+                : chance <= 20 ? "<aqua>Selten" : "<gray>Gewöhnlich";
+    }
+
+    public static Material rarityPane(double chance) {
+        return chance <= 1 ? Material.ORANGE_STAINED_GLASS_PANE : chance <= 3 ? Material.MAGENTA_STAINED_GLASS_PANE
+                : chance <= 8 ? Material.PURPLE_STAINED_GLASS_PANE : chance <= 20 ? Material.LIGHT_BLUE_STAINED_GLASS_PANE
+                : Material.GRAY_STAINED_GLASS_PANE;
+    }
+
     public void startParticles() {
         Bukkit.getScheduler().runTaskTimer(plugin, () -> {
-            for (String key : plugin.data().crateBlocks().keySet()) {
-                String[] s = key.split(";");
+            tick += 2;
+            boolean holoPass = tick % 100 == 2 || tick == 2;
+            boolean holoOn = plugin.getConfig().getBoolean("crates.hologram", true);
+            Set<String> alive = new HashSet<>();
+            for (Map.Entry<String, String> en : new ArrayList<>(plugin.data().crateBlocks().entrySet())) {
+                String[] s = en.getKey().split(";");
                 if (s.length < 4) continue;
                 World w = Bukkit.getWorld(s[0]);
                 if (w == null) continue;
                 try {
                     int x = Integer.parseInt(s[1]), y = Integer.parseInt(s[2]), z = Integer.parseInt(s[3]);
                     if (!w.isChunkLoaded(x >> 4, z >> 4)) continue;
-                    w.spawnParticle(Particle.END_ROD, x + 0.5, y + 1.2, z + 0.5, 2, 0.25, 0.25, 0.25, 0.01);
+                    alive.add(en.getKey());
+                    Location base = new Location(w, x + 0.5, y + 1.0, z + 0.5);
+                    if (w.getNearbyPlayers(base, 32).isEmpty()) continue;
+                    Color col = themeColor(en.getValue());
+                    Particle.DustOptions dust = new Particle.DustOptions(col, 1.1f);
+                    double h = (tick % 50) / 50.0 * 1.7;
+                    for (int i = 0; i < 2; i++) {
+                        double a = tick * 0.16 + i * Math.PI;
+                        w.spawnParticle(Particle.DUST, base.getX() + Math.cos(a) * 0.75, base.getY() + h, base.getZ() + Math.sin(a) * 0.75, 1, 0, 0, 0, 0, dust);
+                    }
+                    if (tick % 10 == 0)
+                        for (int i = 0; i < 12; i++) {
+                            double a = i * Math.PI / 6;
+                            w.spawnParticle(Particle.DUST, base.getX() + Math.cos(a) * 0.62, base.getY() + 0.05, base.getZ() + Math.sin(a) * 0.62, 1, 0, 0, 0, 0,
+                                    new Particle.DustOptions(Color.fromRGB(0xFFC83D), 0.8f));
+                        }
+                    if (tick % 20 == 0) w.spawnParticle(Particle.END_ROD, base.getX(), base.getY() + 1.9, base.getZ(), 2, 0.2, 0.15, 0.2, 0.01);
+                    if (holoPass && holoOn) hologram(en.getKey(), en.getValue(), base.clone().add(0, 1.55, 0));
                 } catch (NumberFormatException ignored) { }
             }
-        }, 40L, 20L);
+            if (holoPass || !holoOn) {
+                Iterator<Map.Entry<String, UUID>> it = holos.entrySet().iterator();
+                while (it.hasNext()) {
+                    Map.Entry<String, UUID> h = it.next();
+                    if (holoOn && alive.contains(h.getKey())) continue;
+                    Entity e = Bukkit.getEntity(h.getValue());
+                    if (e != null) e.remove();
+                    it.remove();
+                }
+            }
+        }, 40L, 2L);
+    }
+
+    private void hologram(String key, String crateId, Location at) {
+        Crate c = crates.get(crateId.toLowerCase(Locale.ROOT));
+        if (c == null) return;
+        net.kyori.adventure.text.Component text = Msg.c(c.name + "\n<dark_gray>━━━━━━━━━━\n<gray>Rechtsklick: <yellow>Öffnen\n<gray>Linksklick: <yellow>Vorschau");
+        UUID id = holos.get(key);
+        Entity e = id == null ? null : Bukkit.getEntity(id);
+        if (e instanceof TextDisplay td && td.isValid()) { td.text(text); return; }
+        TextDisplay td = at.getWorld().spawn(at, TextDisplay.class, d -> {
+            d.text(text);
+            d.setBillboard(Display.Billboard.CENTER);
+            d.setBackgroundColor(Color.fromARGB(110, 8, 3, 19));
+            d.setShadowed(true);
+            d.setPersistent(false);
+            d.setAlignment(TextDisplay.TextAlignment.CENTER);
+            d.setViewRange(0.6f);
+        });
+        holos.put(key, td.getUniqueId());
+    }
+
+    public void shutdown() {
+        for (UUID id : holos.values()) { Entity e = Bukkit.getEntity(id); if (e != null) e.remove(); }
+        holos.clear();
     }
 }
