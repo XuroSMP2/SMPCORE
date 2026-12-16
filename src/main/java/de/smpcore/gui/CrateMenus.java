@@ -48,7 +48,7 @@ public final class CrateMenus {
         protected List<Entry> entries() {
             List<Entry> out = new ArrayList<>();
             for (CrateManager.Reward r : crate.rewards) {
-                out.add(new Entry(Items.withLore(r.icon(), List.of("", String.format(Locale.US, "<gray>Chance: <yellow>%.2f%%", crate.chance(r)), "<gray>Seltenheit: " + CrateManager.rarityName(crate.chance(r))))), null));
+                out.add(new Entry(Items.withLore(r.icon(), List.of("", String.format(Locale.US, "<gray>Chance: <yellow>%.2f%%", crate.chance(r)), "<gray>Seltenheit: " + CrateManager.rarityName(crate.chance(r)))), null));
             }
             return out;
         }
