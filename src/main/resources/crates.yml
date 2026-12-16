@@ -84,7 +84,7 @@ crates:
       - {type: CRYSTALS, amount: 120, chance: 16}
       - {type: ITEM, material: NETHERITE_BLOCK, amount: 2, chance: 12}
       - {type: ITEM, material: ENCHANTED_GOLDEN_APPLE, amount: 16, chance: 12}
-      - {type: COMMAND, command: "smptools give %player% megahammer", icon: NETHERITE_PICKAXE, name: "<dark_red>Squizyy Mega Quake (5x5)", chance: 4}
+      - {type: COMMAND, command: "smptools give %player% multitool", icon: NETHERITE_PICKAXE, name: "<gold>Squizyy Multitool", chance: 4}
       - {type: COMMAND, command: "smptools give %player% crystal_pickaxe", icon: DIAMOND_PICKAXE, name: "<aqua>Squizyy Drill", chance: 3}
       - {type: COMMAND, command: "smptools give %player% crystal_sword", icon: DIAMOND_SWORD, name: "<aqua>Squizyy Blade", chance: 3}
       - {type: COMMAND, command: "spawner give %player% IRON_GOLEM 1", icon: SPAWNER, name: "<white>Iron Golem Spawner", chance: 3}
@@ -132,7 +132,7 @@ crates:
       - {type: COMMAND, command: "spawner give %player% BLAZE 1", icon: SPAWNER, name: "<gold>Blaze Spawner", chance: 2}
       - {type: COMMAND, command: "spawner give %player% IRON_GOLEM 1", icon: SPAWNER, name: "<white>Iron Golem Spawner", chance: 1.5}
       - {type: COMMAND, command: "autosell give %player% 1", icon: CHEST, name: "<green>Autosell-Kiste", chance: 1.5}
-      - {type: COMMAND, command: "smptools give %player% megahammer", icon: NETHERITE_PICKAXE, name: "<dark_red>Squizyy Mega Quake (5x5)", chance: 1}
+      - {type: COMMAND, command: "smptools give %player% multitool", icon: NETHERITE_PICKAXE, name: "<gold>Squizyy Multitool", chance: 1}
       - {type: COMMAND, command: "smptools give %player% crystal_pickaxe", icon: DIAMOND_PICKAXE, name: "<aqua>Squizyy Drill", chance: 0.6}
       - {type: COMMAND, command: "smptools give %player% crystal_sword", icon: DIAMOND_SWORD, name: "<aqua>Squizyy Blade", chance: 0.6}
   choose:

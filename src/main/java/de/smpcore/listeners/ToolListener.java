@@ -42,16 +42,50 @@ public final class ToolListener implements Listener {
 
     public ToolListener(SMPCore plugin) { this.plugin = plugin; }
 
+    /** Bricht einen Block mit Tool-Zusatzfunktionen (schmelzen, Magnet). Ohne Zusatz: normaler Abbau. */
+    private void dropBlock(Player p, Block b, ItemStack hand, ToolManager.Tool tool) {
+        if (!tool.smelt() && !tool.magnet()) { b.breakNaturally(hand); return; }
+        java.util.Collection<ItemStack> drops = b.getDrops(hand, p);
+        org.bukkit.Location loc = b.getLocation().add(0.5, 0.5, 0.5);
+        b.setType(Material.AIR);
+        giveDrops(p, loc, drops, tool);
+    }
+
+    private void giveDrops(Player p, org.bukkit.Location loc, java.util.Collection<ItemStack> drops, ToolManager.Tool tool) {
+        for (ItemStack d : drops) {
+            if (d == null || d.getType().isAir()) continue;
+            ItemStack out = tool.smelt() ? plugin.tools().smelted(d) : d;
+            if (tool.magnet()) {
+                for (ItemStack left : p.getInventory().addItem(out).values()) loc.getWorld().dropItemNaturally(loc, left);
+            } else loc.getWorld().dropItemNaturally(loc, out);
+        }
+    }
+
+    private static boolean isOre(Material m) { return m.name().endsWith("_ORE") || m == Material.ANCIENT_DEBRIS; }
+
+    private static String oreBase(Material m) { return m.name().replace("DEEPSLATE_", "").replace("NETHER_", ""); }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onBreak(BlockBreakEvent e) {
         Player p = e.getPlayer();
-        if (processing.contains(p.getUniqueId()) || p.isSneaking()) return; // Sneaken = nur 1 Block
+        if (processing.contains(p.getUniqueId())) return;
         ItemStack hand = p.getInventory().getItemInMainHand();
         ToolManager.Tool tool = plugin.tools().of(hand);
-        if (tool != null && tool.tree()) { fell(e, p, hand, tool); return; }
-        if (tool == null || tool.size() <= 1) return;
-
+        if (tool == null) return;
         Block origin = e.getBlock();
+
+        // Schmelzen / Magnet für den angeklickten Block (Container & Co. bleiben vanilla, damit der Inhalt nicht verloren geht)
+        if ((tool.smelt() || tool.magnet()) && !(origin.getState() instanceof org.bukkit.block.TileState) && e.isDropItems()) {
+            java.util.Collection<ItemStack> drops = origin.getDrops(hand, p);
+            e.setDropItems(false);
+            giveDrops(p, origin.getLocation().add(0.5, 0.5, 0.5), drops, tool);
+        }
+
+        if (p.isSneaking()) return; // Sneaken = nur 1 Block
+        if (tool.tree()) { fell(e, p, hand, tool); return; }
+        if (tool.vein()) { vein(e, p, hand, tool); return; }
+        if (tool.size() <= 1) return;
+
         BlockFace face = BlockFace.UP;
         RayTraceResult rt = p.rayTraceBlocks(6.0);
         if (rt != null && rt.getHitBlockFace() != null) face = rt.getHitBlockFace();
@@ -64,7 +98,7 @@ public final class ToolListener implements Listener {
                 BlockBreakEvent ev = new BlockBreakEvent(b, p); // damit Schutz-Plugins mitreden können
                 Bukkit.getPluginManager().callEvent(ev);
                 if (ev.isCancelled()) continue;
-                if (ev.isDropItems()) b.breakNaturally(hand);
+                if (ev.isDropItems()) dropBlock(p, b, hand, tool);
                 else b.setType(Material.AIR);
                 extra++;
             }
@@ -72,6 +106,72 @@ public final class ToolListener implements Listener {
             processing.remove(p.getUniqueId());
         }
         if (extra > 0) damage(p, hand, extra);
+    }
+
+    /** Vein Drill: baut die ganze zusammenhängende Erzader (gleiche Sorte, auch Deepslate-Variante) ab. */
+    private void vein(BlockBreakEvent e, Player p, ItemStack hand, ToolManager.Tool tool) {
+        Block origin = e.getBlock();
+        if (!isOre(origin.getType())) return;
+        String base = oreBase(origin.getType());
+        int cap = tool.maxBlocks();
+        if (hand.getItemMeta() instanceof Damageable dm) cap = Math.min(cap, Math.max(1, hand.getType().getMaxDurability() - dm.getDamage()));
+        Set<Block> found = new LinkedHashSet<>();
+        Deque<Block> queue = new ArrayDeque<>();
+        found.add(origin);
+        queue.add(origin);
+        while (!queue.isEmpty() && found.size() < cap) {
+            Block b = queue.poll();
+            for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) for (int dz = -1; dz <= 1; dz++) {
+                if (dx == 0 && dy == 0 && dz == 0) continue;
+                Block n = b.getRelative(dx, dy, dz);
+                if (found.size() >= cap || found.contains(n) || !isOre(n.getType()) || !oreBase(n.getType()).equals(base)) continue;
+                if (Math.abs(n.getX() - origin.getX()) > 12 || Math.abs(n.getY() - origin.getY()) > 12 || Math.abs(n.getZ() - origin.getZ()) > 12) continue;
+                found.add(n);
+                queue.add(n);
+            }
+        }
+        int broken = 0;
+        processing.add(p.getUniqueId());
+        try {
+            for (Block b : found) {
+                if (b.equals(origin)) continue;
+                BlockBreakEvent ev = new BlockBreakEvent(b, p);
+                Bukkit.getPluginManager().callEvent(ev);
+                if (ev.isCancelled()) continue;
+                if (ev.isDropItems()) dropBlock(p, b, hand, tool); else b.setType(Material.AIR);
+                broken++;
+            }
+        } finally {
+            processing.remove(p.getUniqueId());
+        }
+        if (broken > 0) damage(p, hand, broken);
+    }
+
+    /** Multitool: jeder Block bricht sofort. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onMultiDamage(org.bukkit.event.block.BlockDamageEvent e) {
+        ToolManager.Tool tool = plugin.tools().of(e.getItemInHand());
+        if (tool == null || !tool.multi() || !plugin.tools().canBreakAny(e.getBlock())) return;
+        e.setInstaBreak(true);
+    }
+
+    /** Multitool: Rechtsklick wechselt zwischen Glück und Behutsamkeit. */
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onMultiToggle(PlayerInteractEvent e) {
+        if (e.getHand() != EquipmentSlot.HAND) return;
+        if (e.getAction() != Action.RIGHT_CLICK_AIR && e.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        Player p = e.getPlayer();
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        ToolManager.Tool tool = plugin.tools().of(hand);
+        if (tool == null || !tool.multi()) return;
+        if (e.getAction() == Action.RIGHT_CLICK_BLOCK && e.getClickedBlock() != null && e.getClickedBlock().getType().isInteractable() && !p.isSneaking()) return;
+        long now = System.currentTimeMillis();
+        if (now - sellCooldown.getOrDefault(p.getUniqueId(), 0L) < 300) return;
+        sellCooldown.put(p.getUniqueId(), now);
+        String mode = plugin.tools().toggleMulti(hand, tool);
+        p.getInventory().setItemInMainHand(hand);
+        p.sendActionBar(Msg.item("silk".equals(mode) ? "<aqua><bold>Behutsamkeit" : "<green><bold>Glück " + tool.fortune()));
+        p.playSound(p.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 0.8f, "silk".equals(mode) ? 1.6f : 1.0f);
     }
 
 
@@ -172,7 +272,7 @@ public final class ToolListener implements Listener {
                 BlockBreakEvent ev = new BlockBreakEvent(b, p);
                 Bukkit.getPluginManager().callEvent(ev);
                 if (ev.isCancelled()) continue;
-                if (ev.isDropItems()) b.breakNaturally(hand); else b.setType(Material.AIR);
+                if (ev.isDropItems()) dropBlock(p, b, hand, tool); else b.setType(Material.AIR);
                 broken++;
             }
             if (tool.leaves()) {
@@ -180,7 +280,7 @@ public final class ToolListener implements Listener {
                     BlockBreakEvent ev = new BlockBreakEvent(b, p);
                     Bukkit.getPluginManager().callEvent(ev);
                     if (ev.isCancelled()) continue;
-                    if (ev.isDropItems()) b.breakNaturally(hand); else b.setType(Material.AIR);
+                    if (ev.isDropItems()) dropBlock(p, b, hand, tool); else b.setType(Material.AIR);
                 }
             }
         } finally {

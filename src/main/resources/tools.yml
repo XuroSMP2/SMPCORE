@@ -1,10 +1,11 @@
 # Spezial-Tools, die NxN Blöcke abbauen (nur ungerade Größen: 3, 5, 7, 9).
 # Sneaken = nur 1 Block. Geben: /tool give <Spieler> <id> [Anzahl]
 # model = Custom-Model-Data für das Resource-Pack (resourcepack/SquizyySMP-Pack.zip), 0 = Standard-Optik
-# SUPER TOOLS (hammer, megahammer, excavator, lumberaxe) sehen im Resource-Pack komplett GOLDEN aus.
+# SUPER TOOLS (hammer, excavator, lumberaxe) sehen im Resource-Pack komplett GOLDEN aus.
 # CRYSTAL-Ausrüstung = lila Netherite; die Rüstung bekommt dazu den Trim silence + amethyst (trim-pattern / trim-material).
 # material: Pickaxe/Shovel/Axe/Hoe bestimmt, welche Blöcke abgebaut werden.
-# mode: tree = Holzfäller-Modus (fällt ganze Bäume), sonst NxN-Fläche mit size.
+# mode: tree = Holzfäller-Modus (fällt ganze Bäume), sell = Verkaufs-Tool, multi = Multitool (alles sofort, Rechtsklick = Glück/Behutsamkeit), sonst NxN-Fläche mit size.
+# Zusatz-Schalter (frei kombinierbar): smelt (Drops schmelzen), magnet (Drops direkt ins Inventar), vein (ganze Erzader).
 tools:
   hammer:
     material: NETHERITE_PICKAXE
@@ -20,13 +21,6 @@ tools:
     size: 3
     model: 10
     enchants: {EFFICIENCY: 5, UNBREAKING: 3, MENDING: 1}
-  megahammer:
-    material: NETHERITE_PICKAXE
-    name: "<gold><bold>Squizyy Mega Quake"
-    lore: ["<gray>Baut 5x5 Blöcke ab", "<dark_gray>Sneaken = nur 1 Block"]
-    size: 5
-    model: 11
-    enchants: {EFFICIENCY: 6, UNBREAKING: 5, MENDING: 1}
   lumberaxe:
     material: NETHERITE_AXE
     name: "<gold><bold>Squizyy Timber"
@@ -143,20 +137,6 @@ tools:
     size: 1
     model: 1
     enchants: {EFFICIENCY: 7, FORTUNE: 5, UNBREAKING: 5, MENDING: 1}
-  colossus:
-    material: NETHERITE_SHOVEL
-    name: "<gold><bold>Squizyy Colossus"
-    lore: ["<gray>Gräbt 5x5 Blöcke", "<dark_gray>Sneaken = nur 1 Block"]
-    size: 5
-    model: 10
-    enchants: {EFFICIENCY: 6, UNBREAKING: 5, MENDING: 1}
-  cataclysm:
-    material: NETHERITE_PICKAXE
-    name: "<gold><bold>Squizyy Cataclysm"
-    lore: ["<gray>Baut <white>7x7<gray> Blöcke ab", "<dark_gray>Sneaken = nur 1 Block"]
-    size: 7
-    model: 11
-    enchants: {EFFICIENCY: 7, UNBREAKING: 5, MENDING: 1}
   timbermax:
     material: NETHERITE_AXE
     name: "<gold><bold>Squizyy Timber Max"
@@ -177,3 +157,32 @@ tools:
     size: 1
     model: 14
     enchants: {UNBREAKING: 3}
+  schmelzpicke:
+    material: NETHERITE_PICKAXE
+    name: "<gold><bold>Squizyy Schmelzpicke"
+    lore: ["<gray>Erze und Sand werden beim Abbau", "<gray>sofort geschmolzen"]
+    smelt: true            # Drops werden wie im Ofen geschmolzen
+    magnet: true           # Drops landen direkt im Inventar
+    size: 1
+    model: 1
+    enchants: {EFFICIENCY: 6, FORTUNE: 3, UNBREAKING: 5, MENDING: 1}
+  veindrill:
+    material: NETHERITE_PICKAXE
+    name: "<light_purple><bold>Squizyy Vein Drill"
+    lore: ["<gray>Baut die ganze Erzader auf einmal ab"]
+    vein: true             # zusammenhängende Erze gleicher Sorte
+    magnet: true
+    max-blocks: 64
+    size: 1
+    model: 1
+    enchants: {EFFICIENCY: 6, FORTUNE: 3, UNBREAKING: 5, MENDING: 1}
+  multitool:
+    material: NETHERITE_PICKAXE
+    name: "<gradient:#B14BFF:#FFC83D><bold>Squizyy Multitool"
+    lore: ["<gray>Baut <white>alles sofort<gray> ab"]
+    mode: multi            # Rechtsklick wechselt zwischen Glück und Behutsamkeit
+    fortune: 4             # Glück-Stufe im Glück-Modus
+    magnet: true
+    size: 1
+    model: 11
+    enchants: {UNBREAKING: 5, MENDING: 1}

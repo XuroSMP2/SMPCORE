@@ -31,7 +31,8 @@ items:
 # --- Reihe 5: weitere Tools ---
   - {slot: 37, icon: NETHERITE_PICKAXE, name: "<light_purple>Squizyy Gentle Drill", cost: 700, type: COMMAND, value: "smptools give %player% crystal_gentle perm 1", amount: 1, lore: ["<gray>3x3 mit Behutsamkeit (Silk Touch)"]}
   - {slot: 40, icon: NETHERITE_PICKAXE, name: "<light_purple>Squizyy Prospector", cost: 900, type: COMMAND, value: "smptools give %player% crystal_prospector perm 1", amount: 1, lore: ["<gray>Fortune V, Effizienz VII"]}
-  - {slot: 41, icon: NETHERITE_SHOVEL, name: "<gold><bold>Squizyy Colossus", cost: 1000, type: COMMAND, value: "smptools give %player% colossus perm 1", amount: 1, lore: ["<gray>Gräbt 5x5 Blöcke"]}
-  - {slot: 42, icon: NETHERITE_PICKAXE, name: "<gold><bold>Squizyy Cataclysm", cost: 2500, type: COMMAND, value: "smptools give %player% cataclysm perm 1", amount: 1, lore: ["<gray>Baut 7x7 Blöcke ab"]}
+  - {slot: 41, icon: NETHERITE_PICKAXE, name: "<gold><bold>Squizyy Schmelzpicke", cost: 1500, type: COMMAND, value: "smptools give %player% schmelzpicke perm 1", amount: 1, lore: ["<gray>Schmilzt Erze beim Abbau", "<gray>Drops direkt im Inventar"]}
+  - {slot: 42, icon: NETHERITE_PICKAXE, name: "<light_purple><bold>Squizyy Vein Drill", cost: 1500, type: COMMAND, value: "smptools give %player% veindrill perm 1", amount: 1, lore: ["<gray>Baut ganze Erzadern auf einmal ab"]}
   - {slot: 43, icon: NETHERITE_AXE, name: "<gold><bold>Squizyy Timber Max", cost: 1200, type: COMMAND, value: "smptools give %player% timbermax perm 1", amount: 1, lore: ["<gray>Fällt riesige Bäume (bis 500 Stämme)"]}
   - {slot: 44, icon: NETHERITE_SHOVEL, name: "<green><bold>Squizyy Midas Prime", cost: 2500, type: COMMAND, value: "smptools give %player% sellshovel perm 1", amount: 1, lore: ["<gray>Rechtsklick auf eine Kiste verkauft den Inhalt", "<gray>1000 Nutzungen"]}
+  - {slot: 36, icon: NETHERITE_PICKAXE, name: "<gradient:#B14BFF:#FFC83D><bold>Squizyy Multitool", cost: 4000, type: COMMAND, value: "smptools give %player% multitool perm 1", amount: 1, lore: ["<gray>Baut alles sofort ab", "<gray>Rechtsklick: Glück IV / Behutsamkeit"]}
