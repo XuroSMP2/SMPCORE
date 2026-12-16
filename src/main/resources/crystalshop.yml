@@ -28,3 +28,10 @@ items:
 # --- Reihe 5: Squizyy Midas (Definition in tools.yml; Slot 40 bleibt fuer "Zurueck" frei) ---
   - {slot: 38, icon: NETHERITE_AXE, name: "<green><bold>Squizyy Midas", cost: 1200, type: COMMAND, value: "smptools give %player% sellaxe perm 1", amount: 1, lore: ["<gray>Rechtsklick auf eine Kiste verkauft den Inhalt", "<gray>250 Nutzungen"]}
   - {slot: 39, icon: CHEST, name: "<green><bold>Autosell-Kiste", cost: 800, type: COMMAND, value: "autosell give %player% 1", amount: 1, lore: ["<gray>Items hineinlegen = automatisch verkauft", "<gray>Funktioniert auch mit Trichtern"]}
+# --- Reihe 5: weitere Tools ---
+  - {slot: 37, icon: NETHERITE_PICKAXE, name: "<light_purple>Squizyy Gentle Drill", cost: 700, type: COMMAND, value: "smptools give %player% crystal_gentle perm 1", amount: 1, lore: ["<gray>3x3 mit Behutsamkeit (Silk Touch)"]}
+  - {slot: 40, icon: NETHERITE_PICKAXE, name: "<light_purple>Squizyy Prospector", cost: 900, type: COMMAND, value: "smptools give %player% crystal_prospector perm 1", amount: 1, lore: ["<gray>Fortune V, Effizienz VII"]}
+  - {slot: 41, icon: NETHERITE_SHOVEL, name: "<gold><bold>Squizyy Colossus", cost: 1000, type: COMMAND, value: "smptools give %player% colossus perm 1", amount: 1, lore: ["<gray>Gräbt 5x5 Blöcke"]}
+  - {slot: 42, icon: NETHERITE_PICKAXE, name: "<gold><bold>Squizyy Cataclysm", cost: 2500, type: COMMAND, value: "smptools give %player% cataclysm perm 1", amount: 1, lore: ["<gray>Baut 7x7 Blöcke ab"]}
+  - {slot: 43, icon: NETHERITE_AXE, name: "<gold><bold>Squizyy Timber Max", cost: 1200, type: COMMAND, value: "smptools give %player% timbermax perm 1", amount: 1, lore: ["<gray>Fällt riesige Bäume (bis 500 Stämme)"]}
+  - {slot: 44, icon: NETHERITE_SHOVEL, name: "<green><bold>Squizyy Midas Prime", cost: 2500, type: COMMAND, value: "smptools give %player% sellshovel perm 1", amount: 1, lore: ["<gray>Rechtsklick auf eine Kiste verkauft den Inhalt", "<gray>1000 Nutzungen"]}

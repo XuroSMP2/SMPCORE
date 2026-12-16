@@ -128,3 +128,52 @@ tools:
     size: 1
     model: 13
     enchants: {}
+  # --- Weitere Squizyy-Tools (Stars Shop) ---
+  crystal_gentle:
+    material: NETHERITE_PICKAXE
+    name: "<light_purple><bold>Squizyy Gentle Drill"
+    lore: ["<gray>Baut 3x3 mit <white>Behutsamkeit", "<dark_gray>Erze, Spawner-Käfige & Co. als Block", "<dark_gray>Sneaken = nur 1 Block"]
+    size: 3
+    model: 1
+    enchants: {EFFICIENCY: 5, SILK_TOUCH: 1, UNBREAKING: 3, MENDING: 1}
+  crystal_prospector:
+    material: NETHERITE_PICKAXE
+    name: "<light_purple><bold>Squizyy Prospector"
+    lore: ["<gray>Fortune V + Effizienz VII", "<dark_gray>Das Erz-Tool für den Tiefen-Abbau"]
+    size: 1
+    model: 1
+    enchants: {EFFICIENCY: 7, FORTUNE: 5, UNBREAKING: 5, MENDING: 1}
+  colossus:
+    material: NETHERITE_SHOVEL
+    name: "<gold><bold>Squizyy Colossus"
+    lore: ["<gray>Gräbt 5x5 Blöcke", "<dark_gray>Sneaken = nur 1 Block"]
+    size: 5
+    model: 10
+    enchants: {EFFICIENCY: 6, UNBREAKING: 5, MENDING: 1}
+  cataclysm:
+    material: NETHERITE_PICKAXE
+    name: "<gold><bold>Squizyy Cataclysm"
+    lore: ["<gray>Baut <white>7x7<gray> Blöcke ab", "<dark_gray>Sneaken = nur 1 Block"]
+    size: 7
+    model: 11
+    enchants: {EFFICIENCY: 7, UNBREAKING: 5, MENDING: 1}
+  timbermax:
+    material: NETHERITE_AXE
+    name: "<gold><bold>Squizyy Timber Max"
+    lore: ["<gray>Fällt riesige Bäume auf einmal", "<dark_gray>bis zu 500 Stämme"]
+    model: 8
+    mode: tree
+    max-blocks: 500
+    leaves: true
+    require-leaves: true
+    size: 1
+    enchants: {EFFICIENCY: 7, UNBREAKING: 5, MENDING: 1}
+  sellshovel:
+    material: NETHERITE_SHOVEL
+    name: "<green><bold>Squizyy Midas Prime"
+    lore: ["<gray>Verkauft Kisten auf Rechtsklick", "<gold>1000 Nutzungen"]
+    mode: sell
+    uses: 1000
+    size: 1
+    model: 14
+    enchants: {UNBREAKING: 3}
