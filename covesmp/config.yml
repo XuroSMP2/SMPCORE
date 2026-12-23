@@ -425,7 +425,7 @@ enderchest:
 # Das Pack enthält: lila "Galaxie"-Ausrüstung, rote/orange Hammer/Excavator, Scoreboard-Icons und TAB-Logo.
 resourcepack:
   enabled: true
-  url: "https://raw.githubusercontent.com/XuroSMP2/SMPCORE/main/resourcepack/CoralMC-Pack.zip"
+  url: "https://raw.githubusercontent.com/XuroSMP2/SMPCORE/072beac3822874f0b24e4d89530cf0cae54d2699/resourcepack/CoralMC-Pack.zip"
   sha1: "7ed35d0b3152c823ee0e7d20988b513288ab0f14"
   force: false
   # Weihnachts-Pack: bei CoveSMP nicht genutzt.
