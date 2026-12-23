@@ -420,12 +420,12 @@ enderchest:
   default-rows: 3
 
 # ===== Resource-Pack (nur Java; Bedrock-Spieler bekommen automatisch die Unicode-Fallbacks) =====
-# 1. Pack-ZIP (resourcepack/CoveSMP-Pack.zip) irgendwo mit DIREKTEM Download-Link hosten (z.B. GitHub: Raw-Link der Datei im öffentlichen Repo)
+# 1. Pack-ZIP (resourcepack/CoralMC-Pack.zip) irgendwo mit DIREKTEM Download-Link hosten (z.B. GitHub: Raw-Link der Datei im öffentlichen Repo)
 # 2. url und sha1 (steht in resourcepack/SHA1.txt) hier eintragen, enabled auf true
 # Das Pack enthält: lila "Galaxie"-Ausrüstung, rote/orange Hammer/Excavator, Scoreboard-Icons und TAB-Logo.
 resourcepack:
   enabled: true
-  url: "https://raw.githubusercontent.com/XuroSMP2/SMPCORE/main/resourcepack/CoveSMP-Pack.zip"
+  url: "https://raw.githubusercontent.com/XuroSMP2/SMPCORE/main/resourcepack/CoralMC-Pack.zip"
   sha1: "7ed35d0b3152c823ee0e7d20988b513288ab0f14"
   force: false
   # Weihnachts-Pack: bei CoveSMP nicht genutzt.

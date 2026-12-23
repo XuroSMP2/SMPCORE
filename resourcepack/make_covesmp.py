@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Baut aus SquizyySMP-Pack.zip das CoveSMP-Pack (Ozean-Look): Logo "CORALMC" fuer TAB und Scoreboard,
+Baut aus SquizyySMP-Pack.zip das CoralMC-Pack (Ozean-Look): Logo "CORALMC" fuer TAB und Scoreboard,
 Crystal-Ausruestung in Tuerkis statt Lila, Pack-Icon und Beschreibung.
-Aufruf:  python3 make_covesmp.py   ->  CoveSMP-Pack.zip + SHA1-Cove.txt
+Aufruf:  python3 make_covesmp.py   ->  CoralMC-Pack.zip + SHA1-Cove.txt
 Braucht: Pillow, numpy.
 """
 import colorsys, hashlib, io, json, os, zipfile
@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'SquizyySMP-Pack.zip')
-OUT = os.path.join(HERE, 'CoveSMP-Pack.zip')
+OUT = os.path.join(HERE, 'CoralMC-Pack.zip')
 TEX = 'assets/xurosmp/textures/item/'
 FONT = 'assets/minecraft/font/default.json'
 TINT_OLD = -3641601                      # 0xFFC86EFF (Lila)
@@ -126,7 +126,7 @@ def main():
     os.replace(OUT + '.tmp', OUT)
     sha = hashlib.sha1(open(OUT, 'rb').read()).hexdigest()
     open(os.path.join(HERE, 'SHA1-Cove.txt'), 'w').write(sha)
-    print('CoveSMP-Pack.zip', sha)
+    print('CoralMC-Pack.zip', sha)
 
 if __name__ == '__main__':
     main()
