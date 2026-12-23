@@ -16,7 +16,10 @@ import java.util.*;
 public final class RankManager {
     public static final class Rank {
         public final String id;
-        public String display = "", prefix = "";
+        public String display = "", prefix = "", rawPrefix = "";
+        /** Prefix mit bewegtem Regenbogen: {rainbow:TEXT} im Prefix, phase 0..1 verschiebt die Farben. */
+        public boolean animated() { return rawPrefix.contains("{rainbow:"); }
+        public String prefixAt(double phase) { return animated() ? de.smpcore.util.Rainbow.apply(rawPrefix, phase) : prefix; }
         public int weight, homes, listings, afkBonus, signLimit, ecRows;
         public final List<String> inherits = new ArrayList<>();
         public final List<String> permissions = new ArrayList<>();
@@ -53,8 +56,9 @@ public final class RankManager {
                 ConfigurationSection c = s.getConfigurationSection(id);
                 if (c == null) continue;
                 Rank r = new Rank(id.toLowerCase(Locale.ROOT));
-                r.display = c.getString("display", id);
-                r.prefix = c.getString("prefix", "");
+                r.display = de.smpcore.util.Rainbow.apply(c.getString("display", id), 0);
+                r.rawPrefix = c.getString("prefix", "");
+                r.prefix = de.smpcore.util.Rainbow.apply(r.rawPrefix, 0);
                 r.weight = c.getInt("weight");
                 r.homes = c.getInt("homes");
                 r.listings = c.getInt("listings");

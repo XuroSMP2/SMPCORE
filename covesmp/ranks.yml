@@ -1,3 +1,4 @@
+# {rainbow:TEXT} im prefix = Regenbogen, der sich in TAB und über dem Kopf bewegt (im Chat statisch).
 # CoralMC: Ränge ohne Symbole, MEDIA in Lila. Nach plugins/SMPCore/ranks.yml kopieren.
 # Ränge im Stil der Tab-Liste: fetter Rang-Name + Spielername in passender Farbe.
 # Genau 12 Ränge (oben = wichtigster): OWNER, DEV, TESTER, SRADMIN, ADMIN, SRMOD, MOD, MEDIA+ (intern: famous), MEDIA, VIP, PREMIUM, SPIELER
@@ -25,8 +26,8 @@ ranks:
     ec-rows: 3
     permissions: [smpcore.kit.starter]
   premium:
-    display: "<gradient:#7dff7d:#00c853><bold>PREMIUM</bold></gradient>"
-    prefix: "<dark_gray>[</dark_gray><gradient:#7dff7d:#00c853><bold>PREMIUM</bold></gradient><dark_gray>]</dark_gray> <#7dff7d>"
+    display: "<gradient:#ffd34d:#e6a100><bold>PREMIUM</bold></gradient>"
+    prefix: "<dark_gray>[</dark_gray><gradient:#ffd34d:#e6a100><bold>PREMIUM</bold></gradient><dark_gray>]</dark_gray> <#ffd34d>"
     weight: 10
     inherits: [spieler]
     homes: 5
@@ -36,8 +37,8 @@ ranks:
     ec-rows: 3
     permissions: [smpcore.cmd.trash, smpcore.kit.premium, smpcore.cmd.ptime, smpcore.cmd.skull, smpcore.color.chat, smpcore.color.anvil]
   vip:
-    display: "<gradient:#55ccff:#4a7bff><bold>VIP</bold></gradient>"
-    prefix: "<dark_gray>[</dark_gray><gradient:#55ccff:#4a7bff><bold>VIP</bold></gradient><dark_gray>]</dark_gray> <#6fd2ff>"
+    display: "<bold>{rainbow:VIP}</bold>"
+    prefix: "<dark_gray>[</dark_gray><bold>{rainbow:VIP}</bold><dark_gray>]</dark_gray> <#6fd2ff>"
     weight: 20
     inherits: [premium]
     homes: 10

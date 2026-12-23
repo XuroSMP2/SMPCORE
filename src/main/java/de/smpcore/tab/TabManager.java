@@ -27,6 +27,20 @@ public final class TabManager {
 
     public void start() {
         Bukkit.getScheduler().runTaskTimer(plugin, () -> tick(), 20L, 20L);
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> animTick(), 4L, 4L);   // bewegter Regenbogen-Prefix
+    }
+
+    /** Aktuelle Farbverschiebung (0..1), ein voller Durchlauf dauert ca. 3 Sekunden. */
+    private static double phase() { return (System.currentTimeMillis() % 3000L) / 3000.0; }
+
+    private void animTick() {
+        if (!plugin.getConfig().getBoolean("tab.enabled", true)) return;
+        boolean any = false;
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            RankManager.Rank r = plugin.ranks().rankOf(p.getUniqueId());
+            if (r != null && r.animated()) { any = true; p.playerListName(listName(p)); }
+        }
+        if (any) syncTeams();
     }
 
     private void tick() {
@@ -45,7 +59,7 @@ public final class TabManager {
         RankManager.Rank r = plugin.ranks().rankOf(p.getUniqueId());
         String clanTag = clan == null ? "" : plugin.clans().tagPrefix(clan);
         String nc = plugin.getConfig().getString("tab.name-color", "<white>");
-        return Msg.c(clanTag + (r == null ? "" : r.prefix) + nc + Msg.esc(p.getName()) + plugin.live().suffix(p));
+        return Msg.c(clanTag + (r == null ? "" : r.prefixAt(phase())) + nc + Msg.esc(p.getName()) + plugin.live().suffix(p));
     }
 
     /** Ein Team pro Spieler (damit jeder seinen eigenen Clan-Tag über dem Kopf haben kann), sortiert nach Rang, dann nach Name. */
@@ -71,7 +85,7 @@ public final class TabManager {
                 Team t = sb.getTeam(tn);
                 if (t == null) t = sb.registerNewTeam(tn);
                 ClanManager.Clan clan = clanTag ? plugin.clans().of(q.getUniqueId()) : null;
-                Component prefix = nametag ? Msg.c((clan == null ? "" : plugin.clans().tagPrefix(clan)) + r.prefix + nc) : Component.empty();
+                Component prefix = nametag ? Msg.c((clan == null ? "" : plugin.clans().tagPrefix(clan)) + r.prefixAt(phase()) + nc) : Component.empty();
                 if (!prefix.equals(t.prefix())) t.prefix(prefix);
                 Team cur = sb.getEntryTeam(q.getName());
                 if (cur != t) {
