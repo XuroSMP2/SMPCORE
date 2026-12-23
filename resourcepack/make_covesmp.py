@@ -86,22 +86,28 @@ def pack_icon():
             wave = 6 * np.sin(x / 9.0 + y / 20.0)
             u = min(1, max(0, (y + wave) / 127))
             px[x, y] = (int(235 - 40 * u), int(90 - 50 * u), int(90 - 20 * u), 255)
-    big = logo('CMC', 8)
-    big = sized(big, 56)
-    im.alpha_composite(big, ((128 - big.width) // 2, 36))
+    big = coral_logo()
+    big = sized(big, 96)
+    if big.width > 120: big = big.resize((120, round(120 * big.height / big.width)), Image.LANCZOS)
+    im.alpha_composite(big, ((128 - big.width) // 2, (128 - big.height) // 2))
     return png(im)
+
+def coral_logo():
+    """Das echte CoralMC-Logo (art/logo_coralmc.png), auf den Inhalt zugeschnitten."""
+    im = Image.open(os.path.join(HERE, 'art', 'logo_coralmc.png')).convert('RGBA')
+    return im.crop(im.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox())
 
 def main():
     src = zipfile.ZipFile(SRC)
     files = {n: src.read(n) for n in src.namelist()}
     src.close()
-    lg = logo()
+    lg = coral_logo()
     files[TEX + 'logo.png'] = png(lg.resize((256, round(256 * lg.height / lg.width)), Image.LANCZOS))   # Atlas-Limit 256 Pixel
     files[TEX + 'logo_sb.png'] = png(lg.resize((256, round(256 * lg.height / lg.width)), Image.LANCZOS))
     font = json.loads(files[FONT])
     for p in font['providers']:
-        if p.get('file') == 'xurosmp:item/logo.png': p['ascent'], p['height'] = 13, 16
-        if p.get('file') == 'xurosmp:item/logo_sb.png': p['ascent'], p['height'] = 6, 8
+        if p.get('file') == 'xurosmp:item/logo.png': p['ascent'], p['height'] = 28, 32
+        if p.get('file') == 'xurosmp:item/logo_sb.png': p['ascent'], p['height'] = 6, 24
     files[FONT] = json.dumps(font, ensure_ascii=True).encode()
     for n in list(files):
         if n.startswith(TEX + 'crystal_') and n.endswith('.png'):
