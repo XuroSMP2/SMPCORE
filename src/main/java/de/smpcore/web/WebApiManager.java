@@ -261,6 +261,7 @@ public final class WebApiManager {
 
     private List<Map<String, Object>> topBy(List<PlayerData> all, ToDoubleFunction<PlayerData> f, int n, Map<String, Map<String, Object>> byUuid) {
         List<PlayerData> sorted = new ArrayList<>(all);
+        sorted.removeIf(d -> plugin.economy().hiddenFromTop(d));   // OPs nicht in Bestenlisten
         sorted.sort((a, b) -> Double.compare(f.applyAsDouble(b), f.applyAsDouble(a)));
         List<Map<String, Object>> out = new ArrayList<>();
         int rank = 1;

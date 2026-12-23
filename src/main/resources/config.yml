@@ -160,6 +160,10 @@ crystals:
 shop:
   max-pages: 0
 
+# Bestenlisten (/top, Hologramme, Website): OPs zählen nicht mit
+top:
+  exclude-ops: true
+
 afk:
   block-material: DIAMOND_BLOCK   # Material des AFK-Blocks (Upgrade afk-block)
   enabled: true

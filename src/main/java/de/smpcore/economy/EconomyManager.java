@@ -98,7 +98,13 @@ public final class EconomyManager {
             case "playtime" -> Comparator.comparingLong((PlayerData d) -> d.playtime);
             default -> Comparator.comparingDouble((PlayerData d) -> d.money);
         };
-        return data.all().stream().sorted(cmp.reversed()).limit(limit).toList();
+        return data.all().stream().filter(d -> !hiddenFromTop(d)).sorted(cmp.reversed()).limit(limit).toList();
+    }
+
+    /** OPs zählen in Bestenlisten nicht mit (config: top.exclude-ops, Standard an). */
+    public boolean hiddenFromTop(PlayerData d) {
+        if (!plugin.getConfig().getBoolean("top.exclude-ops", true)) return false;
+        try { return org.bukkit.Bukkit.getOfflinePlayer(d.uuid).isOp(); } catch (Exception e) { return false; }
     }
 
     public static String fmt(double v) { return "$" + Num.format(v); }
