@@ -1,6 +1,6 @@
 # CoralMC: Ränge ohne Symbole, MEDIA in Lila. Nach plugins/SMPCore/ranks.yml kopieren.
 # Ränge im Stil der Tab-Liste: fetter Rang-Name + Spielername in passender Farbe.
-# Genau 12 Ränge (oben = wichtigster): OWNER, DEV, TESTER, SRADMIN, ADMIN, SRMOD, MOD, FAMOUS, MEDIA, VIP, PREMIUM, SPIELER
+# Genau 12 Ränge (oben = wichtigster): OWNER, DEV, TESTER, SRADMIN, ADMIN, SRMOD, MOD, MEDIA+ (intern: famous), MEDIA, VIP, PREMIUM, SPIELER
 # prefix = Chat-, Tab- und Nametag-Prefix (MiniMessage, Verläufe mit <gradient:#farbe1:#farbe2>). Die Farbe am Ende färbt den Spielernamen.
 # weight = Sortierung in der Tab-Liste (höher = weiter oben)
 # homes / listings = Limits für Homes bzw. AH-Angebote (0 = vom vererbten Rang bzw. config.yml)
@@ -57,9 +57,9 @@ ranks:
     sign-limit: 10
     ec-rows: 6
     permissions: [smpcore.cmd.live, smpcore.cmd.ec, smpcore.cmd.feed, smpcore.cmd.repair, smpcore.color.hex, smpcore.color.anvil.hex]
-  famous:
-    display: "<gradient:#ff0080:#ffd000><bold>FAMOUS</bold></gradient>"
-    prefix: "<dark_gray>[</dark_gray><gradient:#ff0080:#ffd000><bold>FAMOUS</bold></gradient><dark_gray>]</dark_gray> <#ff7ab0>"
+  famous:   # Anzeigename MEDIA+ (die interne ID bleibt famous: /rank set <Spieler> famous)
+    display: "<gradient:#8a2be2:#5a189a><bold>MEDIA+</bold></gradient>"
+    prefix: "<dark_gray>[</dark_gray><gradient:#8a2be2:#5a189a><bold>MEDIA+</bold></gradient><dark_gray>]</dark_gray> <#9b5de5>"
     weight: 40
     inherits: [media]
     homes: 20
