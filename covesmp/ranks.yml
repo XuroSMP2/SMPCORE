@@ -17,8 +17,8 @@
 default-rank: spieler
 ranks:
   spieler:
-    display: "<gradient:#333333:#ffffff>Spieler</gradient>"
-    prefix: "<gradient:#333333:#ffffff>Spieler</gradient> <gray>"
+    display: "<gradient:#333333:#ffffff><bold>SPIELER</bold></gradient>"
+    prefix: "<gradient:#333333:#ffffff><bold>SPIELER</bold></gradient> <gray>"
     weight: 0
     homes: 3
     listings: 10
@@ -102,14 +102,14 @@ ranks:
     inherits: [admin]
     permissions: []
   tester:
-    display: "<gradient:#a6ff00:#00c853><bold>⚒ TESTER</bold></gradient>"
-    prefix: "<gradient:#a6ff00:#00c853><bold>⚒ TESTER</bold></gradient> <#b6ff3a>"
+    display: "<gradient:#a6ff00:#00c853><bold>TESTER</bold></gradient>"
+    prefix: "<gradient:#a6ff00:#00c853><bold>TESTER</bold></gradient> <#b6ff3a>"
     weight: 90
     inherits: [sradmin]
     permissions: []
   dev:
-    display: "<gradient:#00ffa2:#00a8ff><bold>⌘ DEV</bold></gradient>"
-    prefix: "<gradient:#00ffa2:#00a8ff><bold>⌘ DEV</bold></gradient> <#2dffb8>"
+    display: "<gradient:#00ffa2:#00a8ff><bold>DEV</bold></gradient>"
+    prefix: "<gradient:#00ffa2:#00a8ff><bold>DEV</bold></gradient> <#2dffb8>"
     weight: 95
     inherits: [tester]
     permissions: []
