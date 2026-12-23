@@ -1,0 +1,188 @@
+# Spezial-Tools, die NxN Blöcke abbauen (nur ungerade Größen: 3, 5, 7, 9).
+# Sneaken = nur 1 Block. Geben: /tool give <Spieler> <id> [Anzahl]
+# model = Custom-Model-Data für das Resource-Pack (resourcepack/CoralMC-Pack.zip), 0 = Standard-Optik
+# SUPER TOOLS (hammer, excavator, lumberaxe) sehen im Resource-Pack komplett GOLDEN aus.
+# CRYSTAL-Ausrüstung = lila Netherite; die Rüstung bekommt dazu den Trim silence + amethyst (trim-pattern / trim-material).
+# material: Pickaxe/Shovel/Axe/Hoe bestimmt, welche Blöcke abgebaut werden.
+# mode: tree = Holzfäller-Modus (fällt ganze Bäume), sell = Verkaufs-Tool, multi = Multitool (alles sofort, Rechtsklick = Glück/Behutsamkeit), sonst NxN-Fläche mit size.
+# Zusatz-Schalter (frei kombinierbar): smelt (Drops schmelzen), magnet (Drops direkt ins Inventar), vein (ganze Erzader).
+tools:
+  hammer:
+    material: NETHERITE_PICKAXE
+    name: "<gold><bold>Coral Crusher"
+    lore: ["<gray>Baut 3x3 Blöcke ab", "<dark_gray>Sneaken = nur 1 Block"]
+    size: 3
+    model: 9
+    enchants: {EFFICIENCY: 5, UNBREAKING: 3, MENDING: 1}
+  excavator:
+    material: NETHERITE_SHOVEL
+    name: "<gold><bold>Abyss Digger"
+    lore: ["<gray>Gräbt 3x3 Blöcke", "<dark_gray>Sneaken = nur 1 Block"]
+    size: 3
+    model: 10
+    enchants: {EFFICIENCY: 5, UNBREAKING: 3, MENDING: 1}
+  lumberaxe:
+    material: NETHERITE_AXE
+    name: "<gold><bold>Kelp Cutter"
+    lore: ["<gray>Fällt den ganzen Baum auf einmal"]  # darunter steht automatisch der Sneak-Hinweis
+    model: 8               # Resource-Pack: komplett goldene Axt
+    mode: tree             # tree = ganzer Baum (Stämme + Blätter), Standard "area" = NxN-Fläche
+    max-blocks: 200        # max. Stämme pro Baum (zusätzlich begrenzt durch die Haltbarkeit)
+    leaves: true           # natürliche Blätter mit abbauen
+    require-leaves: true   # nur echte Bäume fällen (ohne Blätter = normaler Abbau, schützt Holzbauten)
+    size: 1
+    enchants: {EFFICIENCY: 5, UNBREAKING: 3, MENDING: 1}
+  # --- Pearl Trader (Stars Shop): Rechtsklick auf Kiste/Fass/Shulker verkauft den Inhalt zu den /sell-Preisen ---
+  # uses = wie oft man sie benutzen kann (0 = unbegrenzt). Ruestung, Werkzeug und Verzaubertes bleiben in der Kiste.
+  sellaxe:
+    material: NETHERITE_AXE
+    name: "<green><bold>Pearl Trader"
+    lore: ["<gray>Verkauft Kisten auf Rechtsklick"]
+    mode: sell
+    uses: 250
+    size: 1
+    model: 14              # Resource-Pack: gruen-goldene Axt
+    enchants: {UNBREAKING: 3}
+  # --- Reef Arsenal (Stars Shop, size 1 = normales Item mit Namen und Verzauberungen) ---
+  crystal_helmet:
+    material: NETHERITE_HELMET
+    name: "<#FF8A78><bold>Diver Visor"
+    lore: ["<gray>Reef Arsenal"]
+    size: 1
+    model: 4
+    equipment: xurosmp:crystal   # lila Netherite am Körper (Resource-Pack)
+    trim-pattern: silence        # Rüstungsverzierung (Vanilla-Trim)
+    trim-material: amethyst
+    enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1, RESPIRATION: 3, AQUA_AFFINITY: 1}
+  crystal_chestplate:
+    material: NETHERITE_CHESTPLATE
+    name: "<#FF8A78><bold>Reef Plate"
+    lore: ["<gray>Reef Arsenal"]
+    size: 1
+    model: 5
+    equipment: xurosmp:crystal   # lila Netherite am Körper (Resource-Pack)
+    trim-pattern: silence        # Rüstungsverzierung (Vanilla-Trim)
+    trim-material: amethyst
+    enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1}
+  crystal_leggings:
+    material: NETHERITE_LEGGINGS
+    name: "<#FF8A78><bold>Tide Greaves"
+    lore: ["<gray>Reef Arsenal"]
+    size: 1
+    model: 6
+    equipment: xurosmp:crystal   # lila Netherite am Körper (Resource-Pack)
+    trim-pattern: silence        # Rüstungsverzierung (Vanilla-Trim)
+    trim-material: amethyst
+    enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1}
+  crystal_boots:
+    material: NETHERITE_BOOTS
+    name: "<#FF8A78><bold>Wave Walkers"
+    lore: ["<gray>Reef Arsenal"]
+    size: 1
+    model: 7
+    equipment: xurosmp:crystal   # lila Netherite am Körper (Resource-Pack)
+    trim-pattern: silence        # Rüstungsverzierung (Vanilla-Trim)
+    trim-material: amethyst
+    enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1, FEATHER_FALLING: 4, DEPTH_STRIDER: 3}
+  crystal_sword:
+    material: NETHERITE_SWORD
+    name: "<#FF8A78><bold>Reef Blade"
+    lore: ["<gray>Reef Arsenal"]
+    size: 1
+    model: 3
+    enchants: {SHARPNESS: 5, LOOTING: 3, UNBREAKING: 3, MENDING: 1, SWEEPING_EDGE: 3}
+  crystal_axe:
+    material: NETHERITE_AXE
+    name: "<#FF8A78><bold>Shell Cleaver"
+    lore: ["<gray>Reef Arsenal"]
+    size: 1
+    model: 2
+    enchants: {SHARPNESS: 5, EFFICIENCY: 5, UNBREAKING: 3, MENDING: 1}
+  crystal_pickaxe:
+    material: NETHERITE_PICKAXE
+    name: "<#FF8A78><bold>Coral Drill"
+    lore: ["<gray>Reef Arsenal"]
+    size: 1
+    model: 1
+    enchants: {EFFICIENCY: 5, FORTUNE: 3, UNBREAKING: 3, MENDING: 1}
+  # --- CoralMC-Flasks: unendlich, werden beim Platzieren nie leer (mode: infinite) ---
+  crystal_lavabucket:
+    material: LAVA_BUCKET
+    name: "<red><bold>Ember Shell"
+    lore: ["<gray>Unendliche Lava"]
+    mode: infinite
+    size: 1
+    model: 12
+    enchants: {}
+  crystal_waterbucket:
+    material: WATER_BUCKET
+    name: "<aqua><bold>Tide Flask"
+    lore: ["<gray>Unendliches Wasser"]
+    mode: infinite
+    size: 1
+    model: 13
+    enchants: {}
+  # --- Weitere CoralMC-Tools (Stars Shop) ---
+  crystal_gentle:
+    material: NETHERITE_PICKAXE
+    name: "<#FF8A78><bold>Pearl Pick"
+    lore: ["<gray>Baut 3x3 mit <white>Behutsamkeit", "<dark_gray>Erze, Spawner-Käfige & Co. als Block", "<dark_gray>Sneaken = nur 1 Block"]
+    size: 3
+    model: 1
+    enchants: {EFFICIENCY: 5, SILK_TOUCH: 1, UNBREAKING: 3, MENDING: 1}
+  crystal_prospector:
+    material: NETHERITE_PICKAXE
+    name: "<#FF8A78><bold>Treasure Diver"
+    lore: ["<gray>Fortune V + Effizienz VII", "<dark_gray>Das Erz-Tool für den Tiefen-Abbau"]
+    size: 1
+    model: 1
+    enchants: {EFFICIENCY: 7, FORTUNE: 5, UNBREAKING: 5, MENDING: 1}
+  timbermax:
+    material: NETHERITE_AXE
+    name: "<gold><bold>Kraken Axe"
+    lore: ["<gray>Fällt riesige Bäume auf einmal", "<dark_gray>bis zu 500 Stämme"]
+    model: 8
+    mode: tree
+    max-blocks: 500
+    leaves: true
+    require-leaves: true
+    size: 1
+    enchants: {EFFICIENCY: 7, UNBREAKING: 5, MENDING: 1}
+  sellshovel:
+    material: NETHERITE_SHOVEL
+    name: "<green><bold>Golden Pearl"
+    lore: ["<gray>Verkauft Kisten auf Rechtsklick", "<gold>1000 Nutzungen"]
+    mode: sell
+    uses: 1000
+    size: 1
+    model: 14
+    enchants: {UNBREAKING: 3}
+  schmelzpicke:
+    material: NETHERITE_PICKAXE
+    name: "<gold><bold>Lava Reef Pick"
+    lore: ["<gray>Erze und Sand werden beim Abbau", "<gray>sofort geschmolzen"]
+    smelt: true            # Drops werden wie im Ofen geschmolzen
+    magnet: true           # Drops landen direkt im Inventar
+    size: 1
+    model: 1
+    enchants: {EFFICIENCY: 6, FORTUNE: 3, UNBREAKING: 5, MENDING: 1}
+  veindrill:
+    material: NETHERITE_PICKAXE
+    name: "<#FF8A78><bold>Reef Seeker"
+    lore: ["<gray>Baut die ganze Erzader auf einmal ab"]
+    vein: true             # zusammenhängende Erze gleicher Sorte
+    magnet: true
+    max-blocks: 64
+    size: 1
+    model: 1
+    enchants: {EFFICIENCY: 6, FORTUNE: 3, UNBREAKING: 5, MENDING: 1}
+  multitool:
+    material: NETHERITE_PICKAXE
+    name: "<gradient:#FF9678:#FF465A><bold>Poseidon Multitool"
+    lore: ["<gray>Baut <white>alles sofort<gray> ab"]
+    mode: multi            # Rechtsklick wechselt zwischen Glück und Behutsamkeit
+    fortune: 4             # Glück-Stufe im Glück-Modus
+    magnet: true
+    size: 1
+    model: 11
+    enchants: {UNBREAKING: 5, MENDING: 1}

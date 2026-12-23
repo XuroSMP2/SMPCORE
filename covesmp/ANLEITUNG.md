@@ -17,7 +17,7 @@ Server einmal starten, dann stoppen. Es entsteht `plugins/SMPCore/`.
 
 ## 3. Config
 1. `covesmp/config.yml` aus diesem Ordner nach `plugins/SMPCore/config.yml` kopieren (alte Datei ersetzen).
-2. Zusätzlich aus diesem Ordner nach `plugins/SMPCore/` kopieren: `ranks.yml` (Ränge ohne Symbole, MEDIA in Lila) und `upgrades.yml` (ohne AFK-Block-Upgrade). Alle anderen Dateien von `src/main/resources/` werden automatisch angelegt.
+2. Zusätzlich aus diesem Ordner nach `plugins/SMPCore/` kopieren: `ranks.yml` (Ränge ohne Symbole, MEDIA in Lila), `upgrades.yml` (ohne AFK-Block-Upgrade) sowie `tools.yml`, `crystalshop.yml` und `crates.yml` (Tools im CoralMC-Namen, z. B. Coral Crusher, Abyss Digger, Poseidon Multitool). Alle anderen Dateien von `src/main/resources/` werden automatisch angelegt.
 3. In der Config pruefen:
    - `server-ip` (steht auf `coralmc.endermc.cloud`)
    - `links.discord` (Einladungslink für `/discord`), `links.web`, `links.wiki` eintragen, sobald es sie gibt
