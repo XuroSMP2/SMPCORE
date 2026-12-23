@@ -103,7 +103,7 @@ public final class EconomyManager {
 
     /** OPs zählen in Bestenlisten nicht mit (config: top.exclude-ops, Standard an). */
     public boolean hiddenFromTop(PlayerData d) {
-        if (!plugin.getConfig().getBoolean("top.exclude-ops", true)) return false;
+        if (!de.smpcore.SMPCore.get().getConfig().getBoolean("top.exclude-ops", true)) return false;
         try { return org.bukkit.Bukkit.getOfflinePlayer(d.uuid).isOp(); } catch (Exception e) { return false; }
     }
 
