@@ -70,6 +70,8 @@ public final class ShopMenus {
         protected void build() {
             List<ShopManager.Item> items = cat.items();
             int pages = Math.max(1, (items.size() + 8) / 9);
+            int maxPages = plugin.getConfig().getInt("shop.max-pages", 0);   // 0 = unbegrenzt, 1 = keine zweite Seite
+            if (maxPages > 0) pages = Math.min(pages, maxPages);
             int pg = Math.min(Math.max(0, page), pages - 1);
             for (int i = 0; i < 9; i++) {
                 int idx = pg * 9 + i;

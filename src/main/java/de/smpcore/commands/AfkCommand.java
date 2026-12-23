@@ -12,7 +12,7 @@ import org.bukkit.entity.Player;
 import java.util.List;
 import java.util.Locale;
 
-/** /afk (teleportiert in die AFK-Zone) + Admin: pos1, pos2, setspawn, info */
+/** /afk (teleportiert in die AFK-Zone) + Admin: pos1, pos2, setspawn, info, block */
 public final class AfkCommand implements TabExecutor {
     private final SMPCore plugin;
 
@@ -32,7 +32,14 @@ public final class AfkCommand implements TabExecutor {
                         + " <gray>pos2: " + (plugin.data().afk(2) != null ? "<green>ok" : "<red>fehlt")
                         + " <gray>spawn: " + (plugin.data().afk(3) != null ? "<green>ok" : "<red>fehlt")
                         + " <gray>| du in der Zone: " + (plugin.afk().inZone(p.getLocation()) ? "<green>ja" : "<red>nein"));
-                default -> Msg.error(p, "Nutzung: /afk [pos1|pos2|setspawn|info]");
+                case "block" -> {
+                    int n = 1;
+                    try { if (a.length > 1) n = Math.max(1, Math.min(64, Integer.parseInt(a[1]))); } catch (NumberFormatException ignored) { }
+                    for (int i = 0; i < n; i++)
+                        p.getInventory().addItem(plugin.afk().blockItem()).values().forEach(r -> p.getWorld().dropItemNaturally(p.getLocation(), r));
+                    Msg.ok(p, n + " AFK-Block(s) erhalten.");
+                }
+                default -> Msg.error(p, "Nutzung: /afk [pos1|pos2|setspawn|info|block [Anzahl]]");
             }
             return true;
         }
@@ -44,6 +51,6 @@ public final class AfkCommand implements TabExecutor {
 
     @Override
     public List<String> onTabComplete(CommandSender s, Command c, String label, String[] a) {
-        return a.length == 1 && s.hasPermission("smpcore.admin") ? Players.complete(a[0], List.of("pos1", "pos2", "setspawn", "info")) : List.of();
+        return a.length == 1 && s.hasPermission("smpcore.admin") ? Players.complete(a[0], List.of("pos1", "pos2", "setspawn", "info", "block")) : List.of();
     }
 }

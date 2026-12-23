@@ -156,6 +156,10 @@ crystals:
   playtime-amount: 1
 
 # AFK-Zone: Admin setzt sie mit /afk pos1, /afk pos2, /afk setspawn. Spieler kommen mit /afk hin.
+# Shop: max-pages 1 = keine zweite Seite in den Kategorien (0 = unbegrenzt)
+shop:
+  max-pages: 0
+
 afk:
   block-material: DIAMOND_BLOCK   # Material des AFK-Blocks (Upgrade afk-block)
   enabled: true

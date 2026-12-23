@@ -1,4 +1,4 @@
-# CoveSMP: Server aufsetzen
+# CoralMC (Ordner covesmp): Server aufsetzen
 
 Gleiches Plugin wie SquizyySMP (SMPCore), nur mit eigener Config und eigenem Pack. Der Server ist komplett getrennt: eigene Daten, eigene Welt, eigene Spieler-Stats.
 
@@ -17,16 +17,16 @@ Server einmal starten, dann stoppen. Es entsteht `plugins/SMPCore/`.
 
 ## 3. Config
 1. `covesmp/config.yml` aus diesem Ordner nach `plugins/SMPCore/config.yml` kopieren (alte Datei ersetzen).
-2. Alle Dateien von `src/main/resources/` ausser `config.yml` laufen wie gewohnt (ranks.yml, kits.yml, ... werden automatisch angelegt).
+2. Zusätzlich aus diesem Ordner nach `plugins/SMPCore/` kopieren: `ranks.yml` (Ränge ohne Symbole, MEDIA in Lila) und `upgrades.yml` (ohne AFK-Block-Upgrade). Alle anderen Dateien von `src/main/resources/` werden automatisch angelegt.
 3. In der Config pruefen:
    - `server-ip` (steht auf `covesmp.enderman.cloud`)
-   - `links.discord`, `links.web`, `links.wiki` eintragen, sobald es sie gibt
+   - `links.discord` (Einladungslink für `/discord`), `links.web`, `links.wiki` eintragen, sobald es sie gibt
    - `maintenance: true` ist an, damit niemand vor der Eroeffnung joint. Zum Start auf `false` setzen oder im Admin-Panel ausschalten.
 4. `/smpcore reload` oder Server neu starten.
 
 ## 4. Resource-Pack
-- Datei: `resourcepack/CoveSMP-Pack.zip` im SMPCORE-Repo, Link steht schon in der Config:
-  `https://raw.githubusercontent.com/XuroSMP2/SMPCORE/main/resourcepack/CoveSMP-Pack.zip`
+- Datei: `resourcepack/CoralMC-Pack.zip` im SMPCORE-Repo, Link steht schon in der Config:
+  `https://raw.githubusercontent.com/XuroSMP2/SMPCORE/main/resourcepack/CoralMC-Pack.zip`
 - SHA1 steht in `resourcepack/SHA1-Cove.txt` und in der Config.
 - Wer das Pack aendert (`python3 resourcepack/make_covesmp.py`), muss die neue SHA1 in `resourcepack.sha1` eintragen.
 - Spieler sehen: COVESMP-Logo in TAB-Liste und Scoreboard, tuerkise Galaxie Tools.
@@ -39,4 +39,8 @@ Server einmal starten, dann stoppen. Es entsteht `plugins/SMPCore/`.
 4. Zum Schluss `maintenance` aus, Discord-Link eintragen, ankuendigen.
 
 ## 6. Optional: Website und Bot
-Nicht im Lieferumfang. Die Web-API ist abgeschaltet (`web-api.push.enabled: false`), damit CoveSMP keine Daten an die SquizyySMP-Seite schickt. Wenn es eine eigene Seite gibt: URL und neuen API-Key eintragen.
+Nicht im Lieferumfang. Die Web-API ist abgeschaltet (`web-api.push.enabled: false`), damit CoralMC keine Daten an die SquizyySMP-Seite schickt. Wenn es eine eigene Seite gibt: URL und neuen API-Key eintragen.
+
+## 7. Admin-Befehle für CoralMC
+- `/afk block [Anzahl]`: Admins geben sich den AFK-Block selbst (kein Upgrade-Kauf für Spieler).
+- Bankkonten (`features.bank`) und Kontostand unter dem Namen sind aus. Shop-Kategorien haben nur eine Seite (`shop.max-pages: 1`).

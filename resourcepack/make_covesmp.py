@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Baut aus SquizyySMP-Pack.zip das CoveSMP-Pack (Ozean-Look): Logo "COVESMP" fuer TAB und Scoreboard,
+Baut aus SquizyySMP-Pack.zip das CoveSMP-Pack (Ozean-Look): Logo "CORALMC" fuer TAB und Scoreboard,
 Crystal-Ausruestung in Tuerkis statt Lila, Pack-Icon und Beschreibung.
 Aufruf:  python3 make_covesmp.py   ->  CoveSMP-Pack.zip + SHA1-Cove.txt
 Braucht: Pillow, numpy.
@@ -16,7 +16,7 @@ TEX = 'assets/xurosmp/textures/item/'
 FONT = 'assets/minecraft/font/default.json'
 TINT_OLD = -3641601                      # 0xFFC86EFF (Lila)
 TINT_NEW = 0xFF2FD3E6 - (1 << 32)        # Tuerkis
-C0, C1 = (70, 235, 255), (30, 110, 235)  # Logo-Verlauf: Tuerkis -> Tiefblau
+C0, C1 = (255, 150, 120), (255, 70, 90)  # Logo-Verlauf: helles Korall -> Rot-Rosa (CoralMC)
 
 LETTERS = {
     'C': [".XXXX", "X....", "X....", "X....", "X....", "X....", ".XXXX"],
@@ -24,11 +24,14 @@ LETTERS = {
     'V': ["X...X", "X...X", "X...X", "X...X", ".X.X.", ".X.X.", "..X.."],
     'E': ["XXXXX", "X....", "X....", "XXXX.", "X....", "X....", "XXXXX"],
     'S': [".XXXX", "X....", "X....", ".XXX.", "....X", "....X", "XXXX."],
+    'R': ["XXXX.", "X...X", "X...X", "XXXX.", "X.X..", "X..X.", "X...X"],
+    'A': [".XXX.", "X...X", "X...X", "XXXXX", "X...X", "X...X", "X...X"],
+    'L': ["X....", "X....", "X....", "X....", "X....", "X....", "XXXXX"],
     'M': ["X...X", "XX.XX", "X.X.X", "X.X.X", "X...X", "X...X", "X...X"],
     'P': ["XXXX.", "X...X", "X...X", "XXXX.", "X....", "X....", "X...."],
 }
 
-def logo(text='COVESMP', cell=24):
+def logo(text='CORALMC', cell=24):
     gw = len(text) * 6 - 1
     pad = cell
     im = Image.new('RGBA', (gw * cell + 2 * pad, 7 * cell + 2 * pad), (0, 0, 0, 0))
@@ -41,7 +44,7 @@ def logo(text='COVESMP', cell=24):
                 t = gx / max(1, gw - 1)
                 col = tuple(int(C0[i] + (C1[i] - C0[i]) * t) for i in range(3)) + (255,)
                 x, y = pad + gx * cell, pad + ry * cell
-                d.rectangle([x + cell // 5, y + cell // 5 + cell // 6, x + cell + cell // 5, y + cell + cell // 5 + cell // 6], fill=(5, 25, 60, 255))
+                d.rectangle([x + cell // 5, y + cell // 5 + cell // 6, x + cell + cell // 5, y + cell + cell // 5 + cell // 6], fill=(60, 10, 25, 255))
                 d.rectangle([x, y, x + cell - 1, y + cell - 1], fill=col)
                 d.rectangle([x, y, x + cell - 1, y + cell // 6], fill=tuple(min(255, c + 60) for c in col[:3]) + (255,))
     return im.crop(im.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox())
@@ -82,8 +85,8 @@ def pack_icon():
             t = y / 127
             wave = 6 * np.sin(x / 9.0 + y / 20.0)
             u = min(1, max(0, (y + wave) / 127))
-            px[x, y] = (int(20 + 10 * u), int(190 - 120 * u), int(235 - 60 * u), 255)
-    big = logo('CVE', 8)
+            px[x, y] = (int(235 - 40 * u), int(90 - 50 * u), int(90 - 20 * u), 255)
+    big = logo('CMC', 8)
     big = sized(big, 56)
     im.alpha_composite(big, ((128 - big.width) // 2, 36))
     return png(im)
@@ -108,7 +111,7 @@ def main():
             if str(TINT_OLD) in s: files[n] = s.replace(str(TINT_OLD), str(TINT_NEW)).encode()
     files['pack.png'] = pack_icon()
     files['pack.mcmeta'] = json.dumps({"pack": {"pack_format": 75, "min_format": 75, "max_format": 200,
-        "description": "§bCoveSMP §7Ocean-Pack\n§8covesmp.enderman.cloud"}}, ensure_ascii=False, indent=2).encode('utf-8')
+        "description": "§cCoralMC §7Pack\n§8covesmp.enderman.cloud"}}, ensure_ascii=False, indent=2).encode('utf-8')
     files.pop('README.txt', None)
     with zipfile.ZipFile(OUT + '.tmp', 'w', zipfile.ZIP_DEFLATED) as z:
         for n in sorted(files):
