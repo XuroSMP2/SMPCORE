@@ -107,7 +107,7 @@ def main():
     font = json.loads(files[FONT])
     for p in font['providers']:
         if p.get('file') == 'xurosmp:item/logo.png': p['ascent'], p['height'] = 28, 32
-        if p.get('file') == 'xurosmp:item/logo_sb.png': p['ascent'], p['height'] = 6, 24
+        if p.get('file') == 'xurosmp:item/logo_sb.png': p['ascent'], p['height'] = 17, 24
     files[FONT] = json.dumps(font, ensure_ascii=True).encode()
     for n in list(files):
         if n.startswith(TEX + 'crystal_') and n.endswith('.png'):
@@ -117,7 +117,7 @@ def main():
             if str(TINT_OLD) in s: files[n] = s.replace(str(TINT_OLD), str(TINT_NEW)).encode()
     files['pack.png'] = pack_icon()
     files['pack.mcmeta'] = json.dumps({"pack": {"pack_format": 75, "min_format": 75, "max_format": 200,
-        "description": "§cCoralMC §7Pack\n§8covesmp.enderman.cloud"}}, ensure_ascii=False, indent=2).encode('utf-8')
+        "description": "§cCoralMC §7Pack\n§8coralmc.endermc.cloud"}}, ensure_ascii=False, indent=2).encode('utf-8')
     files.pop('README.txt', None)
     with zipfile.ZipFile(OUT + '.tmp', 'w', zipfile.ZIP_DEFLATED) as z:
         for n in sorted(files):

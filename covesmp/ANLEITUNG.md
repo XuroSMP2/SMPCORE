@@ -6,7 +6,7 @@ Gleiches Plugin wie SquizyySMP (SMPCore), nur mit eigener Config und eigenem Pac
 1. Neuen Minecraft-Server bei deinem Hoster anlegen (eigener Server, eigener Port, z. B. 25566, wenn er auf derselben Maschine laeuft).
 2. Paper in derselben Version wie bei SquizyySMP (Paper 26.3) herunterladen, einmal starten, `eula=true` setzen.
 3. In `server.properties`: `motd`, `server-port`, `online-mode=true`, `level-seed` leer lassen (zufaellige Welt).
-4. Domain/Subdomain `covesmp.enderman.cloud` auf die neue IP (und ggf. SRV-Eintrag fuer den Port) zeigen lassen.
+4. Domain/Subdomain `coralmc.endermc.cloud` auf die neue IP (und ggf. SRV-Eintrag fuer den Port) zeigen lassen.
 
 ## 2. Plugins
 Aus `plugins/` des SquizyySMP-Servers (oder den GitHub-Releases) kopieren:
@@ -19,7 +19,7 @@ Server einmal starten, dann stoppen. Es entsteht `plugins/SMPCore/`.
 1. `covesmp/config.yml` aus diesem Ordner nach `plugins/SMPCore/config.yml` kopieren (alte Datei ersetzen).
 2. Zusätzlich aus diesem Ordner nach `plugins/SMPCore/` kopieren: `ranks.yml` (Ränge ohne Symbole, MEDIA in Lila) und `upgrades.yml` (ohne AFK-Block-Upgrade). Alle anderen Dateien von `src/main/resources/` werden automatisch angelegt.
 3. In der Config pruefen:
-   - `server-ip` (steht auf `covesmp.enderman.cloud`)
+   - `server-ip` (steht auf `coralmc.endermc.cloud`)
    - `links.discord` (Einladungslink für `/discord`), `links.web`, `links.wiki` eintragen, sobald es sie gibt
    - `maintenance: true` ist an, damit niemand vor der Eroeffnung joint. Zum Start auf `false` setzen oder im Admin-Panel ausschalten.
 4. `/smpcore reload` oder Server neu starten.
